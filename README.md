@@ -1,12 +1,7 @@
 # The Third Map — Research Booklet
 
-Single-page research booklet for **The Third Map — Machine Memory and Space**
-(ARCH 676 interim review dossier, Peter Guo-hua Fu School of Architecture, McGill University).
-
-The booklet opens on a native **Diapolyekran 14 × 8 projection screen** — 112 flipping
-cubes showing raw archival plates, stepped black shutters and illuminated projector
-gates — followed by four continuous bands: Stepped Chronological Genealogy, Non-Linear
-Plate Index, Core Plate Spreads, and Apparatus / Glossary / Bibliography.
+Research booklet for **The Third Map — Machine Memory and Space**
+(M.ARCH thesis review dossier, Peter Guo-hua Fu School of Architecture, McGill University).
 
 Built with **Astro (static output) + React islands + MDX + KaTeX**. No server, no database.
 
