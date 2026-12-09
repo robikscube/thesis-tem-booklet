@@ -1,0 +1,60 @@
+:root,
+:root[data-theme="dark"],
+[data-polarity="dark"] {
+  color-scheme: dark;
+  --bg: #0A0C0F;
+  --cutout-bg: #000000;
+  --ink: #E8ECF0;
+  --ink-muted: #7A828C;
+  --rule: rgba(232, 236, 240, 0.12);
+  --rule-strong: rgba(232, 236, 240, 0.34);
+  --surface-subtle: rgba(232, 236, 240, 0.04);
+  --accent-observed: #00F5FF;
+  --accent-prearrival: #FF2E2E;
+  --accent-retained: #7A828C;
+  --accent-inferred: rgba(232, 236, 240, 0.45);
+}
+
+:root[data-theme="light"],
+[data-polarity="light"] {
+  color-scheme: light;
+  --bg: #F3F5F7;
+  --cutout-bg: #111317;
+  --ink: #111317;
+  --ink-muted: #5A626E;
+  --rule: rgba(17, 19, 23, 0.14);
+  --rule-strong: rgba(17, 19, 23, 0.38);
+  --surface-subtle: rgba(17, 19, 23, 0.04);
+  --accent-observed: #00F5FF;
+  --accent-prearrival: #FF2E2E;
+  --accent-retained: #7A828C;
+  --accent-inferred: rgba(17, 19, 23, 0.45);
+}
+
+:root {
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-serif: 'Newsreader', serif;
+  --rail-w: 64px;
+  --rail-mobile-h: 48px;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

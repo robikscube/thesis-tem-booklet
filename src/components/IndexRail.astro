@@ -1,0 +1,36 @@
+---
+const anchors = [
+  { id: '00', href: '#band-00', label: 'Cover' },
+  { id: '01', href: '#band-01', label: 'Genealogy' },
+  { id: '02', href: '#band-02', label: 'Index' },
+  { id: '03', href: '#band-03', label: 'Apparatus' },
+  { id: '04', href: '#band-04', label: 'References' },
+];
+---
+
+<nav class="index-rail" aria-label="Booklet navigation rail">
+  <div class="rail-status">
+    <span class="rail-polarity-dot" title="Active optical polarity">
+      <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+        <circle cx="4" cy="4" r="3" fill="currentColor" />
+      </svg>
+    </span>
+    <span class="rail-band-readout" data-rail-band>00</span>
+    <span class="rail-plate-readout" data-rail-plate>—</span>
+  </div>
+
+  <ul class="rail-anchors">
+    {anchors.map((a) => (
+      <li>
+        <a href={a.href} data-rail-anchor={a.id} data-jump-target={a.href.slice(1)}>
+          <strong>{a.id}</strong>
+          <span>{a.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <button type="button" class="rail-print-btn" onclick="window.print()">
+    Print / PDF
+  </button>
+</nav>

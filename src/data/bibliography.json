@@ -1,0 +1,702 @@
+[
+  {
+    "key": "alexander-1965",
+    "textHtml": "Alexander, C. (1965). ‘A City Is Not a Tree’. <em>Architectural Forum</em> 122(1–2): 58–62.",
+    "url": "https://www.patternlanguage.com/archive/cityisnotatree.html",
+    "urlLabel": "Archive",
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "allen-2009",
+    "textHtml": "Allen, S. (2009). ‘Notations + Diagrams: Mapping the Intangible’. In <em>Practice: Architecture, Technique + Representation</em>. London: Routledge.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "atelier-bow-wow-2007",
+    "textHtml": "Atelier Bow-Wow (2007). <em>Graphic Anatomy: Atelier Bow-Wow</em>. Tokyo: TOTO Shuppan.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "benedikt-1979",
+    "textHtml": "Benedikt, M. L. (1979). ‘To Take Hold of Space: Isovists and Isovist Fields’. <em>Environment and Planning B</em> 6(1): 47–65.",
+    "url": "https://www.mbenedikt.com/to-take-hold-of-space-pdf.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.C",
+      "01.D"
+    ]
+  },
+  {
+    "key": "bimber-raskar-2005",
+    "textHtml": "Bimber, O., &amp; Raskar, R. (2005). <em>Spatial Augmented Reality: Merging Real and Virtual Worlds</em>. Wellesley, MA: A K Peters.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.F"
+    ]
+  },
+  {
+    "key": "bressloff-2001",
+    "textHtml": "Bressloff, P. C., Cowan, J. D., Golubitsky, M., Thomas, P. J., &amp; Wiener, M. C. (2001). ‘Geometric Visual Hallucinations, Euclidean Symmetry and the Functional Architecture of Striate Cortex’. <em>Phil. Trans. R. Soc. B</em> 356(1407): 299–330.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D",
+      "03.02"
+    ]
+  },
+  {
+    "key": "bridle-2017",
+    "textHtml": "Bridle, J. (2017). <em>Autonomous Trap 001</em>.",
+    "url": "https://www.jamesbridle.com/works/autonomous-trap-001",
+    "urlLabel": "Project",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "brooks-1986",
+    "textHtml": "Brooks, R. A. (1986). ‘A Robust Layered Control System for a Mobile Robot’. <em>IEEE J. Robotics and Automation</em> 2(1): 14–23.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C"
+    ]
+  },
+  {
+    "key": "bruce-genie2-2024",
+    "textHtml": "Bruce, J., et al. / Google DeepMind (2024). <em>Genie 2: A Large-Scale Foundation World Model</em>.",
+    "url": "https://deepmind.google/blog/genie-2-a-large-scale-foundation-world-model/",
+    "urlLabel": "Blog",
+    "citedBy": [
+      "01.E",
+      "01.F"
+    ]
+  },
+  {
+    "key": "chadalavada-2015",
+    "textHtml": "Chadalavada, R. T., Andreasson, H., Krug, R., &amp; Lilienthal, A. J. (2015 / 2020). ‘That’s on My Mind! Robot to Human Intention Communication through On-Board Projection on Shared Floor Space’. <em>ECMR / IJSR</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.F"
+    ]
+  },
+  {
+    "key": "correll-2018",
+    "textHtml": "Correll, M., Moritz, D., &amp; Heer, J. (2018). ‘Value-Suppressing Uncertainty Palettes’. <em>Proc. ACM CHI</em>.",
+    "url": "https://www.domoritz.de/papers/2018-VSUPs-CHI.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D",
+      "03.02"
+    ]
+  },
+  {
+    "key": "cruz-diez-1964",
+    "textHtml": "Cruz-Diez, C. (1964–ongoing). <em>Chromointerférence</em>. Kinetic chromatic moiré installations.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "cullen-1961",
+    "textHtml": "Cullen, G. (1961). <em>Townscape</em>. London: Architectural Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "cuttle-2008",
+    "textHtml": "Cuttle, C. (2008 / 2015). <em>Lighting by Design</em> (2nd ed.) &amp; <em>Lighting Design: A Perception-Based Approach</em>. London: Routledge.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "dalton-2001",
+    "textHtml": "Dalton, R. C., &amp; Dalton, N. (2001). ‘OmniVista: An Application for Isovist Field and Path Analysis’. <em>Proc. 3rd Int. Space Syntax Symposium</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "dawes-ostwald-2018",
+    "textHtml": "Dawes, M. J., &amp; Ostwald, M. J. (2018). <em>The Mathematics of the Modernist Villa: Architectural Analysis Using Space Syntax and Isovists</em>. Basel: Birkhäuser.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "dayan-1993",
+    "textHtml": "Dayan, P. (1993). ‘Improving Generalization for Temporal Difference Learning: The Successor Representation’. <em>Neural Computation</em> 5: 613–624.",
+    "url": "https://www.gatsby.ucl.ac.uk/~dayan/papers/sr93.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.C"
+    ]
+  },
+  {
+    "key": "dreyfus-2007",
+    "textHtml": "Dreyfus, H. L. (2007). ‘Why Heideggerian AI Failed and How Fixing It Would Require Making It More Heideggerian’. <em>Philosophical Psychology</em> 20(2): 247–268.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "dunne-raby-2013",
+    "textHtml": "Dunne, A., &amp; Raby, F. (2013). <em>Speculative Everything: Design, Fiction, and Social Dreaming</em>. Cambridge, MA: MIT Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D",
+      "01.F"
+    ]
+  },
+  {
+    "key": "elfes-1989",
+    "textHtml": "Elfes, A. (1989). ‘Using Occupancy Grids for Mobile Robot Perception and Navigation’. <em>IEEE Computer</em> 22(6): 46–57.",
+    "url": "https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated4/elfes_occup_grids.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.C"
+    ]
+  },
+  {
+    "key": "ermentrout-cowan-1979",
+    "textHtml": "Ermentrout, G. B., &amp; Cowan, J. D. (1979). ‘A Mathematical Theory of Visual Hallucination Patterns’. <em>Biological Cybernetics</em> 34: 137–150.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C",
+      "01.D"
+    ]
+  },
+  {
+    "key": "evans-1978",
+    "textHtml": "Evans, R. (1978). ‘Figures, Doors and Passages’. <em>Architectural Design</em> 48(4): 267–278.",
+    "url": "https://doubleoperative.com/wp-content/uploads/2012/09/evans_figures-doors-and-passages.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.C"
+    ]
+  },
+  {
+    "key": "farocki-2012",
+    "textHtml": "Farocki, H. (2012–2014). <em>Parallel I–IV</em>.",
+    "url": "https://archiv.hkw.de/en/programm/projekte/2014/school/farocki_parallel_i_iv/harun_farocki_parallel.php",
+    "urlLabel": "HKW Archive",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "gaboury-2021",
+    "textHtml": "Gaboury, J. (2021). <em>Image Objects: An Archaeology of Computer Graphics</em>. Cambridge, MA: MIT Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A",
+      "01.C",
+      "01.E",
+      "01.F"
+    ]
+  },
+  {
+    "key": "garcin-persist-2026",
+    "textHtml": "Garcin, S., et al. (2026). ‘Beyond Pixel Histories: World Models with Persistent 3D State (PERSIST)’. <em>ICML / PMLR</em> 306: 34048–34070.",
+    "url": "https://arxiv.org/html/2603.03482v2",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.A",
+      "01.E"
+    ]
+  },
+  {
+    "key": "geirhos-2020",
+    "textHtml": "Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., &amp; Wichmann, F. A. (2020). ‘Shortcut Learning in Deep Neural Networks’. <em>Nature Machine Intelligence</em> 2: 665–673.",
+    "url": "https://www.allpsych.uni-giessen.de/rauisch/readings/Geirhos_et_al.2020.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D",
+      "01.E",
+      "03.08"
+    ]
+  },
+  {
+    "key": "george-cscg-2021",
+    "textHtml": "George, D., et al. (2021). ‘Clone-structured graph representations enable flexible learning and vicarious evaluation of cognitive maps’. <em>Nature Communications</em> 12: 2392.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8062558/",
+    "urlLabel": "PMC",
+    "citedBy": [
+      "01.E"
+    ]
+  },
+  {
+    "key": "gornet-thomson-2024",
+    "textHtml": "Gornet, J. A., &amp; Thomson, M. (2024). ‘Automated construction of cognitive maps with visual predictive coding’. <em>Nature Machine Intelligence</em> 6: 820–833.",
+    "url": "https://arxiv.org/html/2308.10913v2",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.E"
+    ]
+  },
+  {
+    "key": "ha-schmidhuber-2018",
+    "textHtml": "Ha, D., &amp; Schmidhuber, J. (2018). ‘World Models’.",
+    "url": "https://worldmodels.github.io/",
+    "urlLabel": "Interactive",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "hafting-moser-2005",
+    "textHtml": "Hafting, T., Fyhn, M., Molden, S., Moser, M.-B., &amp; Moser, E. I. (2005). ‘Microstructure of a spatial map in the entorhinal cortex’. <em>Nature</em> 436: 801–806.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "halprin-1965",
+    "textHtml": "Halprin, L. (1965). ‘Motation’. <em>Progressive Architecture</em> 46(7): 126–133.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "haralambidou-2009",
+    "textHtml": "Haralambidou, P. (2009). <em>Déjà vu: Restaging Resnais’s Last Year at Marienbad</em>. Bartlett Design Research Folios.",
+    "url": "https://www.bartlettdesignresearchfolios.com/media/folio_docs/Haralambidou_01_Deja_Vu_S06_WEB_ISSN.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D",
+      "01.F",
+      "03.01"
+    ]
+  },
+  {
+    "key": "heidegger-1950",
+    "textHtml": "Heidegger, M. (1950 / 1969). ‘The Thing’ (1950) &amp; ‘Art and Space’ (1969).",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A"
+    ]
+  },
+  {
+    "key": "hillier-hanson-1984",
+    "textHtml": "Hillier, B., &amp; Hanson, J. (1984). <em>The Social Logic of Space</em>. Cambridge: Cambridge University Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A",
+      "01.C",
+      "03.03",
+      "03.06"
+    ]
+  },
+  {
+    "key": "hillier-hanson-graham-1987",
+    "textHtml": "Hillier, B., Hanson, J., &amp; Graham, H. (1987). ‘Ideas Are in Things: An Application of the Space Syntax Method to Discovering House Genotypes’. <em>Environment and Planning B</em> 14: 363–385.",
+    "url": "https://discovery.ucl.ac.uk/1399/1/hillier-hanson-graham-1987.pdf",
+    "urlLabel": "UCL PDF",
+    "citedBy": [
+      "01.A",
+      "01.C",
+      "01.F",
+      "03.01",
+      "03.03",
+      "03.05"
+    ]
+  },
+  {
+    "key": "hippoformer-2026",
+    "textHtml": "Hippoformer / mm-TEM Authors (2026). ‘Hippocampal-Transformer Memory Horizons’. <em>ICLR 2026</em>.",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5c9ab393551b7a39b4c02d88fe5e7e69-Paper-Conference.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "hullman-2015",
+    "textHtml": "Hullman, J., Resnick, P., &amp; Adar, E. (2015). ‘Hypothetical Outcome Plots (HOPs)’. <em>PLOS ONE</em> 10(11).",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0142444",
+    "urlLabel": "PLOS",
+    "citedBy": [
+      "01.D",
+      "03.02"
+    ]
+  },
+  {
+    "key": "husserl-1907",
+    "textHtml": "Husserl, E. (1907 / 1997). <em>Thing and Space: Lectures of 1907</em>. Dordrecht: Kluwer.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A",
+      "01.F"
+    ]
+  },
+  {
+    "key": "ieee-shakey-2017",
+    "textHtml": "IEEE / IEEE-CNSV (2017). ‘Shakey the Robot Honored with IEEE Milestone’ (174th IEEE Milestone, SRI International &amp; Computer History Museum).",
+    "url": "https://californiaconsultants.org/event/shakey-the-robot-honored-with-ieee-milestone/",
+    "urlLabel": "IEEE Milestone",
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "kluver-1928",
+    "textHtml": "Klüver, H. (1928 / 1966). <em>Mescal and Mechanisms of Hallucinations</em>. Chicago: University of Chicago Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C",
+      "01.D",
+      "03.02"
+    ]
+  },
+  {
+    "key": "koolhaas-boom-2014",
+    "textHtml": "Koolhaas, R., &amp; Boom, I. (2014 / 2018). <em>Elements of Architecture</em>. Cologne: Taschen.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "kuipers-beeson-2002",
+    "textHtml": "Kuipers, B., &amp; Beeson, P. (2002). ‘Bootstrap Learning for Place Recognition’. <em>Proc. AAAI</em>.",
+    "url": "https://web.eecs.umich.edu/~kuipers/papers/Kuipers+Beeson-aaai-02.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "lemercier-2013",
+    "textHtml": "Lemercier, J. (2013–ongoing). <em>Edges</em>.",
+    "url": "https://joanielemercier.com/edges/",
+    "urlLabel": "Studio",
+    "citedBy": [
+      "01.D",
+      "03.01"
+    ]
+  },
+  {
+    "key": "lin-isovist-2026",
+    "textHtml": "Lin, X., Law, S., Chen, N., Li, K., &amp; Yang, T. (2026). ‘A 3D Isovist World Model: Revealing a City’s Unseen Geometry and Its Emergent Cross-City Signature’.",
+    "url": "https://arxiv.org/html/2606.03609v3",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.E"
+    ]
+  },
+  {
+    "key": "lynch-1960",
+    "textHtml": "Lynch, K. (1960). <em>The Image of the City</em>. Cambridge, MA: MIT Press.",
+    "url": "https://faculty.ksu.edu.sa/sites/default/files/lynch_1960_the_image_of_the_city.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "maceachren-2012",
+    "textHtml": "MacEachren, A. M., Roth, R. E., O’Brien, J., Li, B., Swingley, D., &amp; Gahegan, M. (2012). ‘Visual Semiotics &amp; Uncertainty Visualization: An Empirical Study’. <em>IEEE TVCG</em> 18(12): 2496–2505.",
+    "url": "https://sunzhida.github.io/reading_note/3.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D",
+      "03.02"
+    ]
+  },
+  {
+    "key": "merleau-ponty-1945",
+    "textHtml": "Merleau-Ponty, M. (1945 / 1962). <em>Phenomenology of Perception</em>. Trans. Colin Smith. London: Routledge.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A"
+    ]
+  },
+  {
+    "key": "merleau-ponty-1980",
+    "textHtml": "Merleau-Ponty, M. (1980 English trans.). ‘The Nature of Perception’. Trans. Forrest W. Williams. <em>Research in Phenomenology</em> 10: 9–20. (Kept distinct from 1945 book.)",
+    "url": "https://www.jstor.org/stable/24654305",
+    "urlLabel": "JSTOR",
+    "citedBy": [
+      "01.A"
+    ]
+  },
+  {
+    "key": "milford-wyeth-2004",
+    "textHtml": "Milford, M. J., &amp; Wyeth, G. F. (2004–2010). ‘RatSLAM: A Hippocampal Model for Simultaneous Localization and Mapping’. <em>ICRA / Auton. Robots</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "minsky-papert-1969",
+    "textHtml": "Minsky, M., &amp; Papert, S. A. (1969 / 1988). <em>Perceptrons: An Introduction to Computational Geometry</em> (Expanded ed.). Cambridge, MA: MIT Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B",
+      "01.F"
+    ]
+  },
+  {
+    "key": "moravec-1980",
+    "textHtml": "Moravec, H. P. (1980). <em>Obstacle Avoidance and Navigation in the Real World by a Seeing Robot Rover</em>. CMU / Stanford Cart.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C"
+    ]
+  },
+  {
+    "key": "mordvintsev-2020",
+    "textHtml": "Mordvintsev, A., Randazzo, E., Niklasson, E., &amp; Levin, M. (2020). ‘Growing Neural Cellular Automata’. <em>Distill</em>.",
+    "url": "https://distill.pub/2020/growing-ca/",
+    "urlLabel": "Distill",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "negroponte-1970",
+    "textHtml": "Negroponte, N. (1970). <em>The Architecture Machine</em>. Cambridge, MA: MIT Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B",
+      "01.F"
+    ]
+  },
+  {
+    "key": "nilsson-shakey-1966",
+    "textHtml": "Nilsson, N. J., Hart, P. E., Raphael, B., &amp; Fikes, R. (1966–1972). <em>Shakey the Robot</em> (SRI Technical Note 323).",
+    "url": "https://www.sri.com/wp-content/uploads/2021/12/629.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "okeefe-dostrovsky-1971",
+    "textHtml": "O’Keefe, J., &amp; Dostrovsky, J. (1971). ‘The hippocampus as a spatial map: Preliminary evidence from unit activity in the freely-moving rat’. <em>Brain Research</em> 34(1): 171–175.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C"
+    ]
+  },
+  {
+    "key": "padilla-2020",
+    "textHtml": "Padilla, L., Kay, M., &amp; Hullman, J. (2020). ‘Uncertainty Visualization’. <em>Wiley StatsRef</em>.",
+    "url": "https://friendly.github.io/6135/papers/Uncertainty_Visualization_Padilla_Kay_Hullman_2020.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "pask-1969",
+    "textHtml": "Pask, G. (1969). ‘The Architectural Relevance of Cybernetics’. <em>Architectural Design</em> 39: 494–496.",
+    "url": "https://arl.human.cornell.edu/879Readings/GordonPask_Architectural%20Relevance%20of%20Cybernetics.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.B",
+      "01.F"
+    ]
+  },
+  {
+    "key": "pearson-1993",
+    "textHtml": "Pearson, J. E. (1993). ‘Complex Patterns in a Simple System’. <em>Science</em> 261(5118): 189–192.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C",
+      "01.D"
+    ]
+  },
+  {
+    "key": "price-fun-palace-1965",
+    "textHtml": "Price, C., Littlewood, J., &amp; Pask, G. (1965). <em>Fun Palace</em> (CCA Cybernetics Committee Minutes).",
+    "url": "https://www.cca.qc.ca/en/search/details/collection/object/378821",
+    "urlLabel": "CCA",
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "resnais-marienbad-1961",
+    "textHtml": "Resnais, A., &amp; Robbe-Grillet, A. (1961). <em>L’Année dernière à Marienbad</em> (film).",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "riley-1963",
+    "textHtml": "Riley, B. (1963 / 1967–68). <em>Fall</em> &amp; <em>Late Morning</em>. London: Tate.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "rosenblatt-1958",
+    "textHtml": "Rosenblatt, F. (1958). ‘The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain’. <em>Psychological Review</em> 65(6): 386–408.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "sheng-2009",
+    "textHtml": "Sheng, Y., Yapo, T. C., Young, C., &amp; Cutler, B. (2009). ‘A Spatially Augmented Reality Sketching Interface for Architectural Daylighting Design’. <em>IEEE TVCG</em>.",
+    "url": "https://www.cs.rpi.edu/~cutler/publications/sheng_tvcg2009.pdf",
+    "urlLabel": "PDF",
+    "citedBy": [
+      "01.D",
+      "01.F",
+      "03.01"
+    ]
+  },
+  {
+    "key": "stamps-2005",
+    "textHtml": "Stamps, A. E. (2005 / 2010). ‘Enclosure and Safety in Urbanscapes’ &amp; ‘Effects of Permeability on Perceived Enclosure and Spaciousness’. <em>Environment and Behavior</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "steadman-1983",
+    "textHtml": "Steadman, P. (1983). <em>Architectural Morphology: An Introduction to the Geometry of Building Plans</em>. London: Pion.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "sutherland-1963",
+    "textHtml": "Sutherland, I. E. (1963). <em>Sketchpad: A Man-Machine Graphical Communication System</em>. MIT Lincoln Lab.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "tschumi-1976",
+    "textHtml": "Tschumi, B. (1976–1981). <em>The Manhattan Transcripts</em>.",
+    "url": "https://www.tschumi.com/projects/18/",
+    "urlLabel": "Project",
+    "citedBy": [
+      "01.C"
+    ]
+  },
+  {
+    "key": "turner-2001",
+    "textHtml": "Turner, A., Doxa, M., O’Sullivan, D., &amp; Penn, A. (2001). ‘From Isovists to Visibility Graphs’. <em>Environment and Planning B</em> 28: 103–121.",
+    "url": "https://discovery.ucl.ac.uk/160/1/turner-doxa-osullivan-penn-2001.pdf",
+    "urlLabel": "UCL PDF",
+    "citedBy": [
+      "01.D"
+    ]
+  },
+  {
+    "key": "underkoffler-ishii-1999",
+    "textHtml": "Underkoffler, J., &amp; Ishii, H. (1999). ‘Urp: A Luminous-Tangible Workbench for Urban Planning and Design’. <em>Proc. ACM CHI</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C",
+      "01.F"
+    ]
+  },
+  {
+    "key": "walter-1950",
+    "textHtml": "Walter, W. G. (1950). ‘An Imitation of Life’. <em>Scientific American</em> 182(5): 42–45.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "whittington-tem-2020",
+    "textHtml": "Whittington, J. C. R., et al. (2020). ‘The Tolman–Eichenbaum Machine: Unifying Space and Relational Memory through Generalization in the Hippocampal Formation’. <em>Cell</em> 183: 1249–1263. (Kept distinct from 2019 bioRxiv preprint.)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7707106/",
+    "urlLabel": "PMC",
+    "citedBy": [
+      "01.E",
+      "01.F",
+      "03.04",
+      "03.05",
+      "03.08",
+      "03.09",
+      "03.10"
+    ]
+  },
+  {
+    "key": "world-labs-marble-2025",
+    "textHtml": "World Labs (2025). <em>Marble: A Multimodal World Model</em>.",
+    "url": "https://www.worldlabs.ai/blog/marble-world-model",
+    "urlLabel": "Blog",
+    "citedBy": [
+      "01.E",
+      "01.F"
+    ]
+  },
+  {
+    "key": "young-maughan-2016",
+    "textHtml": "Young, L., &amp; Maughan, T. (2016). <em>Where the City Can’t See</em>.",
+    "url": "https://artcollection.salford.ac.uk/liam-young-where-the-city-cant-see/",
+    "urlLabel": "Salford Collection",
+    "citedBy": [
+      "01.A",
+      "01.D"
+    ]
+  }
+]

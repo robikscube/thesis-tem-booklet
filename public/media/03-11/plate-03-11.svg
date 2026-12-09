@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Two exploded strata with cyan binding threads">
+  <rect width="320" height="200" fill="#0A0C0F"/>
+  <g stroke="rgba(232,236,240,0.12)" fill="none">
+    <polygon points="34,150 246,150 286,120 74,120" stroke="rgba(232,236,240,0.34)"/>
+    <polygon points="34,84 246,84 286,54 74,54" stroke="rgba(232,236,240,0.34)"/>
+    <polygon points="34,150 246,150 246,145 34,145" fill="rgba(232,236,240,0.04)"/>
+  </g>
+  <g stroke="rgba(232,236,240,0.2)" stroke-width="0.5">
+    <path d="M52 150 L92 120 M70 150 L110 120 M88 150 L128 120 M106 150 L146 120 M124 150 L164 120 M142 150 L182 120 M160 150 L200 120 M178 150 L218 120 M196 150 L236 120 M214 150 L254 120"/>
+    <path d="M53 141 L265 141 M60 132 L272 132 M66 124 L278 124 M76 84 L278 84 M83 76 L285 76 M90 68 L292 68"/>
+  </g>
+  <polyline points="118,145 118,100 150,86 168,72" fill="none" stroke="#00F5FF" stroke-width="1.4"/>
+  <polyline points="196,132 196,96 180,84 168,72" fill="none" stroke="#00F5FF" stroke-width="1.4"/>
+  <rect x="114" y="141" width="7" height="7" fill="#00F5FF"/>
+  <rect x="192" y="128" width="7" height="7" fill="#00F5FF"/>
+  <rect x="164" y="68" width="8" height="8" fill="#0A0C0F" stroke="#00F5FF" stroke-width="1.3"/>
+  <line x1="264" y1="88" x2="306" y2="70" stroke="#FF2E2E" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="264" y1="96" x2="306" y2="92" stroke="#FF2E2E" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="264" y1="104" x2="306" y2="114" stroke="#FF2E2E" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="302" y="66" width="6" height="6" fill="none" stroke="#FF2E2E"/>
+  <rect x="302" y="89" width="6" height="6" fill="none" stroke="#FF2E2E"/>
+  <rect x="302" y="111" width="6" height="6" fill="none" stroke="#FF2E2E"/>
+  <text x="16" y="24" fill="#E8ECF0" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.2">W · FROZEN GRAMMAR</text>
+  <text x="16" y="38" fill="#7A828C" font-family="IBM Plex Mono, monospace" font-size="6" letter-spacing="0.8">96 LAYOUTS</text>
+  <text x="16" y="92" fill="#E8ECF0" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.2">M_t · WIPED</text>
+  <text x="304" y="24" fill="#FF2E2E" font-family="IBM Plex Mono, monospace" font-size="6" text-anchor="end" letter-spacing="0.8">PRE-ARRIVAL</text>
+  <text x="16" y="186" fill="#7A828C" font-family="IBM Plex Mono, monospace" font-size="6" letter-spacing="0.8">SLOW GRAMMAR / FAST MEMORY</text>
+</svg>

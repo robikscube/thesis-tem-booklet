@@ -1,0 +1,17 @@
+---
+// Band 00 · Landing page (Cold Optical Lab): the Diapolyekran 14 x 8 screen fills
+// the viewport. No title, abstract, chrome or floating controls sit on the screen;
+// the booklet's own index rail remains the only navigation.
+import DiapolyekranScreen from './DiapolyekranScreen';
+---
+
+<section
+  id="band-00"
+  class="band-cover band-cover--fullscreen"
+  data-band="00"
+  data-polarity="dark"
+  data-theme="dark"
+  aria-label="The Third Map landing screen"
+>
+  <DiapolyekranScreen client:load />
+</section>

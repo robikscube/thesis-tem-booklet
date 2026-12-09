@@ -1,0 +1,1714 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font-family: var(--font-mono);
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 1px solid var(--accent-observed);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==================== PERSISTENT INDEX RAIL ==================== */
+.index-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--rail-w);
+  z-index: 40;
+  background-color: var(--bg);
+  color: var(--ink);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 6px;
+  font-family: var(--font-mono);
+  transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+
+.rail-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.rail-polarity-dot {
+  color: var(--accent-observed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-band-readout {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.rail-plate-readout {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  min-height: 1.2em;
+}
+
+.rail-anchors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid var(--rule);
+}
+
+.rail-anchors li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rail-anchors a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 2px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.rail-anchors a:hover {
+  color: var(--ink);
+  background-color: var(--surface-subtle);
+}
+
+.rail-anchors a[aria-current="location"] {
+  color: var(--accent-observed);
+  background-color: var(--surface-subtle);
+}
+
+.rail-anchors span {
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+}
+
+.rail-print-btn {
+  width: 100%;
+  border: 1px solid var(--rule);
+  padding: 8px 4px;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.rail-print-btn:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.booklet-shell {
+  margin-left: var(--rail-w);
+  min-width: 0;
+}
+
+/* ==================== SHARED 12-COLUMN GRID ==================== */
+.band-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  width: 100%;
+}
+
+.band-section {
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+/* ==================== BAND 00 · COVER & ABSTRACT ==================== */
+.band-cover {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--bg);
+}
+
+.cover-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-backdrop svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-top,
+.cover-center,
+.cover-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 24px 32px;
+}
+
+.cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cover-center {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: start;
+  column-gap: 40px;
+  row-gap: 28px;
+  padding: 40px 32px;
+}
+
+.cover-title-block {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.cover-screen-block {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  min-width: 0;
+  border-left: 1px solid var(--rule);
+  padding-left: 40px;
+}
+
+.cover-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-observed);
+  margin: 0 0 16px;
+}
+
+.cover-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cover-subtitle {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 54ch;
+}
+
+.cover-abstract-block {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cover-abstract-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+
+.cover-abstract-copy {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--rule-strong);
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.action-link:hover {
+  border-color: var(--accent-observed);
+  color: var(--accent-observed);
+}
+
+.cover-bottom {
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+/* ==================== BAND 00 · DIAPOLYEKRAN 14 x 8 SCREEN ==================== */
+/* Native rectangular projection wall: 112 flip-cubes, zero chrome on the frame. */
+.diapolyekran-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  /* Anchors the brought-forward plate to the screen box. */
+  position: relative;
+}
+
+/* Landing page: the screen owns the whole viewport, nothing else is visible. */
+.band-cover--fullscreen {
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--cutout-bg);
+}
+
+.band-cover--fullscreen .diapolyekran-wrap {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+/* Largest 14:8 rectangle that fits the viewport, letterboxed on black. */
+.band-cover--fullscreen .diapolyekran-screen {
+  width: min(100%, calc(100vh * 14 / 8));
+  width: min(100%, calc(100svh * 14 / 8));
+  height: auto;
+  aspect-ratio: 14 / 8;
+}
+
+/* Landing page: the rail retreats to a hairline so the screen is the whole view.
+   It restores itself as soon as the reader scrolls into Band 01. */
+html:not(.is-past-cover) .rail-status,
+html:not(.is-past-cover) .rail-anchors,
+html:not(.is-past-cover) .rail-print-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html:not(.is-past-cover) .index-rail {
+  background-color: transparent;
+  border-right-color: transparent;
+}
+
+html:not(.is-past-cover) .rail-polarity-dot {
+  opacity: 0.35;
+}
+
+html.is-past-cover .rail-status,
+html.is-past-cover .rail-anchors,
+html.is-past-cover .rail-print-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 320ms ease;
+}
+
+.diapolyekran-screen {
+  width: 100%;
+  aspect-ratio: 14 / 8;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: clamp(2px, 0.28vw, 4px);
+  padding: clamp(2px, 0.28vw, 4px);
+  perspective: 1800px;
+  background-color: var(--cutout-bg);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--cutout-bg);
+  perspective: 900px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cube-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cube-inner.flipped-y {
+  transform: rotateY(180deg);
+}
+
+.cube-inner.flipped-x {
+  transform: rotateX(180deg);
+}
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--cutout-bg);
+  overflow: hidden;
+}
+
+.cube-face.back-y {
+  transform: rotateY(180deg);
+}
+
+.cube-face.back-x {
+  transform: rotateX(180deg);
+}
+
+.cube-face canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Hard lock: attached plates render raw, never filtered. */
+  filter: none;
+}
+
+/* ==================== BAND HEADER BAR ==================== */
+.band-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.band-header__id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.band-header__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.band-header--serif .band-header__title {
+  font-family: var(--font-serif);
+}
+
+.band-header--mono .band-header__title {
+  font-family: var(--font-mono);
+}
+
+/* ==================== BAND 01 · CHRONOLOGICAL GENEALOGY ==================== */
+.band-genealogy {
+  border-bottom: 1px solid var(--rule);
+}
+
+.genealogy-period {
+  display: grid;
+  grid-template-columns: minmax(0, 35%) minmax(0, 65%);
+  border-bottom: 1px solid var(--rule);
+}
+
+.genealogy-sticky {
+  padding: 32px;
+  border-right: 1px solid var(--rule);
+}
+
+.genealogy-sticky__inner {
+  position: sticky;
+  top: 28px;
+}
+
+.genealogy-period__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.genealogy-period__title {
+  margin: 18px 0 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  line-height: 1.12;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.specimen-ledger {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.specimen-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.specimen-row dt {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.specimen-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.genealogy-citations {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.genealogy-scroll {
+  padding: 32px 40px 48px;
+  min-width: 0;
+}
+
+.genealogy-prose {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  max-width: 62ch;
+  color: var(--ink);
+}
+
+.genealogy-prose h3 {
+  margin: 28px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.genealogy-prose p {
+  margin: 0 0 16px;
+}
+
+.genealogy-prose ul,
+.genealogy-prose ol {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.genealogy-prose li {
+  margin-bottom: 8px;
+}
+
+.genealogy-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+.genealogy-table-wrap {
+  margin: 24px 0 28px;
+  overflow-x: auto;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ruled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ruled-table th,
+.ruled-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ruled-table th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.archival-plates-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+
+.archival-plate {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.archival-plate--wide {
+  grid-column: 1 / -1;
+}
+
+.archival-plate__stage {
+  border: 1px solid var(--rule);
+  background-color: var(--surface-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.archival-plate__stage img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  transform-origin: center center;
+  transition: transform 250ms ease;
+}
+
+.archival-plate__stage.is-zoomed img {
+  transform: scale(2);
+  cursor: zoom-out;
+}
+
+.archival-plate__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.archival-plate__caption {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.archival-plate__detail {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+/* ==================== ARCHIVE PLATE VIEWER ==================== */
+/* One page-level viewer: clicking an archival photograph brings the whole,
+   uncropped image forward on a dark ground. Square corners, no shadow. */
+.plate-viewer[hidden] {
+  display: none;
+}
+
+.plate-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 56px);
+  background-color: var(--cutout-bg);
+  cursor: zoom-out;
+}
+
+.plate-viewer__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.plate-viewer__image {
+  display: block;
+  max-width: min(100%, 1600px);
+  max-height: calc(100vh - 150px);
+  max-height: calc(100svh - 150px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  /* Archival scan shown raw: never filtered. */
+  filter: none;
+}
+
+.plate-viewer__caption {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+  max-width: 68ch;
+}
+
+/* ==================== BAND 02 · NON-LINEAR PLATE INDEX ==================== */
+.band-index {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.index-controls {
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.filter-chip {
+  border: 1px solid var(--rule);
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-chip:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--accent-observed);
+  color: var(--accent-observed);
+  background-color: var(--surface-subtle);
+}
+
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  border-left: 1px solid var(--rule);
+}
+
+.contact-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  background: transparent;
+}
+
+.contact-tile:hover {
+  background-color: var(--surface-subtle);
+}
+
+.contact-tile__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-tile__id {
+  color: var(--ink);
+}
+
+.contact-tile__thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--rule);
+  background-color: var(--cutout-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-tile__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact-tile__title {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.contact-tile__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==================== BAND 03 · CORE PLATE SPREADS ==================== */
+.band-plates {
+  border-bottom: 1px solid var(--rule);
+}
+
+.plate-spread {
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: minmax(0, 75%) minmax(0, 25%);
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+.plate-stage {
+  padding: 28px 32px;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--cutout-bg);
+  position: relative;
+}
+
+[data-polarity="light"] .plate-stage,
+:root[data-theme="light"] .plate-spread[data-polarity="light"] .plate-stage {
+  background-color: var(--bg);
+}
+
+.plate-stage__media {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.plate-stage__image {
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  margin: 0 auto;
+  cursor: zoom-in;
+  transform-origin: center center;
+  transition: transform 250ms ease;
+}
+
+.plate-stage__media.is-zoomed .plate-stage__image {
+  transform: scale(2);
+  cursor: zoom-out;
+}
+
+.plate-ledger {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  font-family: var(--font-mono);
+}
+
+.plate-ledger__top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plate-ledger__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.plate-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 300ms ease;
+}
+
+.plate-spread.is-jump-target .plate-id {
+  color: var(--accent-observed);
+}
+
+.epistemic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.epistemic-badge--observed {
+  color: var(--accent-observed);
+}
+
+.epistemic-badge--prearrival,
+.epistemic-badge--unknown {
+  color: var(--accent-prearrival);
+}
+
+.epistemic-badge--retained {
+  color: var(--accent-retained);
+}
+
+.epistemic-badge--inferred {
+  color: var(--accent-inferred);
+}
+
+.plate-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.plate-spread[data-polarity="light"] .plate-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.plate-category {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.plate-caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.plate-spread[data-polarity="light"] .plate-caption {
+  font-family: var(--font-serif);
+  font-size: 0.96875rem;
+  line-height: 1.6;
+}
+
+/* Docked Ledger Controls (Zero floating overlays on media) */
+.ledger-controls {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ledger-group-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ledger-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ledger-btn {
+  border: 1px solid var(--rule);
+  padding: 5px 9px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ledger-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.ledger-btn[aria-pressed="true"] {
+  border-color: var(--accent-observed);
+  color: var(--accent-observed);
+  background-color: var(--surface-subtle);
+}
+
+.ledger-btn--alert[aria-pressed="true"] {
+  border-color: var(--accent-prearrival);
+  color: var(--accent-prearrival);
+}
+
+.ledger-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ledger-kv {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-kv__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.75rem;
+}
+
+.ledger-kv__row dt {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ledger-kv__row dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-scrubber {
+  width: 100%;
+  accent-color: var(--accent-observed);
+}
+
+.plate-ledger__bottom {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ref-chip {
+  border: 1px solid var(--rule);
+  padding: 3px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ref-chip:hover {
+  border-color: var(--accent-observed);
+  color: var(--accent-observed);
+}
+
+.plate-provenance {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ==================== ASSIMILATED STAGE SUB-LAYOUTS ==================== */
+.stage-dual-svg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.stage-panel {
+  border: 1px solid var(--rule);
+  padding: 14px;
+  background-color: var(--bg);
+}
+
+.stage-panel__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stage-svg {
+  width: 100%;
+  height: auto;
+}
+
+.stage-canvas-wrap {
+  width: 100%;
+  position: relative;
+  border: 1px solid var(--rule);
+  background-color: var(--cutout-bg);
+}
+
+.stage-three-canvas {
+  width: 100%;
+  height: 68vh;
+  min-height: 360px;
+  display: block;
+}
+
+.matrix-grid-96 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.matrix-cell {
+  border: 1px solid var(--rule);
+  padding: 3px;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.matrix-cell[aria-pressed="true"],
+.matrix-cell:hover {
+  border-color: var(--accent-observed);
+}
+
+.matrix-cell canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+.matrix-cell span {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.durand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.durand-cell {
+  border: 1px solid var(--rule);
+  padding: 4px;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.durand-cell[aria-pressed="true"],
+.durand-cell:hover {
+  border-color: var(--accent-observed);
+}
+
+.durand-cell__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--ink-muted);
+}
+
+.atlas-modules-row {
+  display: grid;
+  grid-template-columns: 100fr 100fr 80fr 60fr 60fr;
+  gap: 6px;
+}
+
+.atlas-mod-canvas {
+  width: 100%;
+  height: 36px;
+  image-rendering: pixelated;
+  border: 1px solid var(--rule);
+}
+
+.atlas-hebb-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.atlas-hebb-canvas {
+  width: 140px;
+  height: 140px;
+  image-rendering: pixelated;
+  border: 1px solid var(--rule);
+}
+
+.atlas-res-canvas {
+  width: 100%;
+  height: 54px;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.belief-bar-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 48px;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  margin-bottom: 4px;
+}
+
+.belief-bar-track {
+  height: 6px;
+  border: 1px solid var(--rule);
+  background-color: var(--bg);
+}
+
+.belief-bar-fill {
+  height: 100%;
+  background-color: var(--accent-observed);
+}
+
+/* ==================== BAND 04 · REFERENCES & BIBLIOGRAPHY ==================== */
+.band-apparatus {
+  padding: 36px 32px 64px;
+  background-color: var(--cutout-bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+.band-apparatus .ruled-table {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.band-apparatus .ruled-table th {
+  font-size: 0.6875rem;
+}
+
+.apparatus-note {
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.apparatus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 36px;
+  margin-top: 28px;
+}
+
+.apparatus-block {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 16px;
+}
+
+.apparatus-block--full {
+  grid-column: 1 / -1;
+}
+
+.apparatus-block__title {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.glossary-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.glossary-entry {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+}
+
+.glossary-entry dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.glossary-entry dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.bibliography-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.bib-entry {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.bib-entry__key {
+  display: inline;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 0.65;
+  margin-right: 6px;
+}
+
+.bib-entry__text {
+  display: inline;
+}
+
+.bib-entry__links {
+  display: inline;
+  margin-left: 6px;
+}
+
+.band-apparatus a,
+.bib-link {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 0.7;
+  border-bottom: 1px solid var(--rule);
+  margin-right: 5px;
+  white-space: nowrap;
+}
+
+.band-apparatus a:hover,
+.bib-link:hover {
+  color: var(--ink);
+  opacity: 1;
+  border-bottom-color: var(--rule-strong);
+}
+
+.colophon-box {
+  margin-top: 28px;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* ==================== PRINT FALLBACK HELPERS ==================== */
+.print-only-fallback {
+  display: none;
+}
+
+.neural-interactive {
+  width: 100%;
+}
+
+.neural-print-only {
+  display: none;
+}
+
+.neural-print__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (min-width: 960px) {
+  .band-genealogy {
+    scroll-snap-type: y proximity;
+  }
+
+  .genealogy-period {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 959px) {
+  .index-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    height: var(--rail-mobile-h);
+    flex-direction: row;
+    padding: 0 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rail-status {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .rail-anchors {
+    flex-direction: row;
+    width: auto;
+    border-top: 0;
+    gap: 4px;
+  }
+
+  .rail-anchors li {
+    border-bottom: 0;
+  }
+
+  .rail-anchors a {
+    padding: 4px 6px;
+  }
+
+  .rail-anchors span {
+    display: none;
+  }
+
+  .rail-print-btn {
+    width: auto;
+    padding: 4px 8px;
+  }
+
+  .booklet-shell {
+    margin-left: 0;
+    margin-top: var(--rail-mobile-h);
+  }
+
+  /* Landing screen keeps the full viewport on phones, below the slim top rail. */
+  .band-cover--fullscreen {
+    height: calc(100vh - var(--rail-mobile-h));
+    height: calc(100svh - var(--rail-mobile-h));
+    min-height: calc(100vh - var(--rail-mobile-h));
+  }
+
+  .band-cover--fullscreen .diapolyekran-screen {
+    width: min(100%, calc((100vh - var(--rail-mobile-h)) * 14 / 8));
+    width: min(100%, calc((100svh - var(--rail-mobile-h)) * 14 / 8));
+  }
+
+  .genealogy-period {
+    grid-template-columns: 1fr;
+  }
+
+  .genealogy-sticky {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .genealogy-sticky__inner {
+    position: static;
+  }
+
+  .genealogy-scroll {
+    padding: 24px 18px 36px;
+  }
+
+  .archival-plates-grid,
+  .stage-dual-svg,
+  .apparatus-grid,
+  .glossary-list,
+  .bibliography-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plate-spread {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .plate-stage {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 18px;
+  }
+
+  .matrix-grid-96 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .atlas-hebb-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== PRINT / JURY PDF ==================== */
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  .index-rail,
+  .index-controls,
+  .ledger-controls,
+  .rail-print-btn,
+  .cover-actions,
+  .band-index {
+    display: none !important;
+  }
+
+  .booklet-shell {
+    margin: 0 !important;
+  }
+
+  .band-cover,
+  .genealogy-period,
+  .plate-spread {
+    break-after: page;
+    page-break-after: always;
+    min-height: auto;
+  }
+
+  /* A brought-forward archival plate never lands in the print frame. */
+  .plate-viewer {
+    display: none !important;
+  }
+
+  /* Band 00 prints Cue 0 as a static 14:8 frame, never a blank canvas. */
+  .band-cover--fullscreen {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    page-break-inside: avoid;
+  }
+
+  .band-cover--fullscreen .diapolyekran-screen {
+    width: 100%;
+    max-width: 100%;
+    max-height: 175mm;
+  }
+
+  .diapolyekran-screen {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .genealogy-sticky__inner {
+    position: static;
+  }
+
+  .stage-three-canvas {
+    display: none !important;
+  }
+
+  .neural-interactive {
+    display: none !important;
+  }
+
+  .neural-print-only {
+    display: block !important;
+  }
+
+  .neural-print-only .stage-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .print-only-fallback {
+    display: block !important;
+  }
+}

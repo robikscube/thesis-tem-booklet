@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Light checkpoint ledger table">
+  <rect width="320" height="200" fill="#F3F5F7"/>
+  <text x="14" y="24" fill="#111317" font-family="Newsreader, serif" font-size="13">The Experiment Index</text>
+  <text x="14" y="36" fill="#5A626E" font-family="IBM Plex Mono, monospace" font-size="5.5" letter-spacing="0.8">21 AUDITED CHECKPOINTS · VALIDATION ONLY</text>
+  <g stroke="rgba(17,19,23,0.14)">
+    <line x1="14" y1="44" x2="306" y2="44"/>
+    <line x1="14" y1="54" x2="306" y2="54"/>
+    <line x1="14" y1="188" x2="306" y2="188"/>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="5" fill="#5A626E">
+    <text x="14" y="50">RUN</text><text x="112" y="50">SCALE</text><text x="160" y="50">UPD</text><text x="196" y="50">RECALL</text><text x="250" y="50">CLASS</text>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="5" fill="#111317">
+    <text x="14" y="64">house3_4x4_10k</text><text x="112" y="64">4×4</text><text x="160" y="64">10K</text><text x="196" y="64">100%</text><text x="250" y="64">2</text>
+    <text x="14" y="76">house3_5x5_warm</text><text x="112" y="76">5×5</text><text x="160" y="76">5K</text><text x="196" y="76">72.9%</text><text x="250" y="76">2</text>
+    <text x="14" y="88">native_closures</text><text x="112" y="88">17R</text><text x="160" y="88">10K</text><text x="196" y="88">98.0%</text><text x="250" y="88">2</text>
+    <text x="14" y="100">p2_diverse96_13</text><text x="112" y="100">17R</text><text x="160" y="100">10K</text><text x="196" y="100">100%</text><text x="250" y="100">3</text>
+    <text x="14" y="112">p2_single_13</text><text x="112" y="112">17R</text><text x="160" y="112">10K</text><text x="196" y="112">5.6%</text><text x="250" y="112">4</text>
+    <text x="14" y="124">p1_diverse96_13</text><text x="112" y="124">17R</text><text x="160" y="124">10K</text><text x="196" y="124">54.2%</text><text x="250" y="124">2</text>
+    <text x="14" y="136">pilot_100_single</text><text x="112" y="136">17R</text><text x="160" y="136">100</text><text x="196" y="136">1.4%</text><text x="250" y="136">4</text>
+  </g>
+  <g>
+    <rect x="206" y="60" width="38" height="2.5" fill="#00F5FF"/>
+    <rect x="206" y="72" width="27" height="2.5" fill="#00F5FF"/>
+    <rect x="206" y="84" width="37" height="2.5" fill="#00F5FF"/>
+    <rect x="206" y="96" width="38" height="2.5" fill="#00F5FF"/>
+    <rect x="206" y="108" width="2" height="2.5" fill="#FF2E2E"/>
+    <rect x="206" y="120" width="20" height="2.5" fill="#00F5FF"/>
+    <rect x="206" y="132" width="1" height="2.5" fill="#7A828C"/>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="4.5" fill="#5A626E">
+    <text x="14" y="158">CYAN · PASSING TRANSFER</text>
+    <text x="112" y="158">SCARLET · BREAKDOWN</text>
+    <text x="210" y="158">SLATE · BASELINE</text>
+  </g>
+  <text x="14" y="176" fill="#5A626E" font-family="IBM Plex Mono, monospace" font-size="4.5" letter-spacing="0.5">READ ACROSS: WHERE ONE-PLAN MEMORY COLLAPSES</text>
+</svg>

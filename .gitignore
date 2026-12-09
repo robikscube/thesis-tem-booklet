@@ -1,0 +1,27 @@
+﻿# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-*/
+.astro/
+
+# Local tooling / scratch
+.tmp-*/
+.tmp*/
+qa/
+qa-dist-*/
+.qa*/
+*.log
+npm-debug.log*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example

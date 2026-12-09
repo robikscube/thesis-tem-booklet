@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Split threshold comparison with halos and a scarlet target">
+  <rect width="320" height="200" fill="#0A0C0F"/>
+  <line x1="160" y1="24" x2="160" y2="176" stroke="rgba(232,236,240,0.12)"/>
+  <g stroke="rgba(232,236,240,0.16)" fill="none">
+    <path d="M22 92 L52 74 L88 86 L112 66 L132 96 L104 124 L66 130 L38 118 Z M52 74 L66 130 M88 86 L104 124 M112 66 L132 96"/>
+    <path d="M188 92 L218 74 L254 86 L278 66 L298 96 L270 124 L232 130 L204 118 Z M218 74 L232 130 M254 86 L270 124 M278 66 L298 96"/>
+  </g>
+  <g fill="#0A0C0F" stroke="#7A828C" stroke-width="0.6">
+    <rect x="19" y="89" width="5" height="4"/><rect x="49" y="71" width="5" height="4"/><rect x="85" y="83" width="5" height="4"/><rect x="109" y="63" width="5" height="4"/><rect x="129" y="93" width="5" height="4"/><rect x="101" y="121" width="5" height="4"/><rect x="63" y="127" width="5" height="4"/><rect x="35" y="115" width="5" height="4"/>
+    <rect x="185" y="89" width="5" height="4"/><rect x="215" y="71" width="5" height="4"/><rect x="251" y="83" width="5" height="4"/><rect x="275" y="63" width="5" height="4"/><rect x="295" y="93" width="5" height="4"/><rect x="267" y="121" width="5" height="4"/><rect x="229" y="127" width="5" height="4"/><rect x="201" y="115" width="5" height="4"/>
+  </g>
+  <line x1="48" y1="116" x2="112" y2="72" stroke="#FF2E2E" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="108" y="68" width="10" height="10" fill="#FF2E2E" fill-opacity="0.15" stroke="#FF2E2E" stroke-width="1.4"/>
+  <line x1="108" y1="68" x2="118" y2="78" stroke="#FF2E2E"/>
+  <line x1="118" y1="68" x2="108" y2="78" stroke="#FF2E2E"/>
+  <circle cx="214" cy="86" r="17" fill="none" stroke="#00F5FF" stroke-width="1.2" opacity="0.75"/>
+  <circle cx="232" cy="128" r="12" fill="none" stroke="#00F5FF" stroke-width="1" opacity="0.5"/>
+  <circle cx="251" cy="84" r="7" fill="none" stroke="#00F5FF" stroke-width="0.9" opacity="0.35"/>
+  <rect x="211" y="83" width="7" height="7" fill="#00F5FF" fill-opacity="0.2" stroke="#00F5FF" stroke-width="1.2"/>
+  <text x="16" y="20" fill="#FF2E2E" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1">1-PLAN · p 0.94</text>
+  <text x="166" y="20" fill="#00F5FF" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1">96-PLAN · p 0.47</text>
+  <text x="16" y="188" fill="#7A828C" font-family="IBM Plex Mono, monospace" font-size="6" letter-spacing="0.6">BEFORE DOOR · MATCHED PRE-ARRIVAL DISTRIBUTIONS</text>
+  <text x="304" y="188" fill="#7A828C" font-family="IBM Plex Mono, monospace" font-size="6" text-anchor="end" letter-spacing="0.6">AFTER ENTRY · CYAN VERIFIED</text>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "name": "thesis-tem-booklet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Third Map — machine memory and space: single-page research booklet (Astro).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check:media && astro check && astro build",
+    "preview": "astro preview",
+    "audit:drift": "node scripts/audit-drift.mjs",
+    "check:media": "node scripts/check-media.mjs",
+    "check": "astro check",
+    "verify": "npm run audit:drift && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/mdx": "^4.2.0",
+    "@astrojs/react": "^4.2.0",
+    "astro": "^5.5.4",
+    "katex": "^0.16.21",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "three": "^0.174.0",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.174.0"
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Four latent maps of the same access plan">
+  <rect width="320" height="200" fill="#0A0C0F"/>
+  <g stroke="rgba(232,236,240,0.14)" fill="none">
+    <rect x="10" y="28" width="72" height="150"/>
+    <rect x="86" y="28" width="72" height="150"/>
+    <rect x="162" y="28" width="72" height="150"/>
+    <rect x="238" y="28" width="72" height="150"/>
+  </g>
+  <g stroke="#7A828C" stroke-width="0.7" fill="none">
+    <path d="M24 60 L50 60 M50 60 L50 96 M50 96 L66 96 M50 96 L36 120 M36 120 L46 140 M66 96 L66 132"/>
+    <rect x="22" y="56" width="6" height="5" fill="#0A0C0F" stroke="#7A828C"/>
+    <rect x="47" y="56" width="6" height="5" fill="#0A0C0F" stroke="#7A828C"/>
+    <rect x="63" y="93" width="6" height="5" fill="#0A0C0F" stroke="#7A828C"/>
+    <rect x="33" y="117" width="6" height="5" fill="#0A0C0F" stroke="#7A828C"/>
+    <rect x="43" y="137" width="6" height="5" fill="#0A0C0F" stroke="#7A828C"/>
+    <rect x="63" y="129" width="6" height="5" fill="#0A0C0F" stroke="#7A828C"/>
+  </g>
+  <g stroke="#FF2E2E" stroke-width="1.1" fill="none" stroke-dasharray="3 2">
+    <path d="M100 70 L124 84 L112 112 L132 138 M112 112 L96 128 M124 84 L144 66"/>
+  </g>
+  <g fill="#0A0C0F" stroke="#FF2E2E" stroke-width="0.9">
+    <rect x="97" y="67" width="6" height="5"/><rect x="121" y="81" width="6" height="5"/>
+    <rect x="109" y="109" width="6" height="5"/><rect x="129" y="135" width="6" height="5"/>
+    <rect x="93" y="125" width="6" height="5"/><rect x="141" y="63" width="6" height="5"/>
+  </g>
+  <g stroke="#00F5FF" stroke-width="1.1" fill="none">
+    <path d="M176 72 L198 64 L214 88 L202 116 L180 104 L176 72 M198 64 L198 108 M214 88 L222 128"/>
+  </g>
+  <g fill="#0A0C0F" stroke="#00F5FF" stroke-width="0.9">
+    <rect x="173" y="69" width="6" height="5"/><rect x="195" y="61" width="6" height="5"/>
+    <rect x="211" y="85" width="6" height="5"/><rect x="199" y="113" width="6" height="5"/>
+    <rect x="177" y="101" width="6" height="5"/><rect x="219" y="125" width="6" height="5"/>
+  </g>
+  <g stroke="#E8ECF0" stroke-width="0.8" fill="none">
+    <path d="M254 70 L276 58 L294 82 L286 116 L262 132 L250 104 L254 70 M276 58 L262 132 M294 82 L286 116"/>
+  </g>
+  <g fill="#0A0C0F" stroke="#E8ECF0" stroke-width="0.8">
+    <rect x="251" y="67" width="6" height="5"/><rect x="273" y="55" width="6" height="5"/>
+    <rect x="291" y="79" width="6" height="5"/><rect x="283" y="113" width="6" height="5"/>
+    <rect x="259" y="129" width="6" height="5"/><rect x="247" y="101" width="6" height="5"/>
+  </g>
+  <text x="10" y="20" fill="#E8ECF0" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.2">PLAN</text>
+  <text x="86" y="20" fill="#7A828C" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="0.9">1-PLAN</text>
+  <text x="162" y="20" fill="#00F5FF" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="0.9">EMBEDDED</text>
+  <text x="238" y="20" fill="#E8ECF0" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="0.9">DIVERSE-96</text>
+  <text x="10" y="192" fill="#7A828C" font-family="IBM Plex Mono, monospace" font-size="6" letter-spacing="0.7">SAME 17 ROOMS · SAME 23 EDGES · FOUR PROJECTIONS</text>
+</svg>

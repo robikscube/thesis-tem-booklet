@@ -1,0 +1,224 @@
+---
+import { getCollection } from 'astro:content';
+import { withBase } from '../lib/paths';
+import { type PlateMeta } from './plates/PlateSpreadFrame';
+import VideoStage from './plates/VideoStage';
+import House3ThreePlate from './plates/House3ThreePlate';
+import ProjectionStatesPlate from './plates/ProjectionStatesPlate';
+import AccessGraphPlate from './plates/AccessGraphPlate';
+import TemNetworkPlate from './plates/TemNetworkPlate';
+import House3ReplayPlate from './plates/House3ReplayPlate';
+import DurandTypologyPlate from './plates/DurandTypologyPlate';
+import AdjacencyMatrixPlate from './plates/AdjacencyMatrixPlate';
+import Study1Batch1Plate from './plates/Study1Batch1Plate';
+import TemRecallAtlasPlate from './plates/TemRecallAtlasPlate';
+import RoomFromTreePlate from './plates/RoomFromTreePlate';
+import TwoSpeedBrainPlate from './plates/neural/TwoSpeedBrainPlate';
+import LatentMorphologyPlate from './plates/neural/LatentMorphologyPlate';
+import TrainingCrystallizationPlate from './plates/neural/TrainingCrystallizationPlate';
+import ThresholdUncertaintyPlate from './plates/neural/ThresholdUncertaintyPlate';
+import CheckpointLedgerPlate from './plates/neural/CheckpointLedgerPlate';
+
+const plateEntries = (await getCollection('plates')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+function toMeta(entry: (typeof plateEntries)[number]): PlateMeta {
+  return {
+    id: entry.data.id,
+    anchorId: `plate-${entry.data.id.replace('.', '-')}`,
+    title: entry.data.title,
+    category: entry.data.category,
+    epistemicState: entry.data.epistemicState,
+    theme: entry.data.theme,
+    caption: entry.data.caption,
+    citations: entry.data.citations,
+    crossLinks: entry.data.crossLinks,
+    provenance: entry.data.provenance,
+  };
+}
+---
+
+<section id="band-03" class="band-plates" data-band="03" data-polarity="dark">
+  <header class="band-header band-header--mono">
+    <span class="band-header__id">03 · Apparatus ({plateEntries.length})</span>
+    <h2 class="band-header__title">Apparatus</h2>
+  </header>
+
+  {plateEntries.map((entry) => {
+    const meta = toMeta(entry);
+    const { mediaType, component, src, alt, thumbnail } = entry.data;
+
+    if (mediaType === 'three' && component === 'House3ThreePlate') {
+      return <House3ThreePlate client:visible plate={meta} />;
+    }
+
+    if (mediaType === 'interactive') {
+      if (component === 'TwoSpeedBrainPlate') {
+        return <TwoSpeedBrainPlate client:visible plate={meta} />;
+      }
+      if (component === 'LatentMorphologyPlate') {
+        return <LatentMorphologyPlate client:visible plate={meta} />;
+      }
+      if (component === 'TrainingCrystallizationPlate') {
+        return <TrainingCrystallizationPlate client:visible plate={meta} />;
+      }
+      if (component === 'ThresholdUncertaintyPlate') {
+        return <ThresholdUncertaintyPlate client:visible plate={meta} />;
+      }
+      if (component === 'CheckpointLedgerPlate') {
+        return <CheckpointLedgerPlate client:visible plate={meta} />;
+      }
+      if (component === 'ProjectionStatesPlate') {
+        return <ProjectionStatesPlate client:visible plate={meta} />;
+      }
+      if (component === 'AccessGraphPlate') {
+        return <AccessGraphPlate client:visible plate={meta} />;
+      }
+      if (component === 'TemNetworkPlate') {
+        return <TemNetworkPlate client:visible plate={meta} />;
+      }
+      if (component === 'House3ReplayPlate') {
+        return <House3ReplayPlate client:visible plate={meta} />;
+      }
+      if (component === 'DurandTypologyPlate') {
+        return <DurandTypologyPlate client:visible plate={meta} />;
+      }
+      if (component === 'AdjacencyMatrixPlate') {
+        return <AdjacencyMatrixPlate client:visible plate={meta} />;
+      }
+      if (component === 'Study1Batch1Plate') {
+        return <Study1Batch1Plate client:visible plate={meta} />;
+      }
+      if (component === 'TemRecallAtlasPlate') {
+        return <TemRecallAtlasPlate client:visible plate={meta} />;
+      }
+      if (component === 'RoomFromTreePlate') {
+        return <RoomFromTreePlate client:visible plate={meta} />;
+      }
+    }
+
+    if (mediaType === 'video' && src) {
+      return (
+        <article
+          id={meta.anchorId}
+          class="plate-spread"
+          data-polarity={meta.theme}
+          data-plate-id={meta.id}
+        >
+          <div class="plate-stage">
+            <VideoStage client:visible src={src} poster={thumbnail} />
+          </div>
+          <aside class="plate-ledger">
+            <div class="plate-ledger__top">
+              <div class="plate-ledger__meta">
+                <span class="plate-id">{meta.id}</span>
+                <span class={`epistemic-badge epistemic-badge--${meta.epistemicState.toLowerCase()}`}>
+                  <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+                    <circle cx="4" cy="4" r="3" fill="currentColor" />
+                  </svg>
+                  {meta.epistemicState}
+                </span>
+              </div>
+              <div class="plate-category">{meta.category}</div>
+              <h3 class="plate-title">{meta.title}</h3>
+              <p class="plate-caption">{meta.caption}</p>
+            </div>
+            <div class="plate-ledger__bottom">
+              {meta.crossLinks.length > 0 && (
+                <div class="chip-row">
+                  {meta.crossLinks.map((lnk) => (
+                    <a href={`#${lnk.targetId}`} class="ref-chip" data-jump-target={lnk.targetId}>
+                      → {lnk.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+              {meta.citations.length > 0 && (
+                <div class="chip-row">
+                  {meta.citations.map((key) => (
+                    <a href={`#bib-${key}`} class="ref-chip" data-jump-target={`bib-${key}`}>
+                      {key}
+                    </a>
+                  ))}
+                </div>
+              )}
+              {meta.provenance && <div class="plate-provenance">{meta.provenance}</div>}
+            </div>
+          </aside>
+        </article>
+      );
+    }
+
+    return (
+      <article
+        id={meta.anchorId}
+        class="plate-spread"
+        data-polarity={meta.theme}
+        data-plate-id={meta.id}
+      >
+        <div class="plate-stage">
+          {src && (
+            <div class="plate-stage__media" data-zoom-toggle title="Click to toggle 2x optical zoom">
+              <img
+                src={withBase(src)}
+                alt={alt || meta.title}
+                class="plate-stage__image"
+                loading="lazy"
+              />
+            </div>
+          )}
+        </div>
+
+        <aside class="plate-ledger">
+          <div class="plate-ledger__top">
+            <div class="plate-ledger__meta">
+              <span class="plate-id">PLATE {meta.id}</span>
+              <span class={`epistemic-badge epistemic-badge--${meta.epistemicState.toLowerCase()}`}>
+                <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+                  <circle cx="4" cy="4" r="3" fill="currentColor" />
+                </svg>
+                {meta.epistemicState}
+              </span>
+            </div>
+            <div class="plate-category">{meta.category}</div>
+            <h3 class="plate-title">{meta.title}</h3>
+            <p class="plate-caption">{meta.caption}</p>
+          </div>
+
+          <div class="plate-ledger__bottom">
+            {meta.crossLinks.length > 0 && (
+              <div class="chip-row">
+                {meta.crossLinks.map((lnk) => (
+                  <a
+                    href={`#${lnk.targetId}`}
+                    class="ref-chip"
+                    data-jump-target={lnk.targetId}
+                  >
+                    → {lnk.label}
+                  </a>
+                ))}
+              </div>
+            )}
+            {meta.citations.length > 0 && (
+              <div class="chip-row">
+                {meta.citations.map((key) => (
+                  <a
+                    href={`#bib-${key}`}
+                    class="ref-chip"
+                    data-jump-target={`bib-${key}`}
+                  >
+                    {key}
+                  </a>
+                ))}
+              </div>
+            )}
+            {meta.provenance && (
+              <div class="plate-provenance">{meta.provenance}</div>
+            )}
+          </div>
+        </aside>
+      </article>
+    );
+  })}
+</section>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IndexRail from '../components/IndexRail.astro';
+import Band00Cover from '../components/Band00Cover.astro';
+import Band01Genealogy from '../components/Band01Genealogy.astro';
+import Band02Index, { type IndexPlateItem } from '../components/Band02Index';
+import Band03Plates from '../components/Band03Plates.astro';
+import Band04Apparatus from '../components/Band04Apparatus.astro';
+
+const plateEntries = (await getCollection('plates')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const indexPlates: IndexPlateItem[] = plateEntries.map((entry) => ({
+  id: entry.data.id,
+  anchorId: `plate-${entry.data.id.replace('.', '-')}`,
+  title: entry.data.title,
+  category: entry.data.category,
+  epistemicState: entry.data.epistemicState,
+  theme: entry.data.theme,
+  mediaType: entry.data.mediaType,
+  thumbnail: entry.data.thumbnail ?? entry.data.src,
+}));
+---
+
+<BaseLayout>
+  <IndexRail />
+  <main class="booklet-shell">
+    <Band00Cover />
+    <Band01Genealogy />
+    <Band02Index client:load plates={indexPlates} />
+    <Band03Plates />
+    <Band04Apparatus />
+  </main>
+</BaseLayout>

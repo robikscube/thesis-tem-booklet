@@ -1,0 +1,1719 @@
+{
+ "schema": "tem.booklet.neural_plates.v1",
+ "plate": "03.12",
+ "generated_utc": "2026-12-09T03:41:44+00:00",
+ "method": "Kruskal MDS of real 120-d g_t room centroids on one fixed 17-room validation return; the 2D embedding is similarity-aligned (Procrustes, no reflection) to the evaluator access plan. Edge status uses pre-arrival x_logits[2] hits.",
+ "graph": {
+  "id": "study1-fresh-validation-000",
+  "root": 0,
+  "nodes": [
+   {
+    "id": 0,
+    "depth": 0,
+    "x": 7.0,
+    "y": 35.2708
+   },
+   {
+    "id": 1,
+    "depth": 1,
+    "x": 35.6667,
+    "y": 18.5
+   },
+   {
+    "id": 2,
+    "depth": 2,
+    "x": 64.3333,
+    "y": 12.75
+   },
+   {
+    "id": 3,
+    "depth": 3,
+    "x": 93.0,
+    "y": 7.0
+   },
+   {
+    "id": 4,
+    "depth": 3,
+    "x": 93.0,
+    "y": 12.75
+   },
+   {
+    "id": 5,
+    "depth": 3,
+    "x": 93.0,
+    "y": 18.5
+   },
+   {
+    "id": 6,
+    "depth": 2,
+    "x": 64.3333,
+    "y": 24.25
+   },
+   {
+    "id": 7,
+    "depth": 1,
+    "x": 35.6667,
+    "y": 37.1875
+   },
+   {
+    "id": 8,
+    "depth": 2,
+    "x": 64.3333,
+    "y": 32.875
+   },
+   {
+    "id": 9,
+    "depth": 3,
+    "x": 93.0,
+    "y": 30.0
+   },
+   {
+    "id": 10,
+    "depth": 3,
+    "x": 93.0,
+    "y": 35.75
+   },
+   {
+    "id": 11,
+    "depth": 2,
+    "x": 64.3333,
+    "y": 41.5
+   },
+   {
+    "id": 12,
+    "depth": 3,
+    "x": 93.0,
+    "y": 41.5
+   },
+   {
+    "id": 13,
+    "depth": 1,
+    "x": 35.6667,
+    "y": 50.125
+   },
+   {
+    "id": 14,
+    "depth": 2,
+    "x": 64.3333,
+    "y": 50.125
+   },
+   {
+    "id": 15,
+    "depth": 3,
+    "x": 93.0,
+    "y": 47.25
+   },
+   {
+    "id": 16,
+    "depth": 3,
+    "x": 93.0,
+    "y": 53.0
+   }
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "depths": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   2,
+   3,
+   1,
+   2,
+   3,
+   3
+  ],
+  "names": [
+   "capacity-space-00",
+   "capacity-space-01",
+   "capacity-space-02",
+   "capacity-space-03",
+   "capacity-space-04",
+   "capacity-space-05",
+   "capacity-space-06",
+   "capacity-space-07",
+   "capacity-space-08",
+   "capacity-space-09",
+   "capacity-space-10",
+   "capacity-space-11",
+   "capacity-space-12",
+   "capacity-space-13",
+   "capacity-space-14",
+   "capacity-space-15",
+   "capacity-space-16"
+  ],
+  "viewBox": [
+   0,
+   0,
+   100.0,
+   60.0
+  ]
+ },
+ "assignment": [
+  38,
+  18,
+  32,
+  8,
+  33,
+  40,
+  29,
+  37,
+  34,
+  1,
+  39,
+  35,
+  3,
+  42,
+  43,
+  28,
+  4
+ ],
+ "walk": {
+  "nodes": [
+   0,
+   7,
+   11,
+   12,
+   10,
+   8,
+   7,
+   0,
+   13,
+   14,
+   16,
+   14,
+   15,
+   14,
+   13,
+   0,
+   1,
+   6,
+   1,
+   2,
+   3,
+   2,
+   5,
+   2,
+   1,
+   0,
+   7,
+   11,
+   7,
+   8,
+   9,
+   8,
+   7,
+   0,
+   1,
+   2,
+   4,
+   2,
+   1,
+   0,
+   13,
+   14,
+   13,
+   0,
+   7,
+   8,
+   10,
+   12
+  ],
+  "actions": [
+   3,
+   3,
+   2,
+   4,
+   1,
+   1,
+   1,
+   5,
+   2,
+   3,
+   1,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   1,
+   2,
+   2,
+   1,
+   5,
+   1,
+   1,
+   1,
+   3,
+   3,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   3,
+   1,
+   1,
+   1,
+   5,
+   2,
+   1,
+   1,
+   3,
+   2,
+   3,
+   4
+  ],
+  "cues": [
+   38,
+   37,
+   35,
+   3,
+   39,
+   34,
+   37,
+   38,
+   42,
+   43,
+   4,
+   43,
+   28,
+   43,
+   42,
+   38,
+   18,
+   29,
+   18,
+   32,
+   8,
+   32,
+   40,
+   32,
+   18,
+   38,
+   37,
+   35,
+   37,
+   34,
+   1,
+   34,
+   37,
+   38,
+   18,
+   32,
+   33,
+   32,
+   18,
+   38,
+   42,
+   43,
+   42,
+   38,
+   37,
+   34,
+   39
+  ],
+  "length": 47,
+  "rooms_visited": 17
+ },
+ "panels": [
+  {
+   "key": "evaluator",
+   "label": "EVALUATOR GROUND TRUTH",
+   "regime": "Access graph",
+   "geometric_class": null,
+   "validation_recall": null,
+   "source": "authored 17-room adjacency · orthogonal tree layout",
+   "coords": [
+    [
+     7.0,
+     35.2708
+    ],
+    [
+     35.6667,
+     18.5
+    ],
+    [
+     64.3333,
+     12.75
+    ],
+    [
+     93.0,
+     7.0
+    ],
+    [
+     93.0,
+     12.75
+    ],
+    [
+     93.0,
+     18.5
+    ],
+    [
+     64.3333,
+     24.25
+    ],
+    [
+     35.6667,
+     37.1875
+    ],
+    [
+     64.3333,
+     32.875
+    ],
+    [
+     93.0,
+     30.0
+    ],
+    [
+     93.0,
+     35.75
+    ],
+    [
+     64.3333,
+     41.5
+    ],
+    [
+     93.0,
+     41.5
+    ],
+    [
+     35.6667,
+     50.125
+    ],
+    [
+     64.3333,
+     50.125
+    ],
+    [
+     93.0,
+     47.25
+    ],
+    [
+     93.0,
+     53.0
+    ]
+   ],
+   "alignment_r2": 1.0,
+   "pca_explained": null,
+   "hit_rate": null,
+   "mean_p_true": null,
+   "edges": [
+    {
+     "a": 0,
+     "b": 1,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 0,
+     "b": 7,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 0,
+     "b": 13,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 1,
+     "b": 6,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 2,
+     "b": 5,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 5,
+     "b": 9,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 6,
+     "b": 8,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 7,
+     "b": 8,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 7,
+     "b": 11,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 7,
+     "b": 13,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 8,
+     "b": 9,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 8,
+     "b": 10,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 10,
+     "b": 12,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 11,
+     "b": 12,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 11,
+     "b": 14,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 13,
+     "b": 14,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 14,
+     "b": 15,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 14,
+     "b": 16,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    },
+    {
+     "a": 15,
+     "b": 16,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "base"
+    }
+   ]
+  },
+  {
+   "key": "single",
+   "label": "1-PLAN CONTROL · COLLAGE",
+   "regime": "Frozen checkpoint · same walk",
+   "geometric_class": "4. Heuristic Collage",
+   "validation_recall": 0.0556,
+   "source": "training / checkpoint.pt",
+   "checkpoint_sha256": "12cd77322e0c65bdd89816472715f19dbea4c11b80f93f23c88333392c3f092c",
+   "coords": [
+    [
+     30.2394,
+     15.0509
+    ],
+    [
+     41.6648,
+     18.5955
+    ],
+    [
+     51.5838,
+     18.3688
+    ],
+    [
+     62.5259,
+     7.0
+    ],
+    [
+     69.7606,
+     20.706
+    ],
+    [
+     59.7752,
+     18.0119
+    ],
+    [
+     57.0424,
+     33.8396
+    ],
+    [
+     34.4039,
+     36.5117
+    ],
+    [
+     51.5393,
+     26.8022
+    ],
+    [
+     47.6141,
+     9.1424
+    ],
+    [
+     48.9212,
+     34.9421
+    ],
+    [
+     50.0834,
+     53.0
+    ],
+    [
+     67.6729,
+     32.5327
+    ],
+    [
+     40.0368,
+     23.718
+    ],
+    [
+     47.3726,
+     16.6796
+    ],
+    [
+     56.2342,
+     9.9697
+    ],
+    [
+     62.2809,
+     24.1808
+    ]
+   ],
+   "alignment_r2": 0.374,
+   "mds_stress": 0.2548,
+   "spearman_hop": -0.0424,
+   "hit_rate": 0.4468,
+   "mean_p_true": 0.4396,
+   "target_hit": false,
+   "target_p_true": 0.00016,
+   "edges": [
+    {
+     "a": 0,
+     "b": 1,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 2,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 0,
+     "b": 7,
+     "traversals": 4,
+     "scored": 4,
+     "hits": 4,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 0,
+     "b": 13,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 2,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 1,
+     "b": 6,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 0,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 5,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 0,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 5,
+     "b": 9,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 6,
+     "b": 8,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 7,
+     "b": 8,
+     "traversals": 4,
+     "scored": 4,
+     "hits": 3,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 7,
+     "b": 11,
+     "traversals": 2,
+     "scored": 2,
+     "hits": 2,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 7,
+     "b": 13,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 8,
+     "b": 9,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 8,
+     "b": 10,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 0,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 10,
+     "b": 12,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 0,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 11,
+     "b": 12,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 11,
+     "b": 14,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 13,
+     "b": 14,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 1,
+     "misses": 2,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 14,
+     "b": 15,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 14,
+     "b": 16,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 0,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 15,
+     "b": 16,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    }
+   ]
+  },
+  {
+   "key": "embedded",
+   "label": "EMBEDDED · P1 10K",
+   "regime": "Frozen checkpoint · same walk",
+   "geometric_class": "2. Stress-Minimized Embedded Graph",
+   "validation_recall": 0.5417,
+   "source": "training / checkpoint.pt",
+   "checkpoint_sha256": "879354f8ecd1421bbbc6e58ac674d9d402106181d4e64ef28387323c37b300d0",
+   "coords": [
+    [
+     34.0979,
+     53.0
+    ],
+    [
+     25.3738,
+     28.4878
+    ],
+    [
+     45.5583,
+     30.4267
+    ],
+    [
+     63.2476,
+     43.641
+    ],
+    [
+     74.3572,
+     35.7716
+    ],
+    [
+     61.654,
+     49.1045
+    ],
+    [
+     49.4855,
+     14.6087
+    ],
+    [
+     26.4107,
+     22.3237
+    ],
+    [
+     48.5075,
+     24.812
+    ],
+    [
+     64.3568,
+     37.6233
+    ],
+    [
+     71.9179,
+     40.101
+    ],
+    [
+     52.0411,
+     7.0
+    ],
+    [
+     74.6262,
+     25.1451
+    ],
+    [
+     26.6893,
+     35.5483
+    ],
+    [
+     44.7668,
+     20.3458
+    ],
+    [
+     67.12,
+     25.753
+    ],
+    [
+     70.8304,
+     17.1261
+    ]
+   ],
+   "alignment_r2": 0.2467,
+   "mds_stress": 0.2056,
+   "spearman_hop": 0.0078,
+   "hit_rate": 0.6383,
+   "mean_p_true": 0.6031,
+   "target_hit": true,
+   "target_p_true": 0.61393,
+   "edges": [
+    {
+     "a": 0,
+     "b": 1,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 0,
+     "b": 7,
+     "traversals": 4,
+     "scored": 4,
+     "hits": 4,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 0,
+     "b": 13,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 1,
+     "b": 6,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 5,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 5,
+     "b": 9,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 6,
+     "b": 8,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 7,
+     "b": 8,
+     "traversals": 4,
+     "scored": 4,
+     "hits": 4,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 7,
+     "b": 11,
+     "traversals": 2,
+     "scored": 2,
+     "hits": 2,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 7,
+     "b": 13,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 8,
+     "b": 9,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 8,
+     "b": 10,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 0,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 10,
+     "b": 12,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 11,
+     "b": 12,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 11,
+     "b": 14,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 13,
+     "b": 14,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 14,
+     "b": 15,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 14,
+     "b": 16,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 15,
+     "b": 16,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    }
+   ]
+  },
+  {
+   "key": "diverse96",
+   "label": "DIVERSE-96 · NON-METRIC",
+   "regime": "Frozen checkpoint · same walk",
+   "geometric_class": "3. Non-Metric Labeled Graph",
+   "validation_recall": 1.0,
+   "source": "training / checkpoint.pt",
+   "checkpoint_sha256": "5b014da9bda1e940f69ad4608ddd97f052c17afed476b1312bd826b842544c01",
+   "coords": [
+    [
+     26.5906,
+     31.2288
+    ],
+    [
+     36.4297,
+     16.5847
+    ],
+    [
+     44.0558,
+     27.043
+    ],
+    [
+     61.6514,
+     17.5138
+    ],
+    [
+     53.3968,
+     13.0744
+    ],
+    [
+     58.1314,
+     10.969
+    ],
+    [
+     37.9809,
+     38.6476
+    ],
+    [
+     33.4109,
+     7.0
+    ],
+    [
+     43.3323,
+     33.6247
+    ],
+    [
+     57.1027,
+     24.9343
+    ],
+    [
+     66.0177,
+     37.4982
+    ],
+    [
+     45.145,
+     53.0
+    ],
+    [
+     63.3957,
+     46.3202
+    ],
+    [
+     32.4294,
+     20.3994
+    ],
+    [
+     47.5233,
+     37.0734
+    ],
+    [
+     66.934,
+     21.1437
+    ],
+    [
+     73.4094,
+     25.94
+    ]
+   ],
+   "alignment_r2": 0.5178,
+   "mds_stress": 0.2575,
+   "spearman_hop": 0.1069,
+   "hit_rate": 0.6383,
+   "mean_p_true": 0.6117,
+   "target_hit": true,
+   "target_p_true": 0.97474,
+   "edges": [
+    {
+     "a": 0,
+     "b": 1,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 0,
+     "b": 7,
+     "traversals": 4,
+     "scored": 4,
+     "hits": 4,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 0,
+     "b": 13,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 1,
+     "b": 2,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 1,
+     "b": 6,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 2,
+     "b": 5,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 5,
+     "b": 9,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 6,
+     "b": 8,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 7,
+     "b": 8,
+     "traversals": 4,
+     "scored": 4,
+     "hits": 3,
+     "misses": 1,
+     "cycle": true,
+     "status": "break"
+    },
+    {
+     "a": 7,
+     "b": 11,
+     "traversals": 2,
+     "scored": 2,
+     "hits": 2,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 7,
+     "b": 13,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 8,
+     "b": 9,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 8,
+     "b": 10,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 10,
+     "b": 12,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 11,
+     "b": 12,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 11,
+     "b": 14,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    },
+    {
+     "a": 13,
+     "b": 14,
+     "traversals": 3,
+     "scored": 3,
+     "hits": 3,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 14,
+     "b": 15,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 14,
+     "b": 16,
+     "traversals": 1,
+     "scored": 1,
+     "hits": 1,
+     "misses": 0,
+     "cycle": true,
+     "status": "loop"
+    },
+    {
+     "a": 15,
+     "b": 16,
+     "traversals": 0,
+     "scored": 0,
+     "hits": 0,
+     "misses": 0,
+     "cycle": true,
+     "status": "cycle"
+    }
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "panel": "single",
+   "checkpoint": "container-runs\\study1-phase2-prep-20261127\\models\\single-seed20261113\\training\\checkpoint.pt",
+   "checkpoint_sha256": "12cd77322e0c65bdd89816472715f19dbea4c11b80f93f23c88333392c3f092c",
+   "inv_var_guard": "stock"
+  },
+  {
+   "panel": "embedded",
+   "checkpoint": "container-runs\\study1-continuation-20261116\\runs\\diverse96-seed20261113\\training\\checkpoint.pt",
+   "checkpoint_sha256": "879354f8ecd1421bbbc6e58ac674d9d402106181d4e64ef28387323c37b300d0",
+   "inv_var_guard": "stock"
+  },
+  {
+   "panel": "diverse96",
+   "checkpoint": "container-runs\\study1-phase2-prep-20261127\\models\\diverse96-seed20261113\\training\\checkpoint.pt",
+   "checkpoint_sha256": "5b014da9bda1e940f69ad4608ddd97f052c17afed476b1312bd826b842544c01",
+   "inv_var_guard": "stock"
+  }
+ ],
+ "guardrails": {
+  "sealed_split_read": false,
+  "slow_weights_frozen": true,
+  "fresh_fast_memory_per_episode": true,
+  "graph_split": "validation"
+ }
+}

@@ -1,0 +1,88 @@
+{
+  "projectDetails": [
+    { "label": "Author", "value": "Robin Wang" },
+    { "label": "Title", "value": "The Third Map: Exploring Spatial Intuition inside Machine World Models" },
+    { "label": "Output Type", "value": "Interim Review Dossier, Bounded Computational Case Study & 1:20 Projected Architectural Model" },
+    { "label": "Course", "value": "ARCH 676 — Design and Construction 3 (M.Arch., Fall 2026)" },
+    { "label": "Institution", "value": "Peter Guo-hua Fu School of Architecture, McGill University, Montreal" },
+    { "label": "Advisor", "value": "Prof. Theodora Vardouli" },
+    { "label": "Studio Coordinators", "value": "David Theodore (Studio Coordinator), Howard Davies (Reviews Coordinator)" },
+    { "label": "Review Dates", "value": "9–11 December 2026 (Interim / End-of-Term Review)" },
+    {
+      "label": "Physical Artefact",
+      "value": "1:20 3-Tier Stepped Cutaway of House 3 (Ferme du Manet, ~600 × 500 mm on ~660 × 560 mm raw wood/MDF baseplate); Peterboro 52pt Gray/Black Mounting Board (1.32 mm); 100–170 gsm Translucent Vellum Partitions; 1:20 Matte-Grey PLA NVIDIA SimReady Domestic Furniture; Standard-Throw Epson 35° Projection Rig"
+    },
+    {
+      "label": "Computational Case",
+      "value": "Tolman–Eichenbaum Machine (torch_tem, pinned upstream commit bf103fb); verified House 3 4×4 & 5×5/6×6 runs and Study 1 Phase 2 Batch 1 multi-topology trials"
+    }
+  ],
+  "interimBoundaries": [
+    {
+      "axis": "Sensory Recall",
+      "demonstrated": "128/128 pre-reveal x_logits[2] accuracy on House 3 4×4 across novel passage returns to visited rooms.",
+      "notClaimed": "0/8 on never-entered rooms; TEM does not predict contents of unvisited spaces."
+    },
+    {
+      "axis": "Topology Transfer",
+      "demonstrated": "Diverse-96 Batch 1 mean 79.35% vs. single-map 4.84% across 36 unseen 17-node graphs (S=3, uncalibrated).",
+      "notClaimed": "S=5 confirmatory cohort paused; test-sealed.json untouched; sharp collapse at unseen depth ≥5–7 and horizon 96."
+    },
+    {
+      "axis": "Agency & Semantics",
+      "demonstrated": "1:20 Peterboro/vellum cutaway contrasts human domestic reading (SimReady furniture) against unlabeled TEM bounding cues.",
+      "notClaimed": "External walker selects paths; TEM does not plan routes, parse RGB geometry, or possess human spatial semantics."
+    }
+  ],
+  "winterTrajectory": "At the December 9–11 Interim Review, the TEM benchmarks and 1:20 projection cutaway show what this architecture proves without overclaiming: slow relational dynamics separate from fast sensory memory within shallow depth and bounded walk length. For ARCH 683 (Winter 2027), isolated guardrail and anti-shortcut modules (sensory_encoding_guardrails.py, anti_shortcut_controls.py) prepare non-semantic cue testing across topological, geometric, and experiential variables, extending inspection to persistent 3D generative world models.",
+  "glossary": [
+    {
+      "term": "Relational Persistence",
+      "formula": "g_{t} = f_{D}(g_{t-1}, a_{t})",
+      "definition": "Topological and structural transition invariants that endure across sequential movement and occlusion so spatial expectations stay open to revision beyond the immediate visual frame."
+    },
+    {
+      "term": "Pre-Arrival Recall (x_logits[2])",
+      "formula": "P(x_{t+1} \\mid g_{t}, a_{t}, M_{t})",
+      "definition": "TEM's generative cue prediction computed prior to observing the arrival sensory token at step t+1, scored strictly with counterfactual non-leakage error equal to zero."
+    },
+    {
+      "term": "Hebbian Memory (M_t)",
+      "formula": "M_{t} \\leftarrow \\text{clamp}(\\lambda M_{t-1} + \\eta \\Delta M_{t}, -1, 1)",
+      "definition": "Fast episodic associative matrix binding abstract location codes g and sensory patterns x within one walk; resets at the exterior forecourt between remapped episodes."
+    },
+    {
+      "term": "Justified Access Graph (H / H*)",
+      "formula": "d(u) = \\text{dist}_{G}(\\text{ext}, u)",
+      "definition": "Space Syntax graph arranged in horizontal strata by shortest topological step count from the exterior root, separating reachable passage links from geometric room size."
+    },
+    {
+      "term": "Novel-Edge Return (P1)",
+      "formula": "(u, v) \\notin E_{\\text{walked}},\\; v \\in V_{\\text{seen}}",
+      "definition": "A return into a previously encountered room via an undirected passage edge not yet crossed during the episode, after the reverse edge was observed."
+    },
+    {
+      "term": "Eidetic Variation & Schwebung",
+      "formula": "H(\\text{place} \\mid \\text{token})",
+      "definition": "Husserlian variation holding 1:20 matte-grey domestic furniture constant while swapping projected cues around it, staging pre-recognition hovering uncertainty during the 2.0 s doorway pause."
+    },
+    {
+      "term": "Value-Suppressing Uncertainty (VSUP)",
+      "formula": "H(p) \\uparrow \\;\\Rightarrow\\; \\text{chroma} \\downarrow",
+      "definition": "Visual rule after Correll et al. (2018) and MacEachren et al. (2012) mapping high-entropy predictions to blurred, desaturated wall projections rather than false sharpness."
+    },
+    {
+      "term": "External Movement Controller",
+      "formula": "\\pi_{\\text{walk}}(s_t) \\perp \\theta_{\\text{TEM}}",
+      "definition": "Scripted or frontier-seeking walker generating legal steps over the access graph; kept strictly separate from TEM, which predicts sensory cues but does not select actions."
+    }
+  ],
+  "colophon": {
+    "title": "The Third Map · Interim Review Folio",
+    "course": "ARCH 676 — Design and Construction 3",
+    "school": "Peter Guo-hua Fu School of Architecture, McGill University",
+    "credits": "Author: Robin Wang · Advisor: Prof. Theodora Vardouli",
+    "precedent": "Editorial structure adapted from Bartlett Design Research Folios; optical layout governed by STYLE_GUIDE.md (v1.0).",
+    "provenanceLedger": "media/SOURCES.json"
+  }
+}

@@ -1,0 +1,62 @@
+---
+order: 6
+periodId: "01.F"
+letter: "F"
+dateSpan: "Fall 2026"
+title: "The Third Map · Apparatus, Model Pivot & Research Framing"
+specimen:
+  sensed: "Integer cue tokens (0–44) in TEM vs. 1:20 SimReady domestic furniture for human viewers"
+  persists: "Slow structural dynamics g across 96 topologies; fast Hebbian matrix M_t fading over 6–8 steps"
+  action: "Separate external walker; 35° Epson single-light projection across 3 Peterboro tiers"
+  excluded: "Autonomous planning by TEM; unseen-room inference; sealed-final split (test-sealed.json closed)"
+citations:
+  - "hillier-hanson-graham-1987"
+  - "haralambidou-2009"
+  - "sheng-2009"
+  - "bimber-raskar-2005"
+  - "chadalavada-2015"
+  - "underkoffler-ishii-1999"
+  - "whittington-tem-2020"
+  - "husserl-1907"
+  - "minsky-papert-1969"
+  - "gaboury-2021"
+  - "dunne-raby-2013"
+  - "pask-1969"
+  - "negroponte-1970"
+  - "bruce-genie2-2024"
+  - "world-labs-marble-2025"
+table:
+  caption: "House 3 (Ferme du Manet) three-tier physical cutaway spaces and epistemic lighting states."
+  headers:
+    - "Tier / Space Code"
+    - "Physical Model Configuration"
+    - "Projected Light Behavior"
+  rows:
+    - ["Exterior Forecourt (ext)", "Unwalled raw-wood South-West yard (1:20 MDF baseplate).", "Origin where each walk begins and fast memory M_t resets."]
+    - ["North Chamber & Alcove (3, a)", "140 mm rear Peterboro 52pt backdrop.", "High-contrast Klüver interference patterns along Loop 1; blurred pre-arrival recall guesses."]
+    - ["Clerestory Gallery (6)", "North-East corner closing Loop 1 between rooms 3 and 2.", "Loop closure cues fading over 15–20 s (6–8 steps) into black."]
+    - ["Mid-Depth Hub & Vellum (2, T)", "Stepped 95–110 mm tier; non-traversable partitions (1|2, 3|2) in 100–170 gsm vellum.", "Walking shadows carry visually through vellum into blocked rooms without walkable edges."]
+    - ["South Hall & Pendants (1, 4, 5)", "Low 35–45 mm front walls holding 1:20 matte-grey PLA SimReady furniture.", "Thresholds stay open to the 35° beam; scarlet doorway dots pause 2.0 s before cyan arrival snap."]
+plates: []
+---
+
+### Statement & Research Questions
+
+*The Third Map* asks how a machine holds space in memory when it moves without room labels or an aerial plan. Systems like World Labs’ *Marble* and DeepMind’s *Genie 2* generate plausible 3D interiors, yet visual coherence is not spatial understanding. I pair a bounded study of the Tolman–Eichenbaum Machine (TEM) with a 1:20 cutaway projection model of *House 3 (Ferme du Manet)* to trace what a predictive network keeps, what fades over time ($M_t$), and what it guesses before crossing a threshold ($x_{\text{logits}}[2]$).
+
+1. How does a predictive network organize spatial relations without semantic labels, and how does that differ from human cognitive maps and architectural drawings?
+2. Which topological and geometric relations endure across movement and occlusion (what I call *Relational Persistence*) so expectations stay open to revision beyond the current view?
+3. How can a physical cutaway of Peterboro board, vellum, 1:20 domestic furniture, and single-light projection expose the split between how humans read a house and what TEM stores?
+4. Where does TEM’s factorized recall $H(\text{place} \mid \text{token})$ hold across unseen building graphs, and where does it break under deeper hierarchies or longer walks?
+
+### Trajectory & Material Pivot (Fall 2026)
+
+My current setup grew out of two parallel shifts this fall. In October 2026, reading Minsky and Papert (1969/1988), Gaboury (2021), and Dunne and Raby (2013) pushed me back to Gordon Pask (1969) and Nicholas Negroponte (1970): who sets the rules of a spatial judgment, and what does a clean image leave out?
+
+That argument led me to abandon uniform 4×4 grids and 3D-printed walls in late November and December. After testing an asymmetric C-courtyard layout, I settled on a deeper 1:20 three-tier cutaway of House 3 built from Peterboro 52pt Gray/Black mounting board (140, 105, and 40 mm tiers, matte grey inward toward the projector and solid black core outward), with 100–170 gsm translucent vellum partitions and 1:20 SimReady matte-grey PLA furniture alone. At ~35% reflectance, matte-grey board cuts concave wall-to-wall bleed by more than 50% compared to white foamcore, raising direct-to-bleed contrast from 3.4× to 8.2× under a 35° Epson throw, calibrated against spatial AR precedents (Underkoffler & Ishii 1999; Bimber & Raskar 2005; Sheng et al. 2009; Chadalavada et al. 2015, 2020).
+
+### Four Epistemic Light States & Bounded TEM Scope
+
+The projection light keeps four epistemic states distinct: **1. Ground Truth:** unlit matte-grey Peterboro board with black cut edges. **2. Active Observation ($x_t$):** sharp Klüver wall patterns and cool-white furniture cages. **3. Retained Memory ($M_t$):** wall patterns fading to black over 15–20 seconds (6–8 steps). **4. Pre-Arrival Recall ($x_{\text{logits}}[2]$):** a 2.0-second pause on a scarlet doorway dot while the rear wall casts a blurred guess of the next room before snapping sharp in cyan on entry.
+
+On 4×4 House 3 after 10,000 updates, TEM recalled 128/128 (100%) novel-edge returns to visited rooms and 0/8 never-entered rooms. Across 96 synthetic 17-node, 23-edge, depth-3 graphs (`S=3` Batch 1 pairs), single-plan models memorized training (100%) but fell to 4.84% on 36 unseen graphs, whereas 96-plan models averaged 79.35% (`+74.50 pp`). This interim work does not claim autonomous navigation, unseen-room inference, or a complete architectural grammar; the movement controller remains separate and `test-sealed.json` remains closed.

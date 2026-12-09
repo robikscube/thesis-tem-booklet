@@ -1,0 +1,129 @@
+---
+import katex from 'katex';
+import apparatus from '../data/apparatus.json';
+import bibliography from '../data/bibliography.json';
+import { withBase } from '../lib/paths';
+
+const renderedGlossary = apparatus.glossary.map((item) => ({
+  ...item,
+  formulaHtml: katex.renderToString(item.formula, { throwOnError: false }),
+}));
+---
+
+<section id="band-04" class="band-apparatus" data-band="04" data-polarity="dark">
+  <header class="band-header band-header--mono">
+    <span class="band-header__id">04 · References, Glossary &amp; Bibliography</span>
+    <h2 class="band-header__title">References</h2>
+  </header>
+
+  <div class="apparatus-grid">
+    <section class="apparatus-block">
+      <h3 class="apparatus-block__title">04.A · Project Details</h3>
+      <table class="ruled-table">
+        <tbody>
+          {apparatus.projectDetails.map((row) => (
+            <tr>
+              <th>{row.label}</th>
+              <td>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="apparatus-block">
+      <h3 class="apparatus-block__title">04.B · Interim Boundaries &amp; Winter 2027</h3>
+      <table class="ruled-table">
+        <thead>
+          <tr>
+            <th>Claim Axis</th>
+            <th>Demonstrated</th>
+            <th>Explicitly Not Claimed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {apparatus.interimBoundaries.map((row) => (
+            <tr>
+              <td><strong>{row.axis}</strong></td>
+              <td>{row.demonstrated}</td>
+              <td>{row.notClaimed}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="apparatus-note">{apparatus.winterTrajectory}</p>
+    </section>
+
+    <section class="apparatus-block apparatus-block--full">
+      <h3 class="apparatus-block__title">04.C · Technical Glossary (KaTeX)</h3>
+      <dl class="glossary-list">
+        {renderedGlossary.map((item) => (
+          <div class="glossary-entry">
+            <dt>
+              {item.term} · <span set:html={item.formulaHtml} />
+            </dt>
+            <dd>{item.definition}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="apparatus-block apparatus-block--full">
+      <h3 class="apparatus-block__title">
+        04.D · Bibliography (1950–2026 · {bibliography.length} Sources)
+      </h3>
+      <div class="bibliography-grid">
+        {bibliography.map((entry) => (
+          <article id={`bib-${entry.key}`} class="bib-entry">
+            <span class="bib-entry__key">[{entry.key}]</span>
+            <span class="bib-entry__text" set:html={entry.textHtml} />
+            {(entry.url || entry.citedBy.length > 0) && (
+              <span class="bib-entry__links">
+                {entry.url && (
+                  <a href={entry.url} target="_blank" rel="noopener" class="bib-link">
+                    {entry.urlLabel || 'Source'}↗
+                  </a>
+                )}
+                {entry.citedBy.map((refId) => {
+                  const targetId = refId.startsWith('01.')
+                    ? `period-01-${refId.slice(3)}`
+                    : `plate-${refId.replace('.', '-')}`;
+                  return (
+                    <a
+                      href={`#${targetId}`}
+                      class="bib-link"
+                      data-jump-target={targetId}
+                    >
+                      →{refId}
+                    </a>
+                  );
+                })}
+              </span>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <footer class="colophon-box">
+    <div>
+      <strong>{apparatus.colophon.title}</strong> · {apparatus.colophon.course}
+      <br />
+      {apparatus.colophon.school} · {apparatus.colophon.credits}
+    </div>
+    <div>
+      {apparatus.colophon.precedent}
+      <br />
+      Archival provenance ledger:{' '}
+      <a
+        href={withBase(apparatus.colophon.provenanceLedger)}
+        target="_blank"
+        rel="noopener"
+        class="bib-link"
+      >
+        SOURCES.json ↗
+      </a>
+    </div>
+  </footer>
+</section>

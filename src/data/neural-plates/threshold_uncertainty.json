@@ -1,0 +1,1483 @@
+{
+ "schema": "tem.booklet.neural_plates.v1",
+ "plate": "03.14",
+ "generated_utc": "2026-12-09T03:45:13+00:00",
+ "method": "Matched pre-arrival x_logits[2] at the same validation return threshold. Both models receive the identical 45-token public transcript. Probabilities are mapped to rooms only through the evaluator assignment, never fed to TEM.",
+ "models": {
+  "single": {
+   "label": "1-PLAN CONTROL",
+   "subtitle": "Rigid hallucination",
+   "checkpoint": "container-runs\\study1-phase2-prep-20261127\\models\\single-seed20261113\\training\\checkpoint.pt",
+   "validation_recall": 0.056
+  },
+  "diverse96": {
+   "label": "96-PLAN TEM",
+   "subtitle": "Fallible expectation",
+   "checkpoint": "container-runs\\study1-phase2-prep-20261127\\models\\diverse96-seed20261113\\training\\checkpoint.pt",
+   "validation_recall": 1.0
+  }
+ },
+ "thresholds": [
+  {
+   "index": 1,
+   "id": "validation:study1-fresh-validation-033:0:study1-fresh-validation-033:lag-24-plus:43:16->15",
+   "graph": {
+    "id": "study1-fresh-validation-033",
+    "root": 0,
+    "nodes": [
+     {
+      "id": 0,
+      "depth": 0,
+      "x": 7.0,
+      "y": 30.9583
+     },
+     {
+      "id": 1,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 14.1875
+     },
+     {
+      "id": 2,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 9.875
+     },
+     {
+      "id": 3,
+      "depth": 3,
+      "x": 93.0,
+      "y": 7.0
+     },
+     {
+      "id": 4,
+      "depth": 3,
+      "x": 93.0,
+      "y": 12.75
+     },
+     {
+      "id": 5,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 18.5
+     },
+     {
+      "id": 6,
+      "depth": 3,
+      "x": 93.0,
+      "y": 18.5
+     },
+     {
+      "id": 7,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 31.4375
+     },
+     {
+      "id": 8,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 27.125
+     },
+     {
+      "id": 9,
+      "depth": 3,
+      "x": 93.0,
+      "y": 24.25
+     },
+     {
+      "id": 10,
+      "depth": 3,
+      "x": 93.0,
+      "y": 30.0
+     },
+     {
+      "id": 11,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 35.75
+     },
+     {
+      "id": 12,
+      "depth": 3,
+      "x": 93.0,
+      "y": 35.75
+     },
+     {
+      "id": 13,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 47.25
+     },
+     {
+      "id": 14,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 41.5
+     },
+     {
+      "id": 15,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 47.25
+     },
+     {
+      "id": 16,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 53.0
+     }
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      13
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      11,
+      14
+     ],
+     [
+      13,
+      14
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      13,
+      16
+     ],
+     [
+      15,
+      16
+     ]
+    ],
+    "depths": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     2,
+     3,
+     1,
+     2,
+     3,
+     3,
+     2,
+     3,
+     1,
+     2,
+     2,
+     2
+    ],
+    "names": [
+     "capacity-space-00",
+     "capacity-space-01",
+     "capacity-space-02",
+     "capacity-space-03",
+     "capacity-space-04",
+     "capacity-space-05",
+     "capacity-space-06",
+     "capacity-space-07",
+     "capacity-space-08",
+     "capacity-space-09",
+     "capacity-space-10",
+     "capacity-space-11",
+     "capacity-space-12",
+     "capacity-space-13",
+     "capacity-space-14",
+     "capacity-space-15",
+     "capacity-space-16"
+    ],
+    "viewBox": [
+     0,
+     0,
+     100.0,
+     60.0
+    ]
+   },
+   "assignment": [
+    4,
+    14,
+    44,
+    36,
+    17,
+    41,
+    32,
+    27,
+    37,
+    20,
+    34,
+    12,
+    19,
+    26,
+    13,
+    25,
+    22
+   ],
+   "path": {
+    "nodes": [
+     0,
+     13,
+     16,
+     15,
+     13,
+     0,
+     7,
+     11,
+     12,
+     11,
+     7,
+     8,
+     10,
+     8,
+     7,
+     0,
+     1,
+     2,
+     3,
+     2,
+     4,
+     2,
+     1,
+     0,
+     13,
+     14,
+     13,
+     0,
+     7,
+     8,
+     9,
+     8,
+     7,
+     11,
+     12,
+     11,
+     7,
+     0,
+     1,
+     5,
+     6,
+     5,
+     1,
+     0,
+     13,
+     15,
+     16
+    ],
+    "actions": [
+     5,
+     5,
+     4,
+     1,
+     1,
+     3,
+     3,
+     2,
+     1,
+     1,
+     2,
+     3,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     3,
+     1,
+     1,
+     1,
+     5,
+     2,
+     1,
+     1,
+     3,
+     2,
+     2,
+     1,
+     1,
+     3,
+     2,
+     1,
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     1,
+     5,
+     3,
+     4
+    ],
+    "origin_node": 15,
+    "target_node": 16,
+    "target_cue": 22,
+    "lag": 44,
+    "hop": 1,
+    "length": 47
+   },
+   "before": {
+    "single": {
+     "pred_cue": 12,
+     "pred_node": 11,
+     "p_max": 0.56415,
+     "p_true": 3e-05,
+     "entropy": 1.2812,
+     "hit": false,
+     "rank_true": 29,
+     "top": [
+      {
+       "cue": 12,
+       "node": 11,
+       "p": 0.564154
+      },
+      {
+       "cue": 26,
+       "node": 13,
+       "p": 0.262959
+      },
+      {
+       "cue": 41,
+       "node": 5,
+       "p": 0.058342
+      },
+      {
+       "cue": 20,
+       "node": 9,
+       "p": 0.042126
+      },
+      {
+       "cue": 14,
+       "node": 1,
+       "p": 0.029302
+      },
+      {
+       "cue": 33,
+       "node": null,
+       "p": 0.02373
+      },
+      {
+       "cue": 13,
+       "node": 14,
+       "p": 0.00522
+      }
+     ]
+    },
+    "diverse96": {
+     "pred_cue": 22,
+     "pred_node": 16,
+     "p_max": 0.46839,
+     "p_true": 0.46839,
+     "entropy": 1.4219,
+     "hit": true,
+     "rank_true": 1,
+     "top": [
+      {
+       "cue": 22,
+       "node": 16,
+       "p": 0.468393
+      },
+      {
+       "cue": 11,
+       "node": null,
+       "p": 0.32618
+      },
+      {
+       "cue": 2,
+       "node": null,
+       "p": 0.066935
+      },
+      {
+       "cue": 37,
+       "node": 8,
+       "p": 0.052209
+      },
+      {
+       "cue": 4,
+       "node": 0,
+       "p": 0.025551
+      },
+      {
+       "cue": 29,
+       "node": null,
+       "p": 0.01685
+      },
+      {
+       "cue": 7,
+       "node": null,
+       "p": 0.014474
+      }
+     ]
+    }
+   },
+   "after": {
+    "revealed_cue": 22,
+    "revealed_node": 16,
+    "single_p_true_before": 3e-05,
+    "single_rank_before": 29,
+    "diverse_p_true_before": 0.46839,
+    "diverse_rank_before": 1,
+    "diverse_verified": true,
+    "single_verified": false
+   }
+  },
+  {
+   "index": 2,
+   "id": "validation:study1-fresh-validation-033:1:study1-fresh-validation-033:lag-24-plus:43:16->15",
+   "graph": {
+    "id": "study1-fresh-validation-033",
+    "root": 0,
+    "nodes": [
+     {
+      "id": 0,
+      "depth": 0,
+      "x": 7.0,
+      "y": 30.9583
+     },
+     {
+      "id": 1,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 14.1875
+     },
+     {
+      "id": 2,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 9.875
+     },
+     {
+      "id": 3,
+      "depth": 3,
+      "x": 93.0,
+      "y": 7.0
+     },
+     {
+      "id": 4,
+      "depth": 3,
+      "x": 93.0,
+      "y": 12.75
+     },
+     {
+      "id": 5,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 18.5
+     },
+     {
+      "id": 6,
+      "depth": 3,
+      "x": 93.0,
+      "y": 18.5
+     },
+     {
+      "id": 7,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 31.4375
+     },
+     {
+      "id": 8,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 27.125
+     },
+     {
+      "id": 9,
+      "depth": 3,
+      "x": 93.0,
+      "y": 24.25
+     },
+     {
+      "id": 10,
+      "depth": 3,
+      "x": 93.0,
+      "y": 30.0
+     },
+     {
+      "id": 11,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 35.75
+     },
+     {
+      "id": 12,
+      "depth": 3,
+      "x": 93.0,
+      "y": 35.75
+     },
+     {
+      "id": 13,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 47.25
+     },
+     {
+      "id": 14,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 41.5
+     },
+     {
+      "id": 15,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 47.25
+     },
+     {
+      "id": 16,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 53.0
+     }
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      13
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      11,
+      14
+     ],
+     [
+      13,
+      14
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      13,
+      16
+     ],
+     [
+      15,
+      16
+     ]
+    ],
+    "depths": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     2,
+     3,
+     1,
+     2,
+     3,
+     3,
+     2,
+     3,
+     1,
+     2,
+     2,
+     2
+    ],
+    "names": [
+     "capacity-space-00",
+     "capacity-space-01",
+     "capacity-space-02",
+     "capacity-space-03",
+     "capacity-space-04",
+     "capacity-space-05",
+     "capacity-space-06",
+     "capacity-space-07",
+     "capacity-space-08",
+     "capacity-space-09",
+     "capacity-space-10",
+     "capacity-space-11",
+     "capacity-space-12",
+     "capacity-space-13",
+     "capacity-space-14",
+     "capacity-space-15",
+     "capacity-space-16"
+    ],
+    "viewBox": [
+     0,
+     0,
+     100.0,
+     60.0
+    ]
+   },
+   "assignment": [
+    36,
+    22,
+    43,
+    41,
+    15,
+    1,
+    4,
+    16,
+    19,
+    2,
+    14,
+    18,
+    6,
+    3,
+    42,
+    10,
+    44
+   ],
+   "path": {
+    "nodes": [
+     0,
+     13,
+     16,
+     15,
+     13,
+     0,
+     7,
+     11,
+     12,
+     11,
+     7,
+     8,
+     10,
+     8,
+     9,
+     8,
+     7,
+     0,
+     1,
+     5,
+     6,
+     5,
+     1,
+     2,
+     4,
+     2,
+     1,
+     0,
+     13,
+     14,
+     13,
+     0,
+     1,
+     2,
+     3,
+     2,
+     1,
+     0,
+     7,
+     8,
+     9,
+     8,
+     7,
+     0,
+     13,
+     15,
+     16
+    ],
+    "actions": [
+     5,
+     5,
+     4,
+     1,
+     1,
+     3,
+     3,
+     2,
+     1,
+     1,
+     2,
+     3,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     3,
+     2,
+     1,
+     1,
+     2,
+     3,
+     1,
+     1,
+     1,
+     5,
+     2,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     3,
+     2,
+     2,
+     1,
+     1,
+     1,
+     5,
+     3,
+     4
+    ],
+    "origin_node": 15,
+    "target_node": 16,
+    "target_cue": 44,
+    "lag": 44,
+    "hop": 1,
+    "length": 47
+   },
+   "before": {
+    "single": {
+     "pred_cue": 18,
+     "pred_node": 11,
+     "p_max": 0.56119,
+     "p_true": 0.0,
+     "entropy": 1.1996,
+     "hit": false,
+     "rank_true": 42,
+     "top": [
+      {
+       "cue": 18,
+       "node": 11,
+       "p": 0.561192
+      },
+      {
+       "cue": 16,
+       "node": 7,
+       "p": 0.286781
+      },
+      {
+       "cue": 15,
+       "node": 4,
+       "p": 0.093574
+      },
+      {
+       "cue": 42,
+       "node": 14,
+       "p": 0.013586
+      },
+      {
+       "cue": 27,
+       "node": null,
+       "p": 0.009304
+      },
+      {
+       "cue": 4,
+       "node": 6,
+       "p": 0.008442
+      },
+      {
+       "cue": 20,
+       "node": null,
+       "p": 0.007004
+      }
+     ]
+    },
+    "diverse96": {
+     "pred_cue": 44,
+     "pred_node": 16,
+     "p_max": 0.73189,
+     "p_true": 0.73189,
+     "entropy": 0.983,
+     "hit": true,
+     "rank_true": 1,
+     "top": [
+      {
+       "cue": 44,
+       "node": 16,
+       "p": 0.731895
+      },
+      {
+       "cue": 42,
+       "node": 14,
+       "p": 0.15899
+      },
+      {
+       "cue": 39,
+       "node": null,
+       "p": 0.035983
+      },
+      {
+       "cue": 40,
+       "node": null,
+       "p": 0.020098
+      },
+      {
+       "cue": 36,
+       "node": 0,
+       "p": 0.015702
+      },
+      {
+       "cue": 38,
+       "node": null,
+       "p": 0.009806
+      },
+      {
+       "cue": 37,
+       "node": null,
+       "p": 0.006532
+      }
+     ]
+    }
+   },
+   "after": {
+    "revealed_cue": 44,
+    "revealed_node": 16,
+    "single_p_true_before": 0.0,
+    "single_rank_before": 42,
+    "diverse_p_true_before": 0.73189,
+    "diverse_rank_before": 1,
+    "diverse_verified": true,
+    "single_verified": false
+   }
+  },
+  {
+   "index": 3,
+   "id": "validation:study1-fresh-validation-000:0:study1-fresh-validation-000:lag-24-plus:43:3->4",
+   "graph": {
+    "id": "study1-fresh-validation-000",
+    "root": 0,
+    "nodes": [
+     {
+      "id": 0,
+      "depth": 0,
+      "x": 7.0,
+      "y": 35.2708
+     },
+     {
+      "id": 1,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 18.5
+     },
+     {
+      "id": 2,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 12.75
+     },
+     {
+      "id": 3,
+      "depth": 3,
+      "x": 93.0,
+      "y": 7.0
+     },
+     {
+      "id": 4,
+      "depth": 3,
+      "x": 93.0,
+      "y": 12.75
+     },
+     {
+      "id": 5,
+      "depth": 3,
+      "x": 93.0,
+      "y": 18.5
+     },
+     {
+      "id": 6,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 24.25
+     },
+     {
+      "id": 7,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 37.1875
+     },
+     {
+      "id": 8,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 32.875
+     },
+     {
+      "id": 9,
+      "depth": 3,
+      "x": 93.0,
+      "y": 30.0
+     },
+     {
+      "id": 10,
+      "depth": 3,
+      "x": 93.0,
+      "y": 35.75
+     },
+     {
+      "id": 11,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 41.5
+     },
+     {
+      "id": 12,
+      "depth": 3,
+      "x": 93.0,
+      "y": 41.5
+     },
+     {
+      "id": 13,
+      "depth": 1,
+      "x": 35.6667,
+      "y": 50.125
+     },
+     {
+      "id": 14,
+      "depth": 2,
+      "x": 64.3333,
+      "y": 50.125
+     },
+     {
+      "id": 15,
+      "depth": 3,
+      "x": 93.0,
+      "y": 47.25
+     },
+     {
+      "id": 16,
+      "depth": 3,
+      "x": 93.0,
+      "y": 53.0
+     }
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      13
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      11,
+      14
+     ],
+     [
+      13,
+      14
+     ],
+     [
+      14,
+      15
+     ],
+     [
+      14,
+      16
+     ],
+     [
+      15,
+      16
+     ]
+    ],
+    "depths": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1,
+     2,
+     3,
+     3,
+     2,
+     3,
+     1,
+     2,
+     3,
+     3
+    ],
+    "names": [
+     "capacity-space-00",
+     "capacity-space-01",
+     "capacity-space-02",
+     "capacity-space-03",
+     "capacity-space-04",
+     "capacity-space-05",
+     "capacity-space-06",
+     "capacity-space-07",
+     "capacity-space-08",
+     "capacity-space-09",
+     "capacity-space-10",
+     "capacity-space-11",
+     "capacity-space-12",
+     "capacity-space-13",
+     "capacity-space-14",
+     "capacity-space-15",
+     "capacity-space-16"
+    ],
+    "viewBox": [
+     0,
+     0,
+     100.0,
+     60.0
+    ]
+   },
+   "assignment": [
+    38,
+    18,
+    32,
+    8,
+    33,
+    40,
+    29,
+    37,
+    34,
+    1,
+    39,
+    35,
+    3,
+    42,
+    43,
+    28,
+    4
+   ],
+   "path": {
+    "nodes": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     2,
+     1,
+     6,
+     1,
+     0,
+     13,
+     14,
+     16,
+     14,
+     15,
+     14,
+     13,
+     0,
+     1,
+     2,
+     5,
+     2,
+     1,
+     0,
+     7,
+     11,
+     12,
+     11,
+     7,
+     0,
+     13,
+     14,
+     16,
+     14,
+     13,
+     0,
+     7,
+     8,
+     10,
+     8,
+     9,
+     8,
+     7,
+     0,
+     1,
+     2,
+     4,
+     3
+    ],
+    "actions": [
+     2,
+     2,
+     2,
+     4,
+     1,
+     1,
+     3,
+     1,
+     1,
+     5,
+     2,
+     3,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     2,
+     5,
+     1,
+     1,
+     1,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     5,
+     2,
+     3,
+     1,
+     1,
+     1,
+     3,
+     2,
+     3,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     4
+    ],
+    "origin_node": 4,
+    "target_node": 3,
+    "target_cue": 8,
+    "lag": 44,
+    "hop": 1,
+    "length": 48
+   },
+   "before": {
+    "single": {
+     "pred_cue": 39,
+     "pred_node": 10,
+     "p_max": 0.94471,
+     "p_true": 0.0,
+     "entropy": 0.2953,
+     "hit": false,
+     "rank_true": 24,
+     "top": [
+      {
+       "cue": 39,
+       "node": 10,
+       "p": 0.944705
+      },
+      {
+       "cue": 38,
+       "node": 0,
+       "p": 0.030438
+      },
+      {
+       "cue": 44,
+       "node": null,
+       "p": 0.008961
+      },
+      {
+       "cue": 41,
+       "node": null,
+       "p": 0.006489
+      },
+      {
+       "cue": 36,
+       "node": null,
+       "p": 0.002396
+      },
+      {
+       "cue": 37,
+       "node": 7,
+       "p": 0.00191
+      },
+      {
+       "cue": 43,
+       "node": 14,
+       "p": 0.001781
+      }
+     ]
+    },
+    "diverse96": {
+     "pred_cue": 8,
+     "pred_node": 3,
+     "p_max": 0.99973,
+     "p_true": 0.99973,
+     "entropy": 0.0032,
+     "hit": true,
+     "rank_true": 1,
+     "top": [
+      {
+       "cue": 8,
+       "node": 3,
+       "p": 0.999729
+      },
+      {
+       "cue": 40,
+       "node": 5,
+       "p": 5.1e-05
+      },
+      {
+       "cue": 32,
+       "node": 2,
+       "p": 4.6e-05
+      },
+      {
+       "cue": 6,
+       "node": null,
+       "p": 3.3e-05
+      },
+      {
+       "cue": 9,
+       "node": null,
+       "p": 2.3e-05
+      },
+      {
+       "cue": 7,
+       "node": null,
+       "p": 2e-05
+      },
+      {
+       "cue": 19,
+       "node": null,
+       "p": 1.5e-05
+      }
+     ]
+    }
+   },
+   "after": {
+    "revealed_cue": 8,
+    "revealed_node": 3,
+    "single_p_true_before": 0.0,
+    "single_rank_before": 24,
+    "diverse_p_true_before": 0.99973,
+    "diverse_rank_before": 1,
+    "diverse_verified": true,
+    "single_verified": false
+   }
+  }
+ ],
+ "candidate_pool": {
+  "validation_returns_scored": 624,
+  "single_confident_misses": 586
+ },
+ "inputs": [
+  {
+   "arm": "single",
+   "checkpoint": "container-runs\\study1-phase2-prep-20261127\\models\\single-seed20261113\\training\\checkpoint.pt",
+   "checkpoint_sha256": "12cd77322e0c65bdd89816472715f19dbea4c11b80f93f23c88333392c3f092c",
+   "inv_var_guard": "stock",
+   "queries_scored": 624
+  },
+  {
+   "arm": "diverse96",
+   "checkpoint": "container-runs\\study1-phase2-prep-20261127\\models\\diverse96-seed20261113\\training\\checkpoint.pt",
+   "checkpoint_sha256": "5b014da9bda1e940f69ad4608ddd97f052c17afed476b1312bd826b842544c01",
+   "inv_var_guard": "stock",
+   "queries_scored": 624
+  }
+ ],
+ "guardrails": {
+  "sealed_split_read": false,
+  "same_public_transcript_for_both_arms": true,
+  "room_labels_evaluator_only": true
+ }
+}

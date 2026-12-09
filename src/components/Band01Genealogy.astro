@@ -1,0 +1,134 @@
+---
+import { getCollection, render } from 'astro:content';
+import { withBase } from '../lib/paths';
+
+const entries = (await getCollection('genealogy')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    rendered: await render(entry),
+  })),
+);
+---
+
+<section id="band-01" class="band-genealogy" data-band="01" data-polarity="light">
+  <header class="band-header band-header--serif">
+    <span class="band-header__id">01 · Stepped Chronological Genealogy (1907–2026)</span>
+    <h2 class="band-header__title">Archive</h2>
+  </header>
+
+  {renderedEntries.map(({ entry, rendered }) => {
+    const { Content } = rendered;
+    const { periodId, letter, dateSpan, title, specimen, citations, table, plates } =
+      entry.data;
+    const anchorId = `period-01-${letter}`;
+
+    return (
+      <article
+        id={anchorId}
+        class="genealogy-period"
+        data-polarity="light"
+        data-plate-id={periodId}
+      >
+        <aside class="genealogy-sticky">
+          <div class="genealogy-sticky__inner">
+            <div class="genealogy-period__meta">
+              <span>{periodId}</span>
+              <span>{dateSpan}</span>
+            </div>
+            <h3 class="genealogy-period__title">{title}</h3>
+
+            <dl class="specimen-ledger">
+              <div class="specimen-row">
+                <dt>SENSED</dt>
+                <dd>{specimen.sensed}</dd>
+              </div>
+              <div class="specimen-row">
+                <dt>PERSISTS</dt>
+                <dd>{specimen.persists}</dd>
+              </div>
+              <div class="specimen-row">
+                <dt>ACTION</dt>
+                <dd>{specimen.action}</dd>
+              </div>
+              <div class="specimen-row">
+                <dt>EXCLUDED</dt>
+                <dd>{specimen.excluded}</dd>
+              </div>
+            </dl>
+
+            {citations.length > 0 && (
+              <div class="genealogy-citations" aria-label="Period citations">
+                {citations.map((key) => (
+                  <a
+                    href={`#bib-${key}`}
+                    class="ref-chip"
+                    data-jump-target={`bib-${key}`}
+                  >
+                    {key}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </aside>
+
+        <div class="genealogy-scroll">
+          <div class="genealogy-prose">
+            <Content />
+          </div>
+
+          {table && (
+            <div class="genealogy-table-wrap">
+              <table class="ruled-table">
+                {table.caption && <caption>{table.caption}</caption>}
+                <thead>
+                  <tr>
+                    {table.headers.map((h) => (
+                      <th>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, idx) => (
+                        <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {plates.length > 0 && (
+            <div class="archival-plates-grid">
+              {plates.map((plate) => (
+                <figure
+                  id={`archival-${plate.id.replace('.', '-')}`}
+                  class={`archival-plate ${plate.wide ? 'archival-plate--wide' : ''}`}
+                >
+                  <div class="archival-plate__meta">
+                    <span>{plate.id}</span>
+                    <span>{plate.year}</span>
+                  </div>
+                  <div class="archival-plate__stage" data-zoom-toggle title="Click to toggle 2x zoom">
+                    <img src={withBase(plate.src)} alt={plate.alt} loading="lazy" />
+                  </div>
+                  <figcaption class="archival-plate__caption">
+                    {plate.captionTitle}
+                    <span class="archival-plate__detail">{plate.captionDetail}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  })}
+</section>
