@@ -103,6 +103,8 @@ export function initPlateViewer(): void {
         '.archival-plate__stage, .plate-stage__media',
       );
       if (!stage || !stage.querySelector('img')) return;
+      // Film tiles are links out to the film itself; leave the click to the browser.
+      if (stage.classList.contains('archival-plate__stage--film')) return;
 
       event.preventDefault();
       event.stopPropagation();

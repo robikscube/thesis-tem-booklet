@@ -68,10 +68,10 @@ The booklet is **one continuous downward-scrolling HTML document** anchored by a
 ### Persistent Index Rail
 - **Desktop:** Fixed left rail, `64px` wide, `1px` right hairline.
 - **Mobile:** Fixed slim top bar (`48px` height), `1px` bottom hairline.
-- **Contents:** Active Band (`00`–`04`), live active Plate ID (`03.02`), polarity indicator dot, quick-jump anchors (`00` Cover, `01` Genealogy, `02` Index, `03` Plates, `04` Apparatus), and `Print / PDF` button.
+- **Contents:** Active Band (`00`–`04`), live active Plate ID (`03.02`), polarity indicator dot, quick-jump anchors (`00` Cover, `01` Genealogy, `03` Plates, `04` References — Band `02` is withdrawn, so the rail skips that number), and `Print / PDF` button.
 
 ### The Five Stacked Bands
-1. **`00 · Cover & Abstract` (`dark`, `100vh`):** Full-bleed ambient backdrop (muted looping MP4 or SVG access-graph field), crisp `IBM Plex Mono` title/metadata, concise abstract, and anchor jumps to `01` (linear history) or `02` (non-linear index).
+1. **`00 · Cover & Abstract` (`dark`, `100vh`):** Full-bleed ambient backdrop (muted looping MP4 or SVG access-graph field), crisp `IBM Plex Mono` title/metadata and a concise abstract, with the index rail carrying the jump down to `01` (linear history).
 2. **`01 · Stepped Chronological Genealogy, 1943–2026` (`light`):**
    - Uses `scroll-snap-type: y proximity` on desktop (soft snap, never trapping scroll).
    - **35% Sticky Left / 65% Scrolling Right:** Left column locks Period ID (`A`–`F`), date span, `Newsreader` title, and the standardized **4-field specimen ledger** in `IBM Plex Mono`:
@@ -80,7 +80,10 @@ The booklet is **one continuous downward-scrolling HTML document** anchored by a
      - `ACTION`
      - `EXCLUDED`
    - Right column scrolls archival plates, clean HTML tables, and short `Newsreader` annotations.
-3. **`02 · Non-Linear Plate Index` (`dark`):**
+3. **`02 · Non-Linear Plate Index` (`dark`) — withdrawn.** The band is no longer mounted in
+   `src/pages/index.astro`; `src/components/Band02Index.tsx` and the `.band-index` styles are
+   kept in the tree so it can be restored without rewriting it. The description below is the
+   contract it must meet if it returns.
    - Filterable contact sheet of every numbered plate across the booklet.
    - Filters: **Category** (`Space Syntax`, `TEM`, `Cue Codex`, `Physical Model`, `Projection`) and **Epistemic State** (`Observed`, `Retained`, `Inferred`, `Unknown`).
    - Clicking any tile **smooth-scrolls directly** to that plate in Band `03` and pulses its Plate ID in `#00F5FF`.
@@ -88,7 +91,13 @@ The booklet is **one continuous downward-scrolling HTML document** anchored by a
    - Each spread occupies `min-height: 92vh`, separated by a `1px` horizontal hairline.
    - Strict **75% Media Stage / 25% Monospace Ledger** split on desktop (stacks vertically on mobile).
    - **Ledger (25%):** Plate ID, title, epistemic state badge, concise caption (**hard cap: ≤ 80 words** so it never overflows or requires an inner scrollbar), citation keys, and clickable cross-link chips (`→ 01.B`, `→ 03.05`).
-5. **`04 · Apparatus, Glossary & Bibliography` (`light`):**
+5. **`04 · References & Bibliography` (`light`):**
+   The technical glossary and the interim-boundaries table are withdrawn from the current
+   build; their copy stays in `src/data/apparatus.json` so they can be restored.
+   The band opens with the **Spatial Intuition plate** (`src/components/plates/SpatialIntuitionPlate.astro`),
+   ported from the author's standalone `plate_spatial_intuition.html`: four scrolling sections,
+   canvas diagrams and a pause control, with its styles component-scoped so the plate's palette
+   cannot leak into the booklet.
    - 2-column Swiss grid in `Newsreader` with `IBM Plex Mono` keys and automatic clickable back-links to every Plate ID citing that source.
 
 ---
@@ -105,6 +114,13 @@ Every plate in Band `03` declares one of four polymorphic `mediaType` values in 
 ## 7. Content Schema & Naming Conventions
 All research content lives in typed Astro Content Collections—agents must **never** hardcode plates into layout components.
 - **Plate IDs:** `BB.NN` format (`01.01` for Genealogy Period A Plate 1; `03.04` for Core Plate 4).
+  A Genealogy plate added after publication takes a lowercase suffix (`01.06a`, `01.12a`) —
+  either a second view of the numbered item or a related find that belongs at that point in
+  the sequence — and files under the parent's folder (`media/01-06/`), so the numbered plates
+  that follow never have to be renumbered.
+- **Film plates:** a Genealogy plate may carry `videoUrl`. Its still is the poster and the whole
+  tile links out to the film in a new tab (`target="_blank" rel="noopener"`). Never embed a raw
+  `<iframe>` and never mirror the video into `public/media/`; only the poster frame is stored.
 - **File Paths:**
   - `src/content/genealogy/{order}-{slug}.mdx`
   - `src/content/plates/{id}-{slug}.mdx`

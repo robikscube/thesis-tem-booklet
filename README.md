@@ -72,6 +72,9 @@ anchor convention used elsewhere in the site. Three rules keep the tree honest:
 1. **Single-use material is owned by its plate.** An archival image that only one
    Genealogy plate shows is filed under that plate ID:
    `media/01-04/04_walter_tortoise_1950.jpg`.
+   A **sub-plate** (`01.06a`, `01.06b`) is a later second view of an item that already
+   holds a number; it files in the parent's folder (`media/01-06/`) rather than a
+   folder of its own, so adding it cannot renumber any plate that follows.
 2. **Shared material lives in the common library.** If more than one plate needs
    a file, its origin moves to `media/library/` and *every* plate points there —
    no copies, and no plate reaching into another plate's folder. Today that is

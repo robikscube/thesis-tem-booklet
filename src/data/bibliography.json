@@ -1,5 +1,23 @@
 [
   {
+    "key": "36kr-debate-2025",
+    "textHtml": "36Kr (Nov 2025). <em>Fei-Fei Li vs LeCun: The Debate on World Models</em>.",
+    "url": "https://eu.36kr.com/en/p/3556351898123397",
+    "urlLabel": "Article",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
+    "key": "4dgs-jepa-2026",
+    "textHtml": "<em>4DGS-JEPA: Latent Prediction on Dynamic 4D Gaussian Representations</em> (2026). arXiv:2609.25036.",
+    "url": "https://arxiv.org/abs/2609.25036",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "alexander-1965",
     "textHtml": "Alexander, C. (1965). ‘A City Is Not a Tree’. <em>Architectural Forum</em> 122(1–2): 58–62.",
     "url": "https://www.patternlanguage.com/archive/cityisnotatree.html",
@@ -24,6 +42,24 @@
     "urlLabel": null,
     "citedBy": [
       "01.D"
+    ]
+  },
+  {
+    "key": "bachelard-1958",
+    "textHtml": "Bachelard, G. (1958). <em>La Po&eacute;tique de l&rsquo;espace</em>. Paris: Presses Universitaires de France. English: <em>The Poetics of Space</em>, trans. Maria Jolas (New York: Orion Press, 1964).",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A"
+    ]
+  },
+  {
+    "key": "beliefgraph-jepa-2026",
+    "textHtml": "<em>BeliefGraph-JEPA</em> (2026). arXiv:2610.05409.",
+    "url": "https://arxiv.org/abs/2610.05409",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
     ]
   },
   {
@@ -75,10 +111,12 @@
   },
   {
     "key": "bruce-genie2-2024",
-    "textHtml": "Bruce, J., et al. / Google DeepMind (2024). <em>Genie 2: A Large-Scale Foundation World Model</em>.",
+    "textHtml": "Bruce, J., et al. / Google DeepMind (2024–2025). <em>Genie 1–3: Foundation World Models</em>.",
     "url": "https://deepmind.google/blog/genie-2-a-large-scale-foundation-world-model/",
     "urlLabel": "Blog",
     "citedBy": [
+      "01.0",
+      "01.00",
       "01.E",
       "01.F"
     ]
@@ -100,6 +138,15 @@
     "citedBy": [
       "01.D",
       "03.02"
+    ]
+  },
+  {
+    "key": "craik-1943",
+    "textHtml": "Craik, K. J. W. (1943). <em>The Nature of Explanation</em>. Cambridge: Cambridge University Press.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.0"
     ]
   },
   {
@@ -157,6 +204,15 @@
     ]
   },
   {
+    "key": "descartes-1641",
+    "textHtml": "Descartes, R. (1641). <em>Meditations on First Philosophy</em>, Meditation II, AT VII 34. English: J. Cottingham, R. Stoothoff &amp; D. Murdoch (trans.), <em>The Philosophical Writings of Descartes</em>, vol. II (Cambridge: Cambridge University Press, 1984), 24.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A"
+    ]
+  },
+  {
     "key": "dreyfus-2007",
     "textHtml": "Dreyfus, H. L. (2007). ‘Why Heideggerian AI Failed and How Fixing It Would Require Making It More Heideggerian’. <em>Philosophical Psychology</em> 20(2): 247–268.",
     "url": null,
@@ -204,11 +260,21 @@
     ]
   },
   {
+    "key": "fadaeinejad-2026",
+    "textHtml": "Fadaeinejad, A. (Apr 2026). <em>World Models in Deep Learning: A Technical Deep Dive</em>.",
+    "url": "https://medium.com/@aminfadaeinejad.edu/world-models-in-deep-learning-a-technical-deep-dive-5e159ac98a08",
+    "urlLabel": "Article",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "farocki-2012",
     "textHtml": "Farocki, H. (2012–2014). <em>Parallel I–IV</em>.",
     "url": "https://archiv.hkw.de/en/programm/projekte/2014/school/farocki_parallel_i_iv/harun_farocki_parallel.php",
     "urlLabel": "HKW Archive",
     "citedBy": [
+      "01.0",
       "01.D"
     ]
   },
@@ -227,9 +293,10 @@
   {
     "key": "garcin-persist-2026",
     "textHtml": "Garcin, S., et al. (2026). ‘Beyond Pixel Histories: World Models with Persistent 3D State (PERSIST)’. <em>ICML / PMLR</em> 306: 34048–34070.",
-    "url": "https://arxiv.org/html/2603.03482v2",
-    "urlLabel": "arXiv",
+    "url": "https://proceedings.mlr.press/v306/garcin26a.html",
+    "urlLabel": "PMLR",
     "citedBy": [
+      "01.0",
       "01.A",
       "01.E"
     ]
@@ -246,12 +313,30 @@
     ]
   },
   {
+    "key": "generative-latent-wm-2026",
+    "textHtml": "<em>A Generative Latent Prediction Architecture for World Modeling</em> (Jun 2026).",
+    "url": "https://arxiv.org/html/2507.05169v4",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "george-cscg-2021",
     "textHtml": "George, D., et al. (2021). ‘Clone-structured graph representations enable flexible learning and vicarious evaluation of cognitive maps’. <em>Nature Communications</em> 12: 2392.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8062558/",
     "urlLabel": "PMC",
     "citedBy": [
       "01.E"
+    ]
+  },
+  {
+    "key": "giralt-1979",
+    "textHtml": "Giralt, G., Sobek, R. &amp; Chatila, R. (1979). &lsquo;A Multi-Level Planning and Navigation System for a Mobile Robot: A First Approach to HILARE&rsquo;. <em>Proceedings of the 6th International Joint Conference on Artificial Intelligence</em>: 335&ndash;337.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.C"
     ]
   },
   {
@@ -265,11 +350,21 @@
   },
   {
     "key": "ha-schmidhuber-2018",
-    "textHtml": "Ha, D., &amp; Schmidhuber, J. (2018). ‘World Models’.",
-    "url": "https://worldmodels.github.io/",
-    "urlLabel": "Interactive",
+    "textHtml": "Ha, D., &amp; Schmidhuber, J. (2018). ‘World Models’. arXiv:1803.10122.",
+    "url": "https://arxiv.org/abs/1803.10122",
+    "urlLabel": "arXiv",
     "citedBy": [
+      "01.0",
       "01.D"
+    ]
+  },
+  {
+    "key": "hafner-dreamer-2025",
+    "textHtml": "Hafner, D., et al. (2019 / 2020 / 2025). <em>PlaNet / Dreamer / DreamerV3: Mastering Diverse Domains through World Models</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.0"
     ]
   },
   {
@@ -304,6 +399,15 @@
   {
     "key": "heidegger-1950",
     "textHtml": "Heidegger, M. (1950 / 1969). ‘The Thing’ (1950) &amp; ‘Art and Space’ (1969).",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A"
+    ]
+  },
+  {
+    "key": "heidegger-1951",
+    "textHtml": "Heidegger, M. (1951). &lsquo;Building Dwelling Thinking&rsquo;. In <em>Poetry, Language, Thought</em>, trans. Albert Hofstadter (New York: Harper &amp; Row, 1971).",
     "url": null,
     "urlLabel": null,
     "citedBy": [
@@ -375,6 +479,15 @@
     ]
   },
   {
+    "key": "kerbl-3dgs-2023",
+    "textHtml": "Kerbl, B., Kopanas, G., Leimkühler, T., &amp; Drettakis, G. (2023). ‘3D Gaussian Splatting for Real-Time Radiance Field Rendering’. <em>ACM TOG (SIGGRAPH)</em>.",
+    "url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+    "urlLabel": "Inria",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "kluver-1928",
     "textHtml": "Klüver, H. (1928 / 1966). <em>Mescal and Mechanisms of Hallucinations</em>. Chicago: University of Chicago Press.",
     "url": null,
@@ -404,6 +517,16 @@
     ]
   },
   {
+    "key": "lecun-2022",
+    "textHtml": "LeCun, Y. (2022). ‘A Path Towards Autonomous Machine Intelligence’. <em>OpenReview</em>.",
+    "url": "https://openreview.net/pdf?id=BZ5a1r-kVsf",
+    "urlLabel": "OpenReview",
+    "citedBy": [
+      "01.0",
+      "01.00"
+    ]
+  },
+  {
     "key": "lemercier-2013",
     "textHtml": "Lemercier, J. (2013–ongoing). <em>Edges</em>.",
     "url": "https://joanielemercier.com/edges/",
@@ -414,11 +537,22 @@
     ]
   },
   {
+    "key": "li-taxonomy-2026",
+    "textHtml": "Li, F.-F. (2026). <em>A Functional Taxonomy of World Models</em>.",
+    "url": "https://drfeifei.substack.com/p/a-functional-taxonomy-of-world-models",
+    "urlLabel": "Essay",
+    "citedBy": [
+      "01.0",
+      "01.00"
+    ]
+  },
+  {
     "key": "lin-isovist-2026",
     "textHtml": "Lin, X., Law, S., Chen, N., Li, K., &amp; Yang, T. (2026). ‘A 3D Isovist World Model: Revealing a City’s Unseen Geometry and Its Emergent Cross-City Signature’.",
     "url": "https://arxiv.org/html/2606.03609v3",
     "urlLabel": "arXiv",
     "citedBy": [
+      "01.0",
       "01.E"
     ]
   },
@@ -460,6 +594,24 @@
     ]
   },
   {
+    "key": "meta-vjepa2-2025",
+    "textHtml": "Meta AI / Assran, M., et al. (2025). <em>V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</em>. arXiv:2506.09985.",
+    "url": "https://arxiv.org/abs/2506.09985",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
+    "key": "mildenhall-nerf-2020",
+    "textHtml": "Mildenhall, B., Srinivasan, P. P., Tancik, M., Barron, J. T., Ramamoorthi, R., &amp; Ng, R. (2020). ‘NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis’. <em>ECCV</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "milford-wyeth-2004",
     "textHtml": "Milford, M. J., &amp; Wyeth, G. F. (2004–2010). ‘RatSLAM: A Hippocampal Model for Simultaneous Localization and Mapping’. <em>ICRA / Auton. Robots</em>.",
     "url": null,
@@ -494,6 +646,15 @@
     "urlLabel": "Distill",
     "citedBy": [
       "01.D"
+    ]
+  },
+  {
+    "key": "motamed-2025",
+    "textHtml": "Motamed, S., et al. (2025). ‘Do Generative Video Models Understand Physical Principles?’. arXiv:2501.09038.",
+    "url": "https://arxiv.org/abs/2501.09038",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
     ]
   },
   {
@@ -554,6 +715,15 @@
     ]
   },
   {
+    "key": "pebblous-2026",
+    "textHtml": "Pebblous Research (Jan 2026). <em>Comparing Three World Models</em>.",
+    "url": "https://blog.pebblous.ai/project/World%20Model/world-model-comparison/en/",
+    "urlLabel": "Essay",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "price-fun-palace-1965",
     "textHtml": "Price, C., Littlewood, J., &amp; Pask, G. (1965). <em>Fun Palace</em> (CCA Cybernetics Committee Minutes).",
     "url": "https://www.cca.qc.ca/en/search/details/collection/object/378821",
@@ -563,12 +733,39 @@
     ]
   },
   {
+    "key": "ramakrishnan-space-2024",
+    "textHtml": "Ramakrishnan, S. K., et al. (2024). ‘Does Spatial Cognition Emerge in Frontier Models? (SPACE Benchmark)’. arXiv:2410.06468.",
+    "url": "https://arxiv.org/abs/2410.06468",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "resnais-marienbad-1961",
     "textHtml": "Resnais, A., &amp; Robbe-Grillet, A. (1961). <em>L’Année dernière à Marienbad</em> (film).",
     "url": null,
     "urlLabel": null,
     "citedBy": [
       "01.D"
+    ]
+  },
+  {
+    "key": "robot-learning-wm-survey-2026",
+    "textHtml": "<em>World Model for Robot Learning: A Comprehensive Survey</em> (2026).",
+    "url": "https://arxiv.org/html/2605.00080v1",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
+    "key": "robotic-video-wm-survey-2026",
+    "textHtml": "<em>Robotic Video World Models: A Survey</em> (Jan 2026).",
+    "url": "https://arxiv.org/html/2601.07823v2",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
     ]
   },
   {
@@ -619,6 +816,15 @@
     ]
   },
   {
+    "key": "straus-1930",
+    "textHtml": "Straus, E. (1930). &lsquo;Die Formen des R&auml;umlichen: Ihre Bedeutung f&uuml;r die Motorik und die Wahrnehmung&rsquo;. <em>Der Nervenarzt</em> 3: 633&ndash;656. English: &lsquo;The Forms of Spatiality&rsquo;, in <em>Phenomenological Psychology</em> (New York: Basic Books, 1966).",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.A"
+    ]
+  },
+  {
     "key": "sutherland-1963",
     "textHtml": "Sutherland, I. E. (1963). <em>Sketchpad: A Man-Machine Graphical Communication System</em>. MIT Lincoln Lab.",
     "url": null,
@@ -656,10 +862,37 @@
     ]
   },
   {
+    "key": "valevski-gamengen-2025",
+    "textHtml": "Valevski, D., Leviathan, Y., Arar, M., &amp; Fruchter, S. (2025). ‘Diffusion Models Are Real-Time Game Engines (GameNGen)’. <em>ICLR 2025</em>.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
+    "key": "video-gen-wm-2026",
+    "textHtml": "<em>Video Generation Models as World Models</em> (Mar 2026).",
+    "url": "https://arxiv.org/html/2603.28489v1",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
     "key": "walter-1950",
     "textHtml": "Walter, W. G. (1950). ‘An Imitation of Life’. <em>Scientific American</em> 182(5): 42–45.",
     "url": null,
     "urlLabel": null,
+    "citedBy": [
+      "01.B"
+    ]
+  },
+  {
+    "key": "watson-scheidt-2005",
+    "textHtml": "Watson, D. &amp; Scheidt, D. (2005). &lsquo;Autonomous Systems&rsquo;. <em>Johns Hopkins APL Technical Digest</em> 26(4): 368&ndash;376.",
+    "url": "https://web.archive.org/web/20170919024729/http://www.jhuapl.edu/techdigest/TD/td2604/Watson.pdf",
+    "urlLabel": "APL Technical Digest",
     "citedBy": [
       "01.B"
     ]
@@ -670,6 +903,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7707106/",
     "urlLabel": "PMC",
     "citedBy": [
+      "01.0",
+      "01.00",
       "01.E",
       "01.F",
       "03.04",
@@ -685,8 +920,37 @@
     "url": "https://www.worldlabs.ai/blog/marble-world-model",
     "urlLabel": "Blog",
     "citedBy": [
+      "01.0",
+      "01.00",
       "01.E",
       "01.F"
+    ]
+  },
+  {
+    "key": "wu-spatial-memory-2025",
+    "textHtml": "Wu, T., et al. (2025). ‘Video World Models with Long-term Spatial Memory’. <em>NeurIPS 2025</em>.",
+    "url": "https://arxiv.org/html/2506.05284v1",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
+    "key": "xiao-worldmem-2025",
+    "textHtml": "Xiao, Z., et al. (2025). ‘WorldMem: Long-term Consistent World Simulation with Memory’.",
+    "url": "https://arxiv.org/html/2504.12369v3",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
+    ]
+  },
+  {
+    "key": "xie-2d-3d-cognition-2025",
+    "textHtml": "Xie, et al. (2025). ‘From 2D to 3D Cognition’. arXiv:2506.20134.",
+    "url": "https://arxiv.org/abs/2506.20134",
+    "urlLabel": "arXiv",
+    "citedBy": [
+      "01.0"
     ]
   },
   {
@@ -697,6 +961,15 @@
     "citedBy": [
       "01.A",
       "01.D"
+    ]
+  },
+  {
+    "key": "zheng-occworld-2023",
+    "textHtml": "Zheng, W., et al. (2023). ‘OccWorld: Learning a 3D Occupancy World Model for Autonomous Driving’.",
+    "url": null,
+    "urlLabel": null,
+    "citedBy": [
+      "01.0"
     ]
   }
 ]

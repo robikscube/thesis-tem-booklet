@@ -17,7 +17,6 @@ import TwoSpeedBrainPlate from './plates/neural/TwoSpeedBrainPlate';
 import LatentMorphologyPlate from './plates/neural/LatentMorphologyPlate';
 import TrainingCrystallizationPlate from './plates/neural/TrainingCrystallizationPlate';
 import ThresholdUncertaintyPlate from './plates/neural/ThresholdUncertaintyPlate';
-import CheckpointLedgerPlate from './plates/neural/CheckpointLedgerPlate';
 
 const plateEntries = (await getCollection('plates')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -65,9 +64,6 @@ function toMeta(entry: (typeof plateEntries)[number]): PlateMeta {
       }
       if (component === 'ThresholdUncertaintyPlate') {
         return <ThresholdUncertaintyPlate client:visible plate={meta} />;
-      }
-      if (component === 'CheckpointLedgerPlate') {
-        return <CheckpointLedgerPlate client:visible plate={meta} />;
       }
       if (component === 'ProjectionStatesPlate') {
         return <ProjectionStatesPlate client:visible plate={meta} />;

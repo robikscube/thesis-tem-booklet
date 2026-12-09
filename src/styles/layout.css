@@ -383,31 +383,8 @@ a {
   aspect-ratio: 14 / 8;
 }
 
-/* Landing page: the rail retreats to a hairline so the screen is the whole view.
-   It restores itself as soon as the reader scrolls into Band 01. */
-html:not(.is-past-cover) .rail-status,
-html:not(.is-past-cover) .rail-anchors,
-html:not(.is-past-cover) .rail-print-btn {
-  opacity: 0;
-  pointer-events: none;
-}
-
-html:not(.is-past-cover) .index-rail {
-  background-color: transparent;
-  border-right-color: transparent;
-}
-
-html:not(.is-past-cover) .rail-polarity-dot {
-  opacity: 0.35;
-}
-
-html.is-past-cover .rail-status,
-html.is-past-cover .rail-anchors,
-html.is-past-cover .rail-print-btn {
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 320ms ease;
-}
+/* The rail stays fully present on the landing page too: the cover screen is the
+   whole view, but navigation, status and print remain reachable from frame one. */
 
 .diapolyekran-screen {
   width: 100%;
@@ -622,9 +599,101 @@ html.is-past-cover .rail-print-btn {
   margin-bottom: 8px;
 }
 
+/* A quotation is a hairline-indented block in the same serif; no tinted panel,
+   because the light booth has no cards. */
+.genealogy-prose blockquote {
+  margin: 0 0 18px;
+  padding: 2px 0 2px 18px;
+  border-left: 1px solid var(--rule-strong);
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.genealogy-prose blockquote p {
+  margin: 0;
+}
+
 .genealogy-prose code {
   font-family: var(--font-mono);
   font-size: 0.84em;
+}
+
+.inline-cite {
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 0 2px;
+  white-space: nowrap;
+}
+
+.inline-cite:hover {
+  color: var(--accent-observed);
+  border-bottom-color: var(--accent-observed);
+}
+
+.empirical-note {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  max-width: 68ch;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--rule-strong);
+  padding: 2px 0 2px 16px;
+  margin: 0 0 32px;
+}
+
+.ruled-table--matrix {
+  font-size: 0.875rem;
+  line-height: 1.48;
+}
+
+.ruled-table--matrix th,
+.ruled-table--matrix td {
+  padding: 10px 14px 10px 0;
+}
+
+.bridge-handoff {
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+}
+
+.bridge-handoff h3 {
+  margin-top: 0;
+}
+
+.bridge-handoff__action {
+  margin-top: 20px;
+}
+
+.world-models-stage-shell {
+  width: 100%;
+}
+
+/* This plate sits on the white booth, where cyan disappears. Its observation
+   accent is ink instead, so the crossed edge, latent hit and reveal ring read
+   as black strokes on paper. */
+.plate-spread[data-plate-id="01.00"] {
+  --accent-observed: var(--ink);
+}
+
+.world-models-stage {
+  width: 100%;
+  height: 68vh;
+  min-height: 460px;
+  max-height: 760px;
+}
+
+.world-models-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.world-models-print-only {
+  display: none;
 }
 
 .genealogy-table-wrap {
@@ -696,6 +765,46 @@ html.is-past-cover .rail-print-btn {
 .archival-plate__stage.is-zoomed img {
   transform: scale(2);
   cursor: zoom-out;
+}
+
+.archival-plate__stage--film {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.archival-plate__stage--film img {
+  cursor: pointer;
+}
+
+/* A film plate borrows the still as its poster; the badge is the only affordance
+   needed, and it inverts on hover without shadow, gradient or radius. */
+.archival-plate__play {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.archival-plate__stage--film:hover .archival-plate__play,
+.archival-plate__stage--film:focus-visible .archival-plate__play {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.archival-plate__stage--film:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .archival-plate__meta {
@@ -1422,8 +1531,8 @@ html.is-past-cover .rail-print-btn {
 
 .bibliography-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 22px;
   row-gap: 0;
   border-top: 1px solid var(--rule);
 }
@@ -1434,7 +1543,7 @@ html.is-past-cover .rail-print-btn {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--ink-muted);
 }
 
 .bib-entry__key {
@@ -1701,6 +1810,19 @@ html.is-past-cover .rail-print-btn {
 
   .neural-print-only {
     display: block !important;
+  }
+
+  .world-models-interactive {
+    display: none !important;
+  }
+
+  .world-models-print-only {
+    display: block !important;
+  }
+
+  .world-models-print-only .stage-svg {
+    width: 100%;
+    height: auto;
   }
 
   .neural-print-only .stage-svg {

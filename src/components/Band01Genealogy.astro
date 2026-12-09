@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { withBase } from '../lib/paths';
+import WorldModelsFourWayPlate from './plates/WorldModelsFourWayPlate';
 
 const entries = (await getCollection('genealogy')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -12,123 +13,276 @@ const renderedEntries = await Promise.all(
     rendered: await render(entry),
   })),
 );
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderInlineMarkup(raw: string): string {
+  const escaped = escapeHtml(raw);
+  return escaped
+    .replace(
+      /\[@([a-z0-9-]+)\|([^\]]+)\]/gi,
+      '<a href="#bib-$1" class="inline-cite" data-jump-target="bib-$1">$2</a>',
+    )
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
 ---
 
 <section id="band-01" class="band-genealogy" data-band="01" data-polarity="light">
   <header class="band-header band-header--serif">
-    <span class="band-header__id">01 · Stepped Chronological Genealogy (1907–2026)</span>
+    <span class="band-header__id">01 · World Models Preface &amp; Stepped Genealogy (1907–2026)</span>
     <h2 class="band-header__title">Archive</h2>
   </header>
 
   {renderedEntries.map(({ entry, rendered }) => {
     const { Content } = rendered;
-    const { periodId, letter, dateSpan, title, specimen, citations, table, plates } =
-      entry.data;
+    const {
+      periodId,
+      letter,
+      dateSpan,
+      title,
+      specimen,
+      citations,
+      interactivePlate,
+      continuationMeta,
+      table,
+      tableNote,
+      bridgeTitle,
+      bridgeParagraphs,
+      bridgeNext,
+      plates,
+    } = entry.data;
     const anchorId = `period-01-${letter}`;
+    const hasSplitPreface = Boolean(interactivePlate);
 
     return (
-      <article
-        id={anchorId}
-        class="genealogy-period"
-        data-polarity="light"
-        data-plate-id={periodId}
-      >
-        <aside class="genealogy-sticky">
-          <div class="genealogy-sticky__inner">
-            <div class="genealogy-period__meta">
-              <span>{periodId}</span>
-              <span>{dateSpan}</span>
+      <>
+        <article
+          id={anchorId}
+          class="genealogy-period"
+          data-polarity="light"
+          data-plate-id={periodId}
+        >
+          <aside class="genealogy-sticky">
+            <div class="genealogy-sticky__inner">
+              <div class="genealogy-period__meta">
+                <span>{periodId}</span>
+                <span>{dateSpan}</span>
+              </div>
+              <h3 class="genealogy-period__title">{title}</h3>
+
+              <dl class="specimen-ledger">
+                <div class="specimen-row">
+                  <dt>SENSED</dt>
+                  <dd>{specimen.sensed}</dd>
+                </div>
+                <div class="specimen-row">
+                  <dt>PERSISTS</dt>
+                  <dd>{specimen.persists}</dd>
+                </div>
+                <div class="specimen-row">
+                  <dt>ACTION</dt>
+                  <dd>{specimen.action}</dd>
+                </div>
+                <div class="specimen-row">
+                  <dt>EXCLUDED</dt>
+                  <dd>{specimen.excluded}</dd>
+                </div>
+              </dl>
+
+              {citations.length > 0 && (
+                <div class="genealogy-citations" aria-label="Period citations">
+                  {citations.map((key) => (
+                    <a
+                      href={`#bib-${key}`}
+                      class="ref-chip"
+                      data-jump-target={`bib-${key}`}
+                    >
+                      {key}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
-            <h3 class="genealogy-period__title">{title}</h3>
+          </aside>
 
-            <dl class="specimen-ledger">
-              <div class="specimen-row">
-                <dt>SENSED</dt>
-                <dd>{specimen.sensed}</dd>
-              </div>
-              <div class="specimen-row">
-                <dt>PERSISTS</dt>
-                <dd>{specimen.persists}</dd>
-              </div>
-              <div class="specimen-row">
-                <dt>ACTION</dt>
-                <dd>{specimen.action}</dd>
-              </div>
-              <div class="specimen-row">
-                <dt>EXCLUDED</dt>
-                <dd>{specimen.excluded}</dd>
-              </div>
-            </dl>
+          <div class="genealogy-scroll">
+            <div class="genealogy-prose">
+              <Content />
+            </div>
 
-            {citations.length > 0 && (
-              <div class="genealogy-citations" aria-label="Period citations">
-                {citations.map((key) => (
-                  <a
-                    href={`#bib-${key}`}
-                    class="ref-chip"
-                    data-jump-target={`bib-${key}`}
+            {!hasSplitPreface && table && (
+              <div class="genealogy-table-wrap">
+                <table class="ruled-table">
+                  {table.caption && <caption>{table.caption}</caption>}
+                  <thead>
+                    <tr>
+                      {table.headers.map((h) => (
+                        <th>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, idx) => (
+                          <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {plates.length > 0 && (
+              <div class="archival-plates-grid">
+                {plates.map((plate) => (
+                  <figure
+                    id={`archival-${plate.id.replace('.', '-')}`}
+                    class={`archival-plate ${plate.wide ? 'archival-plate--wide' : ''} ${
+                      plate.videoUrl ? 'archival-plate--film' : ''
+                    }`}
                   >
-                    {key}
-                  </a>
+                    <div class="archival-plate__meta">
+                      <span>{plate.id}</span>
+                      <span>{plate.year}</span>
+                    </div>
+                    {plate.videoUrl ? (
+                      <a
+                        class="archival-plate__stage archival-plate__stage--film"
+                        href={plate.videoUrl}
+                        target="_blank"
+                        rel="noopener"
+                        title="Watch this film on YouTube"
+                      >
+                        <img src={withBase(plate.src)} alt={plate.alt} loading="lazy" />
+                        <span class="archival-plate__play">▶ Play film · YouTube</span>
+                      </a>
+                    ) : (
+                      <div class="archival-plate__stage" data-zoom-toggle title="Click to toggle 2x zoom">
+                        <img src={withBase(plate.src)} alt={plate.alt} loading="lazy" />
+                      </div>
+                    )}
+                    <figcaption class="archival-plate__caption">
+                      {plate.captionTitle}
+                      <span class="archival-plate__detail">{plate.captionDetail}</span>
+                    </figcaption>
+                  </figure>
                 ))}
               </div>
             )}
           </div>
-        </aside>
+        </article>
 
-        <div class="genealogy-scroll">
-          <div class="genealogy-prose">
-            <Content />
-          </div>
+        {interactivePlate && interactivePlate.component === 'WorldModelsFourWayPlate' && (
+          <WorldModelsFourWayPlate
+            client:visible
+            plate={{
+              id: interactivePlate.id,
+              anchorId: `plate-${interactivePlate.id.replace('.', '-')}`,
+              title: interactivePlate.title,
+              category: interactivePlate.category,
+              epistemicState: interactivePlate.epistemicState,
+              theme: interactivePlate.theme,
+              caption: interactivePlate.caption,
+              citations: interactivePlate.citations,
+              crossLinks: interactivePlate.crossLinks,
+              provenance: interactivePlate.provenance,
+            }}
+          />
+        )}
 
-          {table && (
-            <div class="genealogy-table-wrap">
-              <table class="ruled-table">
-                {table.caption && <caption>{table.caption}</caption>}
-                <thead>
-                  <tr>
-                    {table.headers.map((h) => (
-                      <th>{h}</th>
+        {hasSplitPreface && (table || bridgeParagraphs) && (
+          <article
+            id={`${anchorId}-matrix`}
+            class="genealogy-period genealogy-period--continuation"
+            data-polarity="light"
+            data-plate-id={periodId}
+          >
+            <aside class="genealogy-sticky">
+              <div class="genealogy-sticky__inner">
+                <div class="genealogy-period__meta">
+                  <span>{continuationMeta?.label || periodId}</span>
+                  <span>{dateSpan}</span>
+                </div>
+                <h3 class="genealogy-period__title">
+                  {continuationMeta?.title || title}
+                </h3>
+
+                {continuationMeta && continuationMeta.crossLinks.length > 0 && (
+                  <div class="genealogy-citations" aria-label="Section cross-links">
+                    {continuationMeta.crossLinks.map((lnk) => (
+                      <a
+                        href={`#${lnk.targetId}`}
+                        class="ref-chip"
+                        data-jump-target={lnk.targetId}
+                      >
+                        {lnk.label}
+                      </a>
                     ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {table.rows.map((row) => (
-                    <tr>
-                      {row.map((cell, idx) => (
-                        <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                  </div>
+                )}
+              </div>
+            </aside>
 
-          {plates.length > 0 && (
-            <div class="archival-plates-grid">
-              {plates.map((plate) => (
-                <figure
-                  id={`archival-${plate.id.replace('.', '-')}`}
-                  class={`archival-plate ${plate.wide ? 'archival-plate--wide' : ''}`}
-                >
-                  <div class="archival-plate__meta">
-                    <span>{plate.id}</span>
-                    <span>{plate.year}</span>
-                  </div>
-                  <div class="archival-plate__stage" data-zoom-toggle title="Click to toggle 2x zoom">
-                    <img src={withBase(plate.src)} alt={plate.alt} loading="lazy" />
-                  </div>
-                  <figcaption class="archival-plate__caption">
-                    {plate.captionTitle}
-                    <span class="archival-plate__detail">{plate.captionDetail}</span>
-                  </figcaption>
-                </figure>
-              ))}
+            <div class="genealogy-scroll">
+              {table && (
+                <div class="genealogy-table-wrap">
+                  <table class="ruled-table ruled-table--matrix">
+                    {table.caption && <caption>{table.caption}</caption>}
+                    <thead>
+                      <tr>
+                        {table.headers.map((h) => (
+                          <th>{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {table.rows.map((row) => (
+                        <tr>
+                          {row.map((cell, idx) => (
+                            <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {tableNote && (
+                <p class="empirical-note" set:html={renderInlineMarkup(tableNote)} />
+              )}
+
+              {(bridgeTitle || (bridgeParagraphs && bridgeParagraphs.length > 0)) && (
+                <div class="genealogy-prose bridge-handoff">
+                  {bridgeTitle && <h3>{bridgeTitle}</h3>}
+                  {bridgeParagraphs?.map((para) => (
+                    <p set:html={renderInlineMarkup(para)} />
+                  ))}
+                  {bridgeNext && (
+                    <div class="bridge-handoff__action">
+                      <a
+                        href={`#${bridgeNext.targetId}`}
+                        class="action-link"
+                        data-jump-target={bridgeNext.targetId}
+                      >
+                        ↓ {bridgeNext.label}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </article>
+          </article>
+        )}
+      </>
     );
   })}
 </section>

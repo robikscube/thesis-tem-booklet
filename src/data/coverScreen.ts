@@ -411,9 +411,9 @@ function shuffle<T>(rng: Rng, items: readonly T[]): T[] {
  * rules of the screen:
  *
  * 1. DISTINCTNESS: every cue shows between COVER_MIN_DISTINCT and
- *    COVER_MAX_DISTINCT different plates (default 3-5). With fourteen plates,
- *    five cues and 3-5 distinct plates each, every plate appears in at least
- *    one cue.
+ *    COVER_MAX_DISTINCT different plates (default 3-5), and every plate in the
+ *    manifest appears in at least one cue of the cycle. The seat count adapts to
+ *    the manifest instead of assuming a fixed number of plates.
  * 2. REPETITION CEILING: a plate may appear at most COVER_MAX_REPEATS times per
  *    cue (default 2), so a single instance never repeats one image endlessly.
  *    Repeats are rare and intentional: a second, smaller window of the same
@@ -428,6 +428,18 @@ export function planCoverCycle(seed: number): CoverImageId[][] {
   const distinctTargets = Array<number>(COVER_CUES_PER_CYCLE)
     .fill(0)
     .map(() => randInt(rng, COVER_MIN_DISTINCT, COVER_MAX_DISTINCT));
+
+  // Coverage must hold for whatever the manifest declares, so the loose 3-5 draw
+  // is widened (never narrowed) until the cycle has a seat for every plate. With
+  // ten or fourteen plates the draw already provides enough seats and this is a
+  // no-op; it exists so adding plates can never quietly starve one of them.
+  let seats = distinctTargets.reduce((total, n) => total + n, 0);
+  while (seats < COVER_IMAGES.length) {
+    const emptiest = distinctTargets.indexOf(Math.min(...distinctTargets));
+    if (distinctTargets[emptiest] >= COVER_MAX_DISTINCT) break;
+    distinctTargets[emptiest] += 1;
+    seats += 1;
+  }
 
   const buckets: CoverImageId[][] = distinctTargets.map(() => []);
   const distinctInCue = distinctTargets.map(() => new Set<CoverImageId>());
@@ -742,15 +754,6 @@ export function generateCoverCue(
     const spare = distinct.find((id) => id !== backdropId);
     if (spare) placedPrimary.push({ id: spare, lane: 'specimen' });
   }
-  // Rigid windows claim their few cubes first: a MICRO plate cannot shrink
-  // without breaking its whole-plate promise, so it is placed before the large
-  // windows that can still relax their own size. `sort` is stable, so the
-  // shuffled order survives inside each group.
-  placedPrimary.sort(
-    (a, b) =>
-      Number(COVER_IMAGE_BY_ID[a.id].scaleClass !== 'MICRO') -
-      Number(COVER_IMAGE_BY_ID[b.id].scaleClass !== 'MICRO'),
-  );
   for (const entry of placedPrimary) {
     if (entry.id === backdropId) continue;
     const foot = placeLayer(rng, entry.id, taken, entry.lane);

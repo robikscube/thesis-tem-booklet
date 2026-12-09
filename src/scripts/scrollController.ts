@@ -121,19 +121,4 @@ export function initBookletScrollController(): void {
   });
 
   updateRail();
-
-  // Landing-page pass-through: Band 00 is the Diapolyekran screen and owns the
-  // whole viewport, so the rail retreats to a hairline there and returns as soon
-  // as the reader scrolls into the rest of the booklet.
-  const bandCover = document.getElementById('band-00');
-
-  if (bandCover) {
-    const updateLandingMode = (): void => {
-      const coverHeight = bandCover.getBoundingClientRect().height || window.innerHeight;
-      root.classList.toggle('is-past-cover', window.scrollY > coverHeight * 0.35);
-    };
-
-    updateLandingMode();
-    window.addEventListener('scroll', updateLandingMode, { passive: true });
-  }
 }

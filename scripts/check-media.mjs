@@ -5,6 +5,7 @@
  * Layout contract:
  *
  *   public/media/{plate-id}/<file>    single-use media, owned by that plate
+ *                                    (a sub-plate `01.06a` shares `01-06/`)
  *   public/media/library/<file>       shared media, referenced by several plates
  *   public/media/cover/<file>         documented exception: Band 00 projection
  *   public/media/SOURCES.json         the archival provenance ledger
@@ -41,8 +42,11 @@ const CODE_EXTS = new Set(['.astro', '.tsx', '.ts', '.mdx', '.css', '.html']);
 // https://example.com/media/report.pdf out of the scan.
 const MEDIA_REF =
   /(?<![\w.-])\/?media\/([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+\.(?:png|jpe?g|webp|gif|svg|avif|mp4|webm))/g;
-// The `id:` of the plate entry a reference belongs to (01.NN or 03.NN).
-const PLATE_ID = /(?:^|\s)id: "(0[13]\.\d{2})"/gm;
+// The `id:` of the plate entry a reference belongs to (01.NN, 01.NNa or 03.NN).
+const PLATE_ID = /(?:^|\s)id: "(0[13]\.\d{2}[a-z]?)"/gm;
+
+// A sub-plate shares the folder of the plate it refines: 01.06a -> 01-06.
+const plateFolder = (id) => id.replace('.', '-').replace(/[a-z]$/, '');
 
 const walk = (dir) => {
   const out = [];
@@ -110,10 +114,10 @@ export function checkMedia() {
     }
     // A plate may only use its own folder or the shared library. This is what
     // makes `library/` authoritative: no plate may reach into another plate.
-    if (ref.ownerId && ref.folder !== 'library' && ref.folder !== ref.ownerId.replace('.', '-')) {
+    if (ref.ownerId && ref.folder !== 'library' && ref.folder !== plateFolder(ref.ownerId)) {
       errors.push(
         `${ref.source}: plate ${ref.ownerId} references media/${ref.folder}/${ref.name} — ` +
-          `use media/${ref.ownerId.replace('.', '-')}/ or media/library/`,
+          `use media/${plateFolder(ref.ownerId)}/ or media/library/`,
       );
     }
   }
@@ -121,9 +125,7 @@ export function checkMedia() {
   // ---- layout: folders, loose files, duplicate filenames ----------------
   const entries = fs.readdirSync(MEDIA, { withFileTypes: true });
   const folders = entries.filter((e) => e.isDirectory()).map((e) => e.name);
-  const plateFolders = new Set(
-    refs.filter((r) => r.ownerId).map((r) => r.ownerId.replace('.', '-')),
-  );
+  const plateFolders = new Set(refs.filter((r) => r.ownerId).map((r) => plateFolder(r.ownerId)));
   for (const name of folders) {
     if (EXTRA_FOLDERS.has(name)) continue;
     if (!FOLDER_RE.test(name)) {

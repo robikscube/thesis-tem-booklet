@@ -9,7 +9,8 @@
  *
  * Hard rules enforced here:
  * - Zero image filters: every attached plate is drawn raw from its bitmap.
- * - No placeholder canvases: the ten real cover images hydrate the screen.
+ * - No placeholder canvases: every plate in the cover manifest hydrates the
+ *   screen; the count comes from COVER_IMAGES, never from a literal.
  * - No chrome on the frame: readout sits below the frame, outside the 14:8 box.
  * - Animation pauses whenever Band 00 leaves the viewport.
  * - Print always emits Cue 0 as a static frame.
