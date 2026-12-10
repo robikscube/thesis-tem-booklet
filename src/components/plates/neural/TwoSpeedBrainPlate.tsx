@@ -68,6 +68,7 @@ const fan = [2.4, 4.75, 7.1].map((y) => iso(14.2, y, 4.2));
 export default function TwoSpeedBrainPlate({ plate }: Props) {
   return (
     <PlateSpreadFrame
+      bare
       plate={plate}
       stage={
         <svg
@@ -89,13 +90,6 @@ export default function TwoSpeedBrainPlate({ plate }: Props) {
               <line x1="0" y1="0" x2="0" y2="7" stroke="var(--rule)" strokeWidth="0.7" />
             </pattern>
           </defs>
-
-          <text x="52" y="54" fill="var(--ink-muted)" fontSize="10.5" letterSpacing="1.6">
-            SECTION A–A · EXPLODED TWO-STRATA MODEL
-          </text>
-          <text x="52" y="74" fill="var(--ink-muted)" fontSize="9.5" letterSpacing="1.2">
-            NOT A NEURAL DIAGRAM · ARCHITECTURAL PROJECTION OF FROZEN WEIGHTS AND FAST STATE
-          </text>
 
           {/* lower slab body */}
           <polygon

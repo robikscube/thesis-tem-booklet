@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import PlateSpreadFrame, { type PlateMeta } from './PlateSpreadFrame';
+import StageLoopToggle from './StageLoopToggle';
 import { withBase } from '../../lib/paths';
 import { parseRgbTuple, readThemePalette } from '../../lib/themeTokens';
 import { useInViewport } from '../../lib/useInViewport';
@@ -21,12 +22,7 @@ interface RawStep {
 
 interface RawAtlas {
   provenance: {
-    model_id: string;
-    checkpoint_sha256: string;
-    updates: number;
-    graph_id: string;
     first_target_step: number;
-    revisit_lag: number;
   };
   dims: { g_sizes: number[]; p_sizes: number[] };
   graph: { depths: number[]; edges: Array<[number, number]> };
@@ -34,10 +30,6 @@ interface RawAtlas {
   recall: {
     room: number;
     from_room: number;
-    cue: number;
-    pred: number;
-    pprob: number;
-    p_cos: number;
     sims: number[];
     top5: Array<{ cue: number; prob: number }>;
     g_gen: string;
@@ -146,9 +138,18 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
   const inView = useInViewport(stageRef, '200px 0px');
 
   const [raw, setRaw] = useState<RawAtlas | null>(null);
-  const [currentT, setCurrentT] = useState(47);
+  const [currentT, setCurrentT] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setPaused(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (!inView || raw) return;
@@ -158,7 +159,7 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
       .then((json: RawAtlas) => {
         if (!cancelled) {
           setRaw(json);
-          setCurrentT(json.steps.length);
+          setCurrentT(0);
         }
       })
       .catch(() => {
@@ -193,25 +194,44 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
 
   const totalSteps = decoded ? decoded.steps.length : 47;
   const isRecall = currentT >= totalSteps;
+  const maxFrame = totalSteps + 1;
+  const frameIdx = isRecall ? (revealed ? totalSteps + 1 : totalSteps) : currentT;
+
+  const seekToFrame = (rawIdx: number) => {
+    const idx = Math.max(0, Math.min(maxFrame, Math.round(rawIdx)));
+    setPaused(true);
+    if (idx < totalSteps) {
+      setCurrentT(idx);
+      setRevealed(false);
+    } else if (idx === totalSteps) {
+      setCurrentT(totalSteps);
+      setRevealed(false);
+    } else {
+      setCurrentT(totalSteps);
+      setRevealed(true);
+    }
+  };
 
   useEffect(() => {
-    if (!playing || !inView || !decoded) {
-      if (!inView && playing) setPlaying(false);
-      return;
+    if (paused || !inView || !decoded) return;
+    let timer = 0;
+    if (!isRecall) {
+      timer = window.setTimeout(() => {
+        setCurrentT((t) => t + 1);
+      }, 140);
+    } else if (!revealed) {
+      timer = window.setTimeout(() => {
+        setRevealed(true);
+      }, 1900);
+    } else {
+      timer = window.setTimeout(() => {
+        setRevealed(false);
+        setCurrentT(0);
+      }, 2200);
     }
-    const timer = window.setInterval(() => {
-      setCurrentT((t) => {
-        if (t >= decoded.steps.length) {
-          setPlaying(false);
-          return t;
-        }
-        return t + 1;
-      });
-    }, 240);
-    return () => window.clearInterval(timer);
-  }, [playing, inView, decoded]);
+    return () => window.clearTimeout(timer);
+  }, [paused, inView, decoded, isRecall, revealed, currentT]);
 
-  // Draw Hebbian 40x40 canvas
   useEffect(() => {
     const c = hebbRef.current;
     if (!c || !decoded) return;
@@ -244,7 +264,6 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
     ctx.putImageData(img, 0, 0);
   }, [decoded, currentT, isRecall, revealed]);
 
-  // Draw resonance sparkline
   useEffect(() => {
     const c = resRef.current;
     if (!c || !decoded || !raw) return;
@@ -326,16 +345,13 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
 
   return (
     <PlateSpreadFrame
+      bare
       plate={plate}
       stage={
         <div ref={stageRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div className="stage-dual-svg">
             <div className="stage-panel">
-              <div className="stage-panel__head">
-                <span>Unseen Access Topology (val-000)</span>
-                <span>{isRecall ? (revealed ? 'VERIFIED HIT' : 'PRE-ARRIVAL') : `STEP ${currentT}`}</span>
-              </div>
-              <svg className="stage-svg" viewBox="0 0 480 260" role="img" aria-label="Unseen validation graph val-000 walk">
+              <svg className="stage-svg" viewBox="0 0 480 260" role="img" aria-label="Unseen validation graph walk">
                 {raw &&
                   (() => {
                     const maxStep = Math.min(currentT, raw.steps.length - 1);
@@ -391,33 +407,23 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
                           const isTarget = isRecall && i === raw.recall.room && !revealed;
                           const isVis = visited.has(i);
                           return (
-                            <g key={i}>
-                              <circle
-                                cx={x}
-                                cy={y}
-                                r={isCur ? 6.5 : isTarget ? 5.5 : 4}
-                                fill={isCur ? 'var(--accent-observed)' : 'var(--bg)'}
-                                stroke={
-                                  isTarget
-                                    ? 'var(--accent-prearrival)'
-                                    : isCur
-                                      ? 'var(--accent-observed)'
-                                      : isVis
-                                        ? 'var(--ink)'
-                                        : 'var(--ink-muted)'
-                                }
-                                strokeWidth={1.4}
-                              />
-                              <text
-                                x={x}
-                                y={y - 10}
-                                textAnchor="middle"
-                                fontSize={8}
-                                fill={isTarget ? 'var(--accent-prearrival)' : isCur ? 'var(--accent-observed)' : 'var(--ink-muted)'}
-                              >
-                                {i === 0 ? 'EXT' : `R${i}`}
-                              </text>
-                            </g>
+                            <circle
+                              key={i}
+                              cx={x}
+                              cy={y}
+                              r={isCur ? 6.5 : isTarget ? 5.5 : 4}
+                              fill={isCur ? 'var(--accent-observed)' : 'var(--bg)'}
+                              stroke={
+                                isTarget
+                                  ? 'var(--accent-prearrival)'
+                                  : isCur
+                                    ? 'var(--accent-observed)'
+                                    : isVis
+                                      ? 'var(--ink)'
+                                      : 'var(--ink-muted)'
+                              }
+                              strokeWidth={1.4}
+                            />
                           );
                         })}
                       </>
@@ -427,27 +433,18 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
             </div>
 
             <div className="stage-panel">
-              <div className="stage-panel__head">
-                <span>Neural Memory Clusters (400 p · 120 g)</span>
-                <span>5 Scales</span>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div className="plate-category">
-                  {isRecall ? (revealed ? 'p_inf (Arrival)' : 'p_gen (Recalled Before Arrival)') : 'p_inf (Live)'}
-                </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <ModuleStripCanvas
                   sizes={raw?.dims.p_sizes ?? [100, 100, 80, 60, 60]}
                   grids={P_GRID}
                   vec={topP}
                   highlightVec={isRecall && !revealed ? encVec : null}
                 />
-                <div className="plate-category">Stored Encounter (t=3 · Room 12)</div>
                 <ModuleStripCanvas
                   sizes={raw?.dims.p_sizes ?? [100, 100, 80, 60, 60]}
                   grids={P_GRID}
                   vec={botP}
                 />
-                <div className="plate-category">Structural Code g (120 units)</div>
                 <ModuleStripCanvas
                   sizes={raw?.dims.g_sizes ?? [30, 30, 24, 18, 18]}
                   grids={G_GRID}
@@ -457,14 +454,11 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
                 <div className="atlas-hebb-row">
                   <canvas ref={hebbRef} width={40} height={40} className="atlas-hebb-canvas" />
                   <div>
-                    <div className="plate-category" style={{ marginBottom: '6px' }}>
-                      Top Pre-Arrival Cue Beliefs
-                    </div>
                     {decoded &&
                       (isRecall
                         ? decoded.recall.top5.map((item, idx) => (
                             <div key={item.cue} className="belief-bar-row">
-                              <span>CUE {String(item.cue).padStart(2, '0')}</span>
+                              <span>{String(item.cue).padStart(2, '0')}</span>
                               <div className="belief-bar-track">
                                 <div
                                   className="belief-bar-fill"
@@ -475,19 +469,19 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
                                   }}
                                 />
                               </div>
-                              <span>{(item.prob * 100).toFixed(1)}%</span>
+                              <span>{(item.prob * 100).toFixed(0)}%</span>
                             </div>
                           ))
                         : (
                           <div className="belief-bar-row">
-                            <span>CUE {String(decoded.steps[currentT].pred).padStart(2, '0')}</span>
+                            <span>{String(decoded.steps[currentT].pred).padStart(2, '0')}</span>
                             <div className="belief-bar-track">
                               <div
                                 className="belief-bar-fill"
                                 style={{ width: `${Math.max(2, decoded.steps[currentT].pprob * 100)}%` }}
                               />
                             </div>
-                            <span>{(decoded.steps[currentT].pprob * 100).toFixed(1)}%</span>
+                            <span>{(decoded.steps[currentT].pprob * 100).toFixed(0)}%</span>
                           </div>
                         ))}
                   </div>
@@ -497,102 +491,37 @@ export default function TemRecallAtlasPlate({ plate }: Props) {
           </div>
 
           <div className="stage-panel">
-            <div className="stage-panel__head">
-              <span>Memory Resonance Across Walk (43-Step Delay)</span>
-              <span>t = {currentT} / {totalSteps}</span>
-            </div>
             <canvas
               ref={resRef}
               width={900}
               height={54}
               className="atlas-res-canvas"
               onClick={(e) => {
-                if (!decoded) return;
                 const rect = e.currentTarget.getBoundingClientRect();
+                if (rect.width <= 0) return;
                 const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                setPlaying(false);
-                setRevealed(false);
-                setCurrentT(Math.round(frac * decoded.steps.length));
+                seekToFrame(Math.round(frac * totalSteps));
               }}
             />
+            <div className="atlas-scrubber-row">
+              <input
+                type="range"
+                className="atlas-scrubber"
+                min={0}
+                max={maxFrame}
+                step={1}
+                value={frameIdx}
+                aria-label="Walk timestep"
+                onChange={(e) => seekToFrame(Number(e.target.value))}
+              />
+              <span className="atlas-scrubber__readout">
+                {String(frameIdx).padStart(2, '0')}/{String(maxFrame).padStart(2, '0')}
+              </span>
+            </div>
           </div>
+
+          <StageLoopToggle paused={paused} onToggle={() => setPaused((p) => !p)} />
         </div>
-      }
-      controls={
-        <>
-          <span className="ledger-group-label">Walk Playback &amp; Scrubber</span>
-          <div className="ledger-btn-row">
-            <button type="button" className="ledger-btn" aria-pressed={playing} disabled={!decoded} onClick={() => { if (currentT >= totalSteps) { setCurrentT(0); setRevealed(false); } setPlaying((p) => !p); }}>
-              {playing ? 'PAUSE' : 'PLAY'}
-            </button>
-            <button type="button" className="ledger-btn" disabled={!decoded} onClick={() => { setPlaying(false); if (currentT < totalSteps) { setCurrentT((t) => t + 1); setRevealed(false); } else setRevealed((r) => !r); }}>
-              STEP
-            </button>
-            <button type="button" className="ledger-btn" aria-pressed={currentT === 3} disabled={!decoded} onClick={() => { setPlaying(false); setCurrentT(3); setRevealed(false); }}>
-              t=3
-            </button>
-            <button type="button" className="ledger-btn" aria-pressed={isRecall && !revealed} disabled={!decoded} onClick={() => { setPlaying(false); setCurrentT(totalSteps); setRevealed(false); }}>
-              t=47
-            </button>
-            <button type="button" className="ledger-btn ledger-btn--alert" aria-pressed={revealed} disabled={!decoded} onClick={() => { setPlaying(false); setCurrentT(totalSteps); setRevealed((r) => !r); }}>
-              REVEAL
-            </button>
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={totalSteps}
-            value={currentT}
-            disabled={!decoded}
-            className="ledger-scrubber"
-            aria-label="Walk step scrubber"
-            onChange={(e) => {
-              setPlaying(false);
-              setRevealed(false);
-              setCurrentT(Number(e.target.value));
-            }}
-          />
-        </>
-      }
-      telemetry={
-        <>
-          <div className="ledger-kv__row">
-            <dt>Room</dt>
-            <dd>
-              {raw
-                ? isRecall
-                  ? revealed
-                    ? `R${raw.recall.room} (Arrived)`
-                    : `R${raw.recall.from_room} → R${raw.recall.room}`
-                  : raw.steps[currentT].room === 0
-                    ? 'EXT'
-                    : `R${raw.steps[currentT].room}`
-                : '—'}
-            </dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>Pre-Arrival</dt>
-            <dd>
-              {raw
-                ? isRecall
-                  ? `C${String(raw.recall.pred).padStart(2, '0')} (${(raw.recall.pprob * 100).toFixed(1)}%)`
-                  : `C${String(raw.steps[currentT].pred).padStart(2, '0')} (${(raw.steps[currentT].pprob * 100).toFixed(1)}%)`
-                : '—'}
-            </dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>Observed</dt>
-            <dd>
-              {raw
-                ? isRecall
-                  ? revealed
-                    ? `C${String(raw.recall.cue).padStart(2, '0')} (MATCH)`
-                    : 'HIDDEN'
-                  : `C${String(raw.steps[currentT].cue).padStart(2, '0')}`
-                : '—'}
-            </dd>
-          </div>
-        </>
       }
     />
   );

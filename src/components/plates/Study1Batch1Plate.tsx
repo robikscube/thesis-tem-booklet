@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import PlateSpreadFrame, { type PlateMeta } from './PlateSpreadFrame';
 
 interface Props {
@@ -12,56 +11,73 @@ const SEEDS = [
 ];
 
 const PROBES = [
-  { name: 'P1 · Memory Return (Main)', single: 4.84, diverse: 79.35 },
-  { name: 'P2 · Unseen Shortcut', single: 4.6, diverse: 15.9 },
-  { name: 'P3 · Multi-Step Probe', single: 5.5, diverse: 12.6 },
+  { name: 'Return', single: 4.84, diverse: 79.35 },
+  { name: 'Shortcut', single: 4.6, diverse: 15.9 },
+  { name: 'Multi-step', single: 5.5, diverse: 12.6 },
 ];
 
-// Downsampled 11-point loss curves (0..10,000 updates) preserving exact endpoints & 6,223 boundary
 const LOSS_X = [0, 1000, 2000, 3000, 4000, 5000, 6223, 7000, 8000, 9000, 10000];
 const LOSS_SINGLE = [498, 72, 18, 12, 9, 7, 5, 4, 3, 2, 2];
 const LOSS_DIV_12 = [496, 134, 62, 54, 41, 35, 31, 29, 26, 25, 24];
 const LOSS_DIV_13 = [500, 142, 95, 76, 56, 46, 42, 36, 30, 27, 23];
 const LOSS_DIV_14 = [500, 118, 60, 52, 43, 38, 34, 31, 28, 26, 23];
 
-export default function Study1Batch1Plate({ plate }: Props) {
-  const [chart, setChart] = useState<'main' | 'dumbbell' | 'loss' | 'probes'>('main');
+const LOSS_TICKS: Array<{ u: number; label: string }> = [
+  { u: 0, label: '0' },
+  { u: 2500, label: '2.5k' },
+  { u: 5000, label: '5k' },
+  { u: 7500, label: '7.5k' },
+  { u: 10000, label: '10k' },
+];
 
+const RECALL_KEY = [
+  { label: '1F', fill: 'var(--ink-muted)' },
+  { label: '1U', fill: 'var(--accent-prearrival)' },
+  { label: '96F', fill: 'var(--ink)' },
+  { label: '96U', fill: 'var(--accent-observed)' },
+];
+
+export default function Study1Batch1Plate({ plate }: Props) {
   const pathFor = (vals: number[]) =>
     vals
       .map((v, i) => {
-        const x = 64 + (LOSS_X[i] / 10000) * 760;
-        const y = 240 - (Math.min(500, v) / 500) * 195;
+        const x = 46 + (LOSS_X[i] / 10000) * 412;
+        const y = 226 - (Math.min(500, v) / 500) * 180;
         return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
       })
       .join(' ');
 
   return (
     <PlateSpreadFrame
+      bare
       plate={plate}
       stage={
-        <div className="stage-panel" style={{ width: '100%' }}>
-          <div className="stage-panel__head">
-            <span>Study 1 Batch 1 Readout · Mode B (S=3 Pairs)</span>
-            <span>Policy: reciprocal_return + log_precision</span>
-          </div>
-
-          {chart === 'main' && (
-            <svg className="stage-svg" viewBox="0 0 860 320" role="img" aria-label="Familiar vs 36 unseen layouts bar comparison">
-              {[0, 25, 50, 75, 100].map((pct) => {
-                const y = 260 - (pct / 100) * 210;
+        <div className="stage-dual-svg">
+          <div className="stage-panel">
+            <svg className="stage-svg" viewBox="0 0 480 270" role="img" aria-label="Familiar vs 36 unseen layouts bar comparison">
+              <text x={14} y={18} fontSize={9.5} letterSpacing="0.08em" fill="var(--ink-muted)">RECALL</text>
+              {RECALL_KEY.map((k, idx) => {
+                const kx = 330 + idx * 36;
                 return (
-                  <g key={pct}>
-                    <line x1={60} y1={y} x2={830} y2={y} stroke="var(--rule)" />
-                    <text x={50} y={y + 4} textAnchor="end" fontSize={10} fill="var(--ink-muted)">{pct}%</text>
+                  <g key={k.label}>
+                    <rect x={kx} y={11} width={6} height={6} fill={k.fill} />
+                    <text x={kx + 9} y={17} fontSize={8.5} fill="var(--ink-muted)">{k.label}</text>
                   </g>
                 );
               })}
-              <line x1={60} y1={256} x2={830} y2={256} stroke="var(--accent-prearrival)" strokeDasharray="4 4" />
-              <text x={826} y={248} textAnchor="end" fontSize={10} fill="var(--accent-prearrival)">scrambled control (~2%)</text>
+              {[0, 25, 50, 75, 100].map((pct) => {
+                const y = 230 - (pct / 100) * 178;
+                return (
+                  <g key={pct}>
+                    <line x1={44} y1={y} x2={464} y2={y} stroke="var(--rule)" />
+                    <text x={38} y={y + 3.5} textAnchor="end" fontSize={9} fill="var(--ink-muted)">{pct}%</text>
+                  </g>
+                );
+              })}
+              <line x1={44} y1={223} x2={464} y2={223} stroke="var(--accent-prearrival)" strokeDasharray="4 4" />
 
               {SEEDS.map((s, idx) => {
-                const gx = 105 + idx * 245;
+                const gx = 62 + idx * 138;
                 const bars = [
                   { label: '1f', v: s.singleFam, fill: 'var(--ink-muted)' },
                   { label: '1u', v: s.singleNew, fill: 'var(--accent-prearrival)' },
@@ -71,144 +87,108 @@ export default function Study1Batch1Plate({ plate }: Props) {
                 return (
                   <g key={s.seed}>
                     {bars.map((b, bi) => {
-                      const h = (b.v / 100) * 210;
-                      const x = gx + bi * 42;
+                      const h = (b.v / 100) * 178;
+                      const x = gx + bi * 26;
                       return (
                         <g key={b.label}>
-                          <rect x={x} y={260 - h} width={34} height={h} fill={b.fill} />
-                          <text x={x + 17} y={253 - h} textAnchor="middle" fontSize={9.5} fill="var(--ink)">
+                          <rect x={x} y={230 - h} width={22} height={h} fill={b.fill} />
+                          <text x={x + 11} y={Math.max(46, 224 - h)} textAnchor="middle" fontSize={8.5} fill="var(--ink)">
                             {Math.round(b.v)}%
                           </text>
                         </g>
                       );
                     })}
-                    <text x={gx + 76} y={284} textAnchor="middle" fontSize={11} fill="var(--ink)">Seed {s.seed}</text>
-                    <text x={gx + 76} y={302} textAnchor="middle" fontSize={10.5} fill="var(--accent-observed)">{s.gain}</text>
+                    <text x={gx + 50} y={252} textAnchor="middle" fontSize={9.5} fill="var(--accent-observed)">{s.gain}</text>
                   </g>
                 );
               })}
             </svg>
-          )}
+          </div>
 
-          {chart === 'dumbbell' && (
-            <svg className="stage-svg" viewBox="0 0 860 280" role="img" aria-label="Paired seed transfer gain dumbbell plot">
+          <div className="stage-panel">
+            <svg className="stage-svg" viewBox="0 0 480 270" role="img" aria-label="Paired seed transfer gain dumbbell plot">
+              <text x={14} y={18} fontSize={9.5} letterSpacing="0.08em" fill="var(--ink-muted)">TRANSFER GAIN</text>
               {[0, 25, 50, 75, 100].map((pct) => {
-                const x = 140 + (pct / 100) * 620;
+                const x = 74 + (pct / 100) * 318;
                 return (
                   <g key={pct}>
-                    <line x1={x} y1={32} x2={x} y2={220} stroke="var(--rule)" />
-                    <text x={x} y={242} textAnchor="middle" fontSize={10} fill="var(--ink-muted)">{pct}%</text>
+                    <line x1={x} y1={42} x2={x} y2={226} stroke="var(--rule)" />
+                    <text x={x} y={246} textAnchor="middle" fontSize={9} fill="var(--ink-muted)">{pct}%</text>
                   </g>
                 );
               })}
               {[
-                ...SEEDS.map((s) => ({ label: `Seed ${s.seed}`, a: s.singleNew, b: s.divNew, gain: s.gain })),
-                { label: '3-Seed Mean', a: 4.84, b: 79.35, gain: '+74.5 pp' },
+                ...SEEDS.map((s, idx) => ({ label: `Run ${idx + 1}`, a: s.singleNew, b: s.divNew, gain: s.gain })),
+                { label: 'Mean', a: 4.84, b: 79.35, gain: '+74.5 pp' },
               ].map((r, i) => {
-                const y = 62 + i * 44;
-                const x1 = 140 + (r.a / 100) * 620;
-                const x2 = 140 + (r.b / 100) * 620;
+                const y = 66 + i * 44;
+                const x1 = 74 + (r.a / 100) * 318;
+                const x2 = 74 + (r.b / 100) * 318;
                 return (
                   <g key={r.label}>
-                    <text x={128} y={y + 4} textAnchor="end" fontSize={11} fill="var(--ink)">{r.label}</text>
-                    <line x1={x1} y1={y} x2={x2} y2={y} stroke="var(--accent-observed)" strokeWidth={i === 3 ? 3.5 : 2} />
-                    <circle cx={x1} cy={y} r={5} fill="var(--accent-prearrival)" />
-                    <circle cx={x2} cy={y} r={5.5} fill="var(--accent-observed)" />
-                    <text x={776} y={y + 4} fontSize={11} fill="var(--accent-observed)">{r.gain}</text>
+                    <text x={64} y={y + 4} textAnchor="end" fontSize={10} fill="var(--ink)">{r.label}</text>
+                    <line x1={x1} y1={y} x2={x2} y2={y} stroke="var(--accent-observed)" strokeWidth={i === 3 ? 3.2 : 2} />
+                    <circle cx={x1} cy={y} r={4.5} fill="var(--accent-prearrival)" />
+                    <circle cx={x2} cy={y} r={5} fill="var(--accent-observed)" />
+                    <text x={404} y={y + 4} fontSize={10} fill="var(--accent-observed)">{r.gain}</text>
                   </g>
                 );
               })}
             </svg>
-          )}
+          </div>
 
-          {chart === 'loss' && (
-            <svg className="stage-svg" viewBox="0 0 860 280" role="img" aria-label="Training loss across 10,000 updates">
+          <div className="stage-panel">
+            <svg className="stage-svg" viewBox="0 0 480 270" role="img" aria-label="Training loss across 10,000 updates">
+              <text x={14} y={18} fontSize={9.5} letterSpacing="0.08em" fill="var(--ink-muted)">TRAINING LOSS</text>
               {[0, 100, 250, 500].map((v) => {
-                const y = 240 - (v / 500) * 195;
+                const y = 226 - (v / 500) * 180;
                 return (
                   <g key={v}>
-                    <line x1={64} y1={y} x2={824} y2={y} stroke="var(--rule)" />
-                    <text x={54} y={y + 4} textAnchor="end" fontSize={10} fill="var(--ink-muted)">{v}</text>
+                    <line x1={46} y1={y} x2={458} y2={y} stroke="var(--rule)" />
+                    <text x={40} y={y + 3.5} textAnchor="end" fontSize={9} fill="var(--ink-muted)">{v}</text>
                   </g>
                 );
               })}
-              {[0, 2500, 5000, 7500, 10000].map((u) => {
-                const x = 64 + (u / 10000) * 760;
-                return <text key={u} x={x} y={262} textAnchor="middle" fontSize={10} fill="var(--ink-muted)">{u}</text>;
+              {LOSS_TICKS.map((t) => {
+                const x = 46 + (t.u / 10000) * 412;
+                return <text key={t.u} x={x} y={246} textAnchor="middle" fontSize={9} fill="var(--ink-muted)">{t.label}</text>;
               })}
-              <line
-                x1={64 + (6223 / 10000) * 760}
-                y1={36}
-                x2={64 + (6223 / 10000) * 760}
-                y2={240}
-                stroke="var(--accent-prearrival)"
-                strokeDasharray="3 4"
-              />
-              <text x={64 + (6223 / 10000) * 760 + 6} y={48} fontSize={10} fill="var(--accent-prearrival)">
-                old crash (6,223) · 0 crashes now
-              </text>
               <path d={pathFor(LOSS_SINGLE)} fill="none" stroke="var(--ink-muted)" strokeDasharray="4 3" strokeWidth={1.6} />
               <path d={pathFor(LOSS_DIV_12)} fill="none" stroke="var(--accent-prearrival)" strokeWidth={1.6} />
               <path d={pathFor(LOSS_DIV_13)} fill="none" stroke="var(--accent-observed)" strokeWidth={2} />
               <path d={pathFor(LOSS_DIV_14)} fill="none" stroke="var(--ink)" strokeWidth={1.6} />
             </svg>
-          )}
+          </div>
 
-          {chart === 'probes' && (
-            <svg className="stage-svg" viewBox="0 0 860 260" role="img" aria-label="P1 vs P2 vs P3 unseen probes">
+          <div className="stage-panel">
+            <svg className="stage-svg" viewBox="0 0 480 270" role="img" aria-label="Unseen probe comparison">
+              <text x={14} y={18} fontSize={9.5} letterSpacing="0.08em" fill="var(--ink-muted)">UNSEEN PROBES</text>
               {[0, 25, 50, 75, 100].map((pct) => {
-                const x = 220 + (pct / 100) * 580;
+                const x = 96 + (pct / 100) * 324;
                 return (
                   <g key={pct}>
-                    <line x1={x} y1={32} x2={x} y2={210} stroke="var(--rule)" />
-                    <text x={x} y={232} textAnchor="middle" fontSize={10} fill="var(--ink-muted)">{pct}%</text>
+                    <line x1={x} y1={42} x2={x} y2={226} stroke="var(--rule)" />
+                    <text x={x} y={246} textAnchor="middle" fontSize={9} fill="var(--ink-muted)">{pct}%</text>
                   </g>
                 );
               })}
               {PROBES.map((p, idx) => {
-                const y = 56 + idx * 54;
-                const w1 = (p.single / 100) * 580;
-                const w2 = (p.diverse / 100) * 580;
+                const y = 64 + idx * 54;
+                const w1 = (p.single / 100) * 324;
+                const w2 = (p.diverse / 100) * 324;
                 return (
                   <g key={p.name}>
-                    <text x={208} y={y + 15} textAnchor="end" fontSize={11} fill="var(--ink)">{p.name}</text>
-                    <rect x={220} y={y} width={w1} height={10} fill="var(--ink-muted)" />
-                    <text x={228 + w1} y={y + 9} fontSize={10} fill="var(--ink-muted)">{p.single}%</text>
-                    <rect x={220} y={y + 14} width={w2} height={10} fill="var(--accent-observed)" />
-                    <text x={228 + w2} y={y + 23} fontSize={10} fill="var(--accent-observed)">{p.diverse}%</text>
+                    <text x={86} y={y + 15} textAnchor="end" fontSize={10} fill="var(--ink)">{p.name}</text>
+                    <rect x={96} y={y} width={w1} height={10} fill="var(--ink-muted)" />
+                    <text x={102 + w1} y={y + 9} fontSize={9.5} fill="var(--ink-muted)">{p.single}%</text>
+                    <rect x={96} y={y + 14} width={w2} height={10} fill="var(--accent-observed)" />
+                    <text x={102 + w2} y={y + 23} fontSize={9.5} fill="var(--accent-observed)">{p.diverse}%</text>
                   </g>
                 );
               })}
             </svg>
-          )}
+          </div>
         </div>
-      }
-      controls={
-        <>
-          <span className="ledger-group-label">Benchmark Readout</span>
-          <div className="ledger-btn-row">
-            <button type="button" className="ledger-btn" aria-pressed={chart === 'main'} onClick={() => setChart('main')}>MAIN (P1)</button>
-            <button type="button" className="ledger-btn" aria-pressed={chart === 'dumbbell'} onClick={() => setChart('dumbbell')}>DUMBBELL</button>
-            <button type="button" className="ledger-btn" aria-pressed={chart === 'loss'} onClick={() => setChart('loss')}>LOSS 10K</button>
-            <button type="button" className="ledger-btn" aria-pressed={chart === 'probes'} onClick={() => setChart('probes')}>P1/P2/P3</button>
-          </div>
-        </>
-      }
-      telemetry={
-        <>
-          <div className="ledger-kv__row">
-            <dt>1-Map Mean</dt>
-            <dd>4.84% (100% fam)</dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>96-Map Mean</dt>
-            <dd>79.35% (+74.50 pp)</dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>Sealed Final</dt>
-            <dd>Closed (S=3 Uncal.)</dd>
-          </div>
-        </>
       }
     />
   );

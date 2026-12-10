@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import PlateSpreadFrame, { type PlateMeta } from './PlateSpreadFrame';
+import StageLoopToggle from './StageLoopToggle';
 import { parseRgbTuple, readThemePalette } from '../../lib/themeTokens';
 import { useInViewport } from '../../lib/useInViewport';
 
@@ -9,12 +10,10 @@ interface Props {
 
 interface Exit {
   to: number;
-  action: number;
   threshold: boolean;
 }
 
 const G_PROTO = {
-  root: 0,
   depths: [0, 1, 2, 3, 3, 3, 2, 1, 2, 3, 3, 2, 3, 1, 2, 3, 3],
   edges: [
     { a: 0, b: 1, threshold: false }, { a: 0, b: 7, threshold: false }, { a: 0, b: 13, threshold: false },
@@ -27,30 +26,25 @@ const G_PROTO = {
     { a: 14, b: 16, threshold: false }, { a: 15, b: 16, threshold: true },
   ],
   adj: {
-    0: [{ to: 1, action: 2, threshold: false }, { to: 7, action: 3, threshold: false }, { to: 13, action: 5, threshold: false }],
-    1: [{ to: 0, action: 1, threshold: false }, { to: 2, action: 2, threshold: false }, { to: 6, action: 3, threshold: false }],
-    2: [{ to: 1, action: 1, threshold: false }, { to: 3, action: 2, threshold: false }, { to: 4, action: 3, threshold: false }, { to: 5, action: 5, threshold: false }],
-    3: [{ to: 2, action: 1, threshold: false }, { to: 4, action: 4, threshold: true }],
-    4: [{ to: 2, action: 1, threshold: false }, { to: 3, action: 4, threshold: true }],
-    5: [{ to: 2, action: 1, threshold: false }, { to: 9, action: 4, threshold: true }],
-    6: [{ to: 1, action: 1, threshold: false }, { to: 8, action: 4, threshold: true }],
-    7: [{ to: 0, action: 1, threshold: false }, { to: 8, action: 2, threshold: false }, { to: 11, action: 3, threshold: false }, { to: 13, action: 4, threshold: true }],
-    8: [{ to: 7, action: 1, threshold: false }, { to: 9, action: 2, threshold: false }, { to: 10, action: 3, threshold: false }, { to: 6, action: 4, threshold: true }],
-    9: [{ to: 8, action: 1, threshold: false }, { to: 5, action: 4, threshold: true }],
-    10: [{ to: 8, action: 1, threshold: false }, { to: 12, action: 4, threshold: true }],
-    11: [{ to: 7, action: 1, threshold: false }, { to: 12, action: 2, threshold: false }, { to: 14, action: 4, threshold: true }],
-    12: [{ to: 11, action: 1, threshold: false }, { to: 10, action: 4, threshold: true }],
-    13: [{ to: 0, action: 1, threshold: false }, { to: 14, action: 2, threshold: false }, { to: 7, action: 4, threshold: true }],
-    14: [{ to: 13, action: 1, threshold: false }, { to: 15, action: 2, threshold: false }, { to: 16, action: 3, threshold: false }, { to: 11, action: 4, threshold: true }],
-    15: [{ to: 14, action: 1, threshold: false }, { to: 16, action: 4, threshold: true }],
-    16: [{ to: 14, action: 1, threshold: false }, { to: 15, action: 4, threshold: true }],
+    0: [{ to: 1, threshold: false }, { to: 7, threshold: false }, { to: 13, threshold: false }],
+    1: [{ to: 0, threshold: false }, { to: 2, threshold: false }, { to: 6, threshold: false }],
+    2: [{ to: 1, threshold: false }, { to: 3, threshold: false }, { to: 4, threshold: false }, { to: 5, threshold: false }],
+    3: [{ to: 2, threshold: false }, { to: 4, threshold: true }],
+    4: [{ to: 2, threshold: false }, { to: 3, threshold: true }],
+    5: [{ to: 2, threshold: false }, { to: 9, threshold: true }],
+    6: [{ to: 1, threshold: false }, { to: 8, threshold: true }],
+    7: [{ to: 0, threshold: false }, { to: 8, threshold: false }, { to: 11, threshold: false }, { to: 13, threshold: true }],
+    8: [{ to: 7, threshold: false }, { to: 9, threshold: false }, { to: 10, threshold: false }, { to: 6, threshold: true }],
+    9: [{ to: 8, threshold: false }, { to: 5, threshold: true }],
+    10: [{ to: 8, threshold: false }, { to: 12, threshold: true }],
+    11: [{ to: 7, threshold: false }, { to: 12, threshold: false }, { to: 14, threshold: true }],
+    12: [{ to: 11, threshold: false }, { to: 10, threshold: true }],
+    13: [{ to: 0, threshold: false }, { to: 14, threshold: false }, { to: 7, threshold: true }],
+    14: [{ to: 13, threshold: false }, { to: 15, threshold: false }, { to: 16, threshold: false }, { to: 11, threshold: true }],
+    15: [{ to: 14, threshold: false }, { to: 16, threshold: true }],
+    16: [{ to: 14, threshold: false }, { to: 15, threshold: true }],
   } as Record<number, Exit[]>,
-  furniture: [
-    ['Exterior', '⊗'], ['Column', '▮'], ['Bench', '▭'], ['Stair', '▤'], ['Lamp', '◈'],
-    ['Arch', '∩'], ['Table', '⊤'], ['Screen', '▥'], ['Plant', '♣'], ['Window', '⊞'],
-    ['Plinth', '▣'], ['Door', '▯'], ['Clock', '◎'], ['Chair', '♄'], ['Mirror', '◇'],
-    ['Basin', '∪'], ['Shelf', '≡'],
-  ] as Array<[string, string]>,
+  glyphs: ['⊗', '▮', '▭', '▤', '◈', '∩', '⊤', '▥', '♣', '⊞', '▣', '▯', '◎', '♄', '◇', '∪', '≡'],
 };
 
 const N = G_PROTO.depths.length;
@@ -81,7 +75,7 @@ function computeArchGrid() {
       tree[id] = [n === 1 ? 210 : 44 + (idx / (n - 1)) * 332, y];
     });
   }
-  return { iso, tree, maxD };
+  return { iso, tree };
 }
 
 const COORDS = computeArchGrid();
@@ -149,102 +143,77 @@ export default function RoomFromTreePlate({ plate }: Props) {
   const hebbRef = useRef<HTMLCanvasElement | null>(null);
   const inView = useInViewport(stageRef);
 
-  const initialCues = useMemo(
-    () => G_PROTO.furniture.map(([name, glyph], id) => ({ id, name, glyph })),
-    [],
-  );
-
-  const [cues, setCues] = useState(initialCues);
-  const [mode, setMode] = useState<'manual' | 'auto'>('manual');
-  const [pauseBeforeDoor, setPauseBeforeDoor] = useState(true);
-  const [hebbMode, setHebbMode] = useState<'M' | 'dM'>('M');
+  const [paused, setPaused] = useState(false);
   const [current, setCurrent] = useState(0);
   const [visited, setVisited] = useState<number[]>([0]);
   const [walked, setWalked] = useState<string[]>([]);
-  const [memory, setMemory] = useState<Record<number, { id: number; name: string; glyph: string }>>({
-    0: initialCues[0],
-  });
+  const [memory, setMemory] = useState<Record<number, boolean>>({ 0: true });
   const [pendingExit, setPendingExit] = useState<Exit | null>(null);
-  const [predText, setPredText] = useState('—');
-  const [actualText, setActualText] = useState('—');
   const [Mmat, setMmat] = useState(() => zeroMatrix());
-  const [dMmat, setDMmat] = useState(() => zeroMatrix());
 
   const visitedSet = useMemo(() => new Set(visited), [visited]);
   const walkedSet = useMemo(() => new Set(walked), [walked]);
 
-  const commitMove = (ex: Exit) => {
-    const pActual = conjunctiveP(ex.to, cues[ex.to].id);
-    const pHat = memory[ex.to] ? conjunctiveP(ex.to, memory[ex.to].id) : new Float32Array(P_DIM);
-
-    const nextM = Mmat.map((row) => new Float32Array(row));
-    const nextDM = zeroMatrix();
-    for (let r = 0; r < P_DIM; r++) {
-      for (let c = 0; c < P_DIM; c++) {
-        if (MOD_OF[r] > MOD_OF[c]) continue;
-        const dw = 0.62 * (pActual[r] - pHat[r]) * pActual[c];
-        nextDM[r][c] = dw;
-        nextM[r][c] = Math.max(-1, Math.min(1, 0.96 * nextM[r][c] + dw));
-      }
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setPaused(true);
     }
+  }, []);
 
-    setMmat(nextM);
-    setDMmat(nextDM);
-    setWalked((w) => {
-      const k = edgeKey(current, ex.to);
-      return w.includes(k) ? w : [...w, k];
-    });
-    setVisited((v) => (v.includes(ex.to) ? v : [...v, ex.to]));
-    setMemory((m) => ({ ...m, [ex.to]: cues[ex.to] }));
-    setCurrent(ex.to);
-    setActualText(`${cues[ex.to].glyph} ${cues[ex.to].name}`);
-    setPendingExit(null);
-  };
-
-  const triggerExit = (ex: Exit) => {
-    if (pauseBeforeDoor) {
-      if (pendingExit && pendingExit.to === ex.to) {
-        commitMove(ex);
-        return;
-      }
-      setPendingExit(ex);
-      const known = memory[ex.to];
-      setPredText(known ? `${known.glyph} ${known.name}` : '? (Unvisited)');
-      setActualText('… (Withheld)');
-    } else {
-      const known = memory[ex.to];
-      setPredText(known ? `${known.glyph} ${known.name}` : '? (Unvisited)');
-      commitMove(ex);
-    }
-  };
-
-  const resetWalk = (nextCues = cues) => {
+  const resetWalk = () => {
     setCurrent(0);
     setVisited([0]);
     setWalked([]);
-    setMemory({ 0: nextCues[0] });
+    setMemory({ 0: true });
     setPendingExit(null);
-    setPredText('—');
-    setActualText('—');
     setMmat(zeroMatrix());
-    setDMmat(zeroMatrix());
   };
 
   useEffect(() => {
-    if (mode !== 'auto' || !inView) return;
-    const timer = window.setInterval(() => {
-      if (pendingExit) {
-        commitMove(pendingExit);
-        return;
-      }
-      const exits = G_PROTO.adj[current];
-      const unvis = exits.filter((e) => !visitedSet.has(e.to));
-      const pool = unvis.length ? unvis : exits;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      triggerExit(pick);
-    }, 1050);
-    return () => window.clearInterval(timer);
-  }, [mode, inView, pendingExit, current, visitedSet]);
+    if (paused || !inView) return;
+    const isComplete = visited.length >= N && !pendingExit;
+    const timer = window.setTimeout(
+      () => {
+        if (isComplete) {
+          resetWalk();
+          return;
+        }
+        if (pendingExit) {
+          const ex = pendingExit;
+          const pActual = conjunctiveP(ex.to, ex.to);
+          const pHat = memory[ex.to] ? conjunctiveP(ex.to, ex.to) : new Float32Array(P_DIM);
+          const nextM = Mmat.map((row) => new Float32Array(row));
+          for (let r = 0; r < P_DIM; r++) {
+            for (let c = 0; c < P_DIM; c++) {
+              if (MOD_OF[r] > MOD_OF[c]) continue;
+              const dw = 0.62 * (pActual[r] - pHat[r]) * pActual[c];
+              nextM[r][c] = Math.max(-1, Math.min(1, 0.96 * nextM[r][c] + dw));
+            }
+          }
+          setMmat(nextM);
+          setWalked((w) => {
+            const k = edgeKey(current, ex.to);
+            return w.includes(k) ? w : [...w, k];
+          });
+          setVisited((v) => (v.includes(ex.to) ? v : [...v, ex.to]));
+          setMemory((m) => ({ ...m, [ex.to]: true }));
+          setCurrent(ex.to);
+          setPendingExit(null);
+          return;
+        }
+        const exits = G_PROTO.adj[current];
+        const unvis = exits.filter((e) => !visitedSet.has(e.to));
+        const pool = unvis.length ? unvis : exits;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        setPendingExit(pick);
+      },
+      isComplete ? 1800 : 720,
+    );
+    return () => window.clearTimeout(timer);
+  }, [paused, inView, pendingExit, current, visitedSet, visited.length, Mmat, memory]);
 
   useEffect(() => {
     const canvas = hebbRef.current;
@@ -253,21 +222,19 @@ export default function RoomFromTreePlate({ plate }: Props) {
     if (!ctx) return;
     const palette = readThemePalette(canvas);
     const [bgR, bgG, bgB] = parseRgbTuple(palette.cutoutBg);
-    const [fgR, fgG, fgB] = parseRgbTuple(palette.ink);
     const [obsR, obsG, obsB] = parseRgbTuple(palette.observed);
     const [preR, preG, preB] = parseRgbTuple(palette.prearrival);
 
     ctx.fillStyle = palette.cutoutBg;
     ctx.fillRect(0, 0, 224, 224);
 
-    const src = hebbMode === 'M' ? Mmat : dMmat;
     const cell = 6;
     const x0 = 4;
     const y0 = 4;
     for (let r = 0; r < P_DIM; r++) {
       for (let c = 0; c < P_DIM; c++) {
         if (MOD_OF[r] > MOD_OF[c]) continue;
-        const v = src[r][c];
+        const v = Mmat[r][c];
         const mag = Math.min(1, Math.abs(v));
         if (mag < 0.03) {
           ctx.fillStyle = palette.rule;
@@ -281,19 +248,15 @@ export default function RoomFromTreePlate({ plate }: Props) {
     }
     ctx.strokeStyle = palette.ruleStrong;
     ctx.strokeRect(x0, y0, P_DIM * cell, P_DIM * cell);
-    ctx.fillStyle = `rgb(${fgR},${fgG},${fgB})`;
-  }, [Mmat, dMmat, hebbMode]);
+  }, [Mmat]);
 
   return (
     <PlateSpreadFrame
+      bare
       plate={plate}
       stage={
         <div ref={stageRef} className="stage-dual-svg">
           <div className="stage-panel">
-            <div className="stage-panel__head">
-              <span>Isometric Room Assemblage</span>
-              <span>Seen: {visited.length} / {N}</span>
-            </div>
             <svg className="stage-svg" viewBox="0 0 760 470" role="img" aria-label="Isometric room assemblage from tree graph">
               {G_PROTO.edges.map((e, i) => {
                 const k = edgeKey(e.a, e.b);
@@ -320,7 +283,6 @@ export default function RoomFromTreePlate({ plate }: Props) {
                 const isCur = i === current;
                 const isPend = pendingExit?.to === i;
                 if (!seen && !isPend) return null;
-                const memCue = memory[i];
                 return (
                   <g key={i}>
                     <polygon
@@ -333,10 +295,10 @@ export default function RoomFromTreePlate({ plate }: Props) {
                       x={x}
                       y={y + 4}
                       textAnchor="middle"
-                      fontSize={10}
+                      fontSize={12}
                       fill={isCur ? 'var(--cutout-bg)' : 'var(--ink)'}
                     >
-                      {memCue ? `${memCue.glyph} R${i}` : `? R${i}`}
+                      {memory[i] ? G_PROTO.glyphs[i] : '?'}
                     </text>
                   </g>
                 );
@@ -345,10 +307,6 @@ export default function RoomFromTreePlate({ plate }: Props) {
           </div>
 
           <div className="stage-panel">
-            <div className="stage-panel__head">
-              <span>Justified Tree &amp; Hebbian {hebbMode === 'M' ? 'M_t' : 'ΔM_t'}</span>
-              <span>Conceptual Mode</span>
-            </div>
             <svg className="stage-svg" viewBox="0 0 420 215" role="img" aria-label="Justified tree graph">
               {G_PROTO.edges.map((e, i) => {
                 const k = edgeKey(e.a, e.b);
@@ -390,56 +348,9 @@ export default function RoomFromTreePlate({ plate }: Props) {
               <canvas ref={hebbRef} width={224} height={224} style={{ width: '224px', height: '224px', imageRendering: 'pixelated' }} />
             </div>
           </div>
-        </div>
-      }
-      controls={
-        <>
-          <span className="ledger-group-label">Controller &amp; Memory</span>
-          <div className="ledger-btn-row">
-            <button type="button" className="ledger-btn" aria-pressed={mode === 'manual'} onClick={() => setMode('manual')}>MANUAL</button>
-            <button type="button" className="ledger-btn" aria-pressed={mode === 'auto'} onClick={() => setMode('auto')}>AUTO</button>
-            <button type="button" className="ledger-btn" aria-pressed={pauseBeforeDoor} onClick={() => setPauseBeforeDoor((v) => !v)}>PAUSE</button>
-            <button type="button" className="ledger-btn" onClick={() => { const rest = cues.slice(1).sort(() => Math.random() - 0.5); const next = [cues[0], ...rest]; setCues(next); resetWalk(next); }}>REMAP</button>
-            <button type="button" className="ledger-btn" onClick={() => resetWalk()}>RESET</button>
-            <button type="button" className="ledger-btn" aria-pressed={hebbMode === 'dM'} onClick={() => setHebbMode((m) => (m === 'M' ? 'dM' : 'M'))}>{hebbMode === 'M' ? 'M_t' : 'ΔM_t'}</button>
-          </div>
 
-          <span className="ledger-group-label">Legal Exits from R{current}</span>
-          <div className="ledger-btn-row">
-            {G_PROTO.adj[current].map((ex, idx) => (
-              <button
-                key={ex.to}
-                type="button"
-                className={`ledger-btn ${ex.threshold ? 'ledger-btn--alert' : ''}`}
-                aria-pressed={pendingExit?.to === ex.to}
-                onClick={() => triggerExit(ex)}
-              >
-                [{idx + 1}] R{ex.to}{ex.threshold ? ' ⇄' : ''}
-              </button>
-            ))}
-            {pendingExit && (
-              <button type="button" className="ledger-btn" aria-pressed="true" onClick={() => commitMove(pendingExit)}>
-                CROSS → R{pendingExit.to}
-              </button>
-            )}
-          </div>
-        </>
-      }
-      telemetry={
-        <>
-          <div className="ledger-kv__row">
-            <dt>Room</dt>
-            <dd>R{current} · {cues[current].glyph} {cues[current].name}</dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>Predict</dt>
-            <dd>{predText}</dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>Reveal</dt>
-            <dd>{actualText}</dd>
-          </div>
-        </>
+          <StageLoopToggle paused={paused} onToggle={() => setPaused((p) => !p)} />
+        </div>
       }
     />
   );

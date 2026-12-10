@@ -1709,6 +1709,67 @@ a {
   cursor: pointer;
 }
 
+.atlas-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.atlas-scrubber {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.atlas-scrubber::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--rule-strong);
+  border-radius: 0;
+}
+
+.atlas-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  margin-top: -6px;
+  background: var(--accent-observed);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.atlas-scrubber::-moz-range-track {
+  height: 2px;
+  background: var(--rule-strong);
+  border-radius: 0;
+}
+
+.atlas-scrubber::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  background: var(--accent-observed);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.atlas-scrubber__readout {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .belief-bar-row {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr) 48px;
@@ -1938,6 +1999,34 @@ a {
   display: none;
 }
 
+.stage-loop-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid var(--rule);
+  background-color: var(--bg);
+  color: var(--ink-muted);
+}
+
+.stage-loop-toggle:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.stage-loop-toggle__dot {
+  color: var(--accent-observed);
+  display: inline-flex;
+}
+
+.stage-loop-toggle[aria-pressed="true"] .stage-loop-toggle__dot {
+  color: var(--ink-muted);
+}
+
 .neural-interactive {
   width: 100%;
 }
@@ -2090,7 +2179,9 @@ a {
   .ledger-controls,
   .rail-print-btn,
   .cover-actions,
-  .band-index {
+  .band-index,
+  .stage-loop-toggle,
+  .atlas-scrubber-row {
     display: none !important;
   }
 

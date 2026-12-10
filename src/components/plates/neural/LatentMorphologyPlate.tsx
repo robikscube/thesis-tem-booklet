@@ -62,17 +62,8 @@ function Panel({ panel, index, total }: { panel: LatentPanel; index: number; tot
         stroke="var(--rule)"
         strokeWidth="1"
       />
-      <text x={x0 + 14} y={78} fontSize="9" fill="var(--ink-muted)" letterSpacing="1.4">
-        {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-      </text>
-      <text x={x0 + CELL_W - 14} y={78} textAnchor="end" fontSize="8.5" fill="var(--ink-muted)" letterSpacing="1">
-        {panel.key === 'evaluator' ? 'EVALUATOR ONLY' : 'FROZEN CHECKPOINT'}
-      </text>
       <text x={x0 + 14} y={104} fontSize="11" fill="var(--ink)" letterSpacing="0.7">
         {panel.label}
-      </text>
-      <text x={x0 + 14} y={122} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.5">
-        {panel.geometric_class ? panel.geometric_class.toUpperCase() : 'AUTHORED ACCESS GRAPH · 17 ROOMS'}
       </text>
 
       <rect x={GRAPH_BOX.x + x0 - 14} y={GRAPH_BOX.y - 10} width={CELL_W - 12} height={GRAPH_BOX.h + 18} fill="none" stroke="var(--rule)" strokeWidth="0.7" />
@@ -153,27 +144,16 @@ function Panel({ panel, index, total }: { panel: LatentPanel; index: number; tot
       {/* footer metrics */}
       <line x1={x0 + 14} y1={568} x2={x0 + CELL_W - 14} y2={568} stroke="var(--rule)" strokeWidth="0.8" />
       {panel.key === 'evaluator' ? (
-        <>
-          <text x={x0 + 14} y={590} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">17 ROOMS · 23 LINKS</text>
-          <text x={x0 + 14} y={607} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">DEPTH 0–3 · SCHEMATIC PLAN</text>
-          <text x={x0 + 14} y={624} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">ROOM IDs + EVALUATOR CUE</text>
-          <text x={x0 + 14} y={654} fontSize="8" fill="var(--ink-muted)" letterSpacing="0.5">CIRCULATION SHOWN AS</text>
-          <text x={x0 + 14} y={668} fontSize="8" fill="var(--ink-muted)" letterSpacing="0.5">ORTHOGONAL CORRIDORS</text>
-        </>
+        <text x={x0 + 14} y={590} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">17 ROOMS · 23 LINKS</text>
       ) : (
         <>
-          <text x={x0 + 14} y={590} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">VALIDATION RECALL</text>
+          <text x={x0 + 14} y={590} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">RECALL</text>
           <text x={x0 + CELL_W - 14} y={590} textAnchor="end" fontSize="11" fill="var(--ink)">{pct(panel.validation_recall)}</text>
-          <text x={x0 + 14} y={607} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">MDS → PLAN R²</text>
-          <text x={x0 + CELL_W - 14} y={607} textAnchor="end" fontSize="11" fill={panel.alignment_r2 >= 0.4 ? 'var(--accent-observed)' : 'var(--ink)'}>{panel.alignment_r2.toFixed(3)}</text>
-          <text x={x0 + 14} y={624} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">HOP ρ</text>
-          <text x={x0 + CELL_W - 14} y={624} textAnchor="end" fontSize="11" fill="var(--ink)">{panel.spearman_hop?.toFixed(3) ?? '—'}</text>
-          <text x={x0 + 14} y={641} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">FINAL RETURN p</text>
-          <text x={x0 + CELL_W - 14} y={641} textAnchor="end" fontSize="11" fill={returnHit ? 'var(--accent-observed)' : 'var(--accent-prearrival)'}>
+          <text x={x0 + 14} y={612} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">PLAN R²</text>
+          <text x={x0 + CELL_W - 14} y={612} textAnchor="end" fontSize="11" fill={panel.alignment_r2 >= 0.4 ? 'var(--accent-observed)' : 'var(--ink)'}>{panel.alignment_r2.toFixed(3)}</text>
+          <text x={x0 + 14} y={634} fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.7">RETURN p</text>
+          <text x={x0 + CELL_W - 14} y={634} textAnchor="end" fontSize="11" fill={returnHit ? 'var(--accent-observed)' : 'var(--accent-prearrival)'}>
             {panel.target_p_true?.toFixed(3) ?? '—'}
-          </text>
-          <text x={x0 + 14} y={666} fontSize="7.5" fill="var(--ink-muted)" letterSpacing="0.5">
-            MDS STRESS {panel.mds_stress?.toFixed(3) ?? '—'} · ALL-STEP HITS {pct(panel.hit_rate)}
           </text>
         </>
       )}
@@ -184,11 +164,12 @@ function Panel({ panel, index, total }: { panel: LatentPanel; index: number; tot
 export default function LatentMorphologyPlate({ plate }: Props) {
   return (
     <PlateSpreadFrame
+      bare
       plate={plate}
       stage={
         <svg
           className="stage-svg"
-          viewBox="0 0 1200 820"
+          viewBox="0 0 1200 780"
           role="img"
           aria-labelledby="latent-title latent-desc"
           style={{ fontFamily: 'var(--font-mono)' }}
@@ -200,30 +181,9 @@ export default function LatentMorphologyPlate({ plate }: Props) {
             circulation edges appear in every panel.
           </desc>
 
-          <text x="16" y="26" fontSize="10" fill="var(--ink-muted)" letterSpacing="1.6">
-            MORPHOLOGICAL STRIP · ONE UNSEEN 17-ROOM PLAN · SAME WALK · SAME CUES
-          </text>
-          <text x="16" y="44" fontSize="9" fill="var(--ink-muted)" letterSpacing="1">
-            VERIFIED LOOP EDGES (CYAN) · BROKEN OR AMBIGUOUS FOLDS (SCARLET) · UNACTIVATED GEOMETRY (SLATE)
-          </text>
-
           {data.panels.map((panel, index) => (
             <Panel key={panel.key} panel={panel} index={index} total={data.panels.length} />
           ))}
-
-          <g transform="translate(16 786)">
-            <line x1="0" y1="0" x2="26" y2="0" stroke="var(--accent-observed)" strokeWidth="1.5" />
-            <text x="34" y="3.5" fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.8">VERIFIED RETURN LOOP</text>
-            <line x1="235" y1="0" x2="261" y2="0" stroke="var(--accent-prearrival)" strokeWidth="1.4" strokeDasharray="4 3" />
-            <text x="269" y="3.5" fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.8">BROKEN / AMBIGUOUS FOLD</text>
-            <line x1="500" y1="0" x2="526" y2="0" stroke="var(--accent-retained)" strokeWidth="0.8" strokeDasharray="2 3" />
-            <text x="534" y="3.5" fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.8">CYCLE NOT CLOSED ON THIS WALK</text>
-            <line x1="790" y1="0" x2="816" y2="0" stroke="var(--rule-strong)" strokeWidth="0.9" />
-            <text x="824" y="3.5" fontSize="8.5" fill="var(--ink-muted)" letterSpacing="0.8">TREE EDGE / UNSCORED FIRST VISIT</text>
-          </g>
-          <text x="1184" y="806" textAnchor="end" fontSize="8" fill="var(--ink-muted)" letterSpacing="0.8">
-            {data.graph.id} · {data.walk.length} STEPS · {data.walk.rooms_visited} ROOMS
-          </text>
         </svg>
       }
     />

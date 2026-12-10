@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import PlateSpreadFrame, { type PlateMeta } from './PlateSpreadFrame';
+import StageLoopToggle from './StageLoopToggle';
 import { readThemePalette, parseRgbTuple } from '../../lib/themeTokens';
 import { useInViewport } from '../../lib/useInViewport';
 import { useCanvasResize } from '../../lib/useCanvasResize';
@@ -9,16 +10,16 @@ interface Props {
   plate: PlateMeta;
 }
 
-const NODES_3D: Array<{ id: string; x: number; y: number; z: number; tier: string }> = [
-  { id: 'ext', x: -1.8, y: 0.0, z: 1.8, tier: '0 mm' },
-  { id: '1', x: -0.6, y: 0.4, z: 1.4, tier: '40 mm' },
-  { id: '4', x: -1.8, y: 0.4, z: 0.4, tier: '40 mm' },
-  { id: '5', x: 0.6, y: 0.4, z: 1.8, tier: '40 mm' },
-  { id: '2', x: 0.2, y: 1.05, z: 0.2, tier: '105 mm' },
-  { id: 'T', x: 1.3, y: 1.05, z: 0.5, tier: '105 mm' },
-  { id: '6', x: 1.5, y: 1.4, z: -1.0, tier: '140 mm' },
-  { id: '3', x: -0.4, y: 1.4, z: -1.3, tier: '140 mm' },
-  { id: 'a', x: -1.6, y: 1.4, z: -1.5, tier: '140 mm' },
+const NODES_3D: Array<{ id: string; x: number; y: number; z: number }> = [
+  { id: 'ext', x: -1.8, y: 0.0, z: 1.8 },
+  { id: '1', x: -0.6, y: 0.4, z: 1.4 },
+  { id: '4', x: -1.8, y: 0.4, z: 0.4 },
+  { id: '5', x: 0.6, y: 0.4, z: 1.8 },
+  { id: '2', x: 0.2, y: 1.05, z: 0.2 },
+  { id: 'T', x: 1.3, y: 1.05, z: 0.5 },
+  { id: '6', x: 1.5, y: 1.4, z: -1.0 },
+  { id: '3', x: -0.4, y: 1.4, z: -1.3 },
+  { id: 'a', x: -1.6, y: 1.4, z: -1.5 },
 ];
 
 const EDGES_3D: Array<[string, string, 'walk' | 'vellum']> = [
@@ -41,21 +42,18 @@ export default function House3ThreePlate({ plate }: Props) {
   const inView = useInViewport(wrapRef, '80px 0px');
   const size = useCanvasResize(wrapRef);
 
-  const [interact, setInteract] = useState(false);
-  const [autoOrbit, setAutoOrbit] = useState(true);
+  const [paused, setPaused] = useState(false);
   const [showCone, setShowCone] = useState(true);
-  const [resetTick, setResetTick] = useState(0);
-
-  const stateRef = useRef({ yaw: 0.55, pitch: 0.48, dist: 6.4 });
-  const dragRef = useRef<{ active: boolean; x: number; y: number }>({
-    active: false,
-    x: 0,
-    y: 0,
-  });
+  const yawRef = useRef(0.55);
 
   useEffect(() => {
-    stateRef.current = { yaw: 0.55, pitch: 0.48, dist: 6.4 };
-  }, [resetTick]);
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setPaused(true);
+    }
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -84,12 +82,10 @@ export default function House3ThreePlate({ plate }: Props) {
     const preColor = new THREE.Color(preR / 255, preG / 255, preB / 255);
     const retColor = new THREE.Color(retR / 255, retG / 255, retB / 255);
 
-    // Baseplate ~660 x 560 mm (scaled)
     const baseBox = new THREE.BoxGeometry(4.8, 0.04, 4.1);
     const baseEdges = new THREE.EdgesGeometry(baseBox);
     root.add(new THREE.LineSegments(baseEdges, new THREE.LineBasicMaterial({ color: retColor })));
 
-    // 3 Peterboro Stepped Tiers: South 40mm (0.4), Mid 105mm (1.05), North 140mm (1.4)
     const tiers: Array<[number, number, number, number, number, number]> = [
       [-0.4, 0.2, 1.35, 3.0, 0.4, 0.9],
       [0.3, 0.525, 0.25, 2.8, 1.05, 1.0],
@@ -103,7 +99,6 @@ export default function House3ThreePlate({ plate }: Props) {
       root.add(lines);
     });
 
-    // Graph nodes & edges
     const byId = new Map(NODES_3D.map((n) => [n.id, n]));
     const sphereGeo = new THREE.SphereGeometry(0.08, 10, 10);
     NODES_3D.forEach((n) => {
@@ -131,7 +126,6 @@ export default function House3ThreePlate({ plate }: Props) {
       root.add(line);
     });
 
-    // 35-degree projector cone
     const coneGroup = new THREE.Group();
     const projOrigin = new THREE.Vector3(0, 3.6, 3.8);
     const corners = [
@@ -154,9 +148,11 @@ export default function House3ThreePlate({ plate }: Props) {
 
     let raf = 0;
     let last = performance.now();
+    const pitch = 0.48;
+    const dist = 6.4;
 
     const drawFrame = () => {
-      const { yaw, pitch, dist } = stateRef.current;
+      const yaw = yawRef.current;
       camera.position.set(
         dist * Math.cos(pitch) * Math.sin(yaw),
         dist * Math.sin(pitch) + 0.6,
@@ -169,17 +165,17 @@ export default function House3ThreePlate({ plate }: Props) {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (autoOrbit && !dragRef.current.active) {
-        stateRef.current.yaw += dt * 0.22;
+      if (!paused) {
+        yawRef.current += dt * 0.22;
       }
       drawFrame();
-      if (inView) {
+      if (inView && !paused) {
         raf = requestAnimationFrame(tick);
       }
     };
 
     drawFrame();
-    if (inView) {
+    if (inView && !paused) {
       raf = requestAnimationFrame(tick);
     }
 
@@ -187,57 +183,20 @@ export default function House3ThreePlate({ plate }: Props) {
       cancelAnimationFrame(raf);
       renderer.dispose();
     };
-  }, [inView, autoOrbit, showCone, size.width, size.height, size.dpr, resetTick]);
-
-  const handleWheel: React.WheelEventHandler<HTMLDivElement> = (e) => {
-    if (!interact && !e.altKey) return;
-    e.preventDefault();
-    stateRef.current.dist = Math.max(
-      3.2,
-      Math.min(10.5, stateRef.current.dist + e.deltaY * 0.004),
-    );
-  };
-
-  const handlePointerDown: React.PointerEventHandler<HTMLDivElement> = (e) => {
-    if (!interact) return;
-    dragRef.current = { active: true, x: e.clientX, y: e.clientY };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
-    if (!interact || !dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.x;
-    const dy = e.clientY - dragRef.current.y;
-    dragRef.current.x = e.clientX;
-    dragRef.current.y = e.clientY;
-    stateRef.current.yaw -= dx * 0.008;
-    stateRef.current.pitch = Math.max(
-      0.1,
-      Math.min(1.25, stateRef.current.pitch + dy * 0.006),
-    );
-  };
-
-  const handlePointerUp: React.PointerEventHandler<HTMLDivElement> = () => {
-    dragRef.current.active = false;
-  };
+  }, [inView, paused, showCone, size.width, size.height, size.dpr]);
 
   return (
     <PlateSpreadFrame
+      bare
       plate={plate}
       stage={
-        <div
-          ref={wrapRef}
-          className="stage-canvas-wrap"
-          onWheel={handleWheel}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-        >
+        <div ref={wrapRef} className="stage-canvas-wrap">
           <canvas
             ref={canvasRef}
             className="stage-three-canvas"
             aria-label="House 3 three-tier wireframe cutaway and 35 degree projection cone"
           />
+          <StageLoopToggle paused={paused} onToggle={() => setPaused((p) => !p)} />
           <svg
             className="stage-svg print-only-fallback"
             viewBox="0 0 720 420"
@@ -251,65 +210,20 @@ export default function House3ThreePlate({ plate }: Props) {
             <line x1="360" y1="310" x2="290" y2="225" stroke="var(--accent-observed)" strokeWidth="2" />
             <line x1="290" y1="225" x2="430" y2="225" stroke="var(--accent-prearrival)" strokeDasharray="4 4" strokeWidth="2" />
             <line x1="430" y1="225" x2="360" y2="130" stroke="var(--accent-observed)" strokeWidth="2" />
-            <text x="120" y="112" fill="var(--ink-muted)" fontSize="11">140 MM · NORTH CHAMBER (3, a, 6)</text>
-            <text x="150" y="207" fill="var(--ink-muted)" fontSize="11">105 MM · MID HUB &amp; VELLUM (2, T)</text>
-            <text x="180" y="297" fill="var(--ink-muted)" fontSize="11">40 MM · SOUTH HALL (1, 4, 5) &amp; EXT</text>
           </svg>
         </div>
       }
       controls={
-        <>
-          <span className="ledger-group-label">Viewport &amp; Rig</span>
-          <div className="ledger-btn-row">
-            <button
-              type="button"
-              className="ledger-btn"
-              aria-pressed={interact}
-              onClick={() => setInteract((v) => !v)}
-            >
-              {interact ? 'INTERACT: ON' : 'INTERACT: OFF'}
-            </button>
-            <button
-              type="button"
-              className="ledger-btn"
-              aria-pressed={autoOrbit}
-              onClick={() => setAutoOrbit((v) => !v)}
-            >
-              ORBIT
-            </button>
-            <button
-              type="button"
-              className="ledger-btn"
-              aria-pressed={showCone}
-              onClick={() => setShowCone((v) => !v)}
-            >
-              35° CONE
-            </button>
-            <button
-              type="button"
-              className="ledger-btn"
-              onClick={() => setResetTick((t) => t + 1)}
-            >
-              RESET
-            </button>
-          </div>
-        </>
-      }
-      telemetry={
-        <>
-          <div className="ledger-kv__row">
-            <dt>Scroll Mode</dt>
-            <dd>{interact ? 'Drag + Wheel Active' : 'Page Safe (Alt+Wheel)'}</dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>Tiers</dt>
-            <dd>140 / 105 / 40 mm</dd>
-          </div>
-          <div className="ledger-kv__row">
-            <dt>Vellum</dt>
-            <dd>1|2 &amp; 3|2 (100–170 gsm)</dd>
-          </div>
-        </>
+        <div className="ledger-btn-row">
+          <button
+            type="button"
+            className="ledger-btn"
+            aria-pressed={showCone}
+            onClick={() => setShowCone((v) => !v)}
+          >
+            35° CONE
+          </button>
+        </div>
       }
     />
   );
