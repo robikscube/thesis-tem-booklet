@@ -1,0 +1,688 @@
+---
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/tokens.css';
+import { PRESENTATION_JUMPS } from '../data/presentationJumps';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const totalStopsLabel = String(PRESENTATION_JUMPS.length).padStart(2, '0');
+const initialPayload = JSON.stringify({
+  jumps: PRESENTATION_JUMPS,
+});
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>Speaker Console · The Third Map</title>
+  </head>
+  <body class="console-body">
+    <div class="console-shell">
+      <header class="console-bar">
+        <div class="console-bar__left">
+          <span class="console-title">THE THIRD MAP · SPEAKER CONSOLE</span>
+          <span class="console-sync" data-sync-pill>STANDBY</span>
+        </div>
+
+        <div class="console-timer" aria-label="12 minute presentation timer">
+          <span class="console-timer__label">TARGET 12:00</span>
+          <span class="console-timer__clock" data-timer-display>12:00</span>
+          <div class="console-timer__btns">
+            <button type="button" class="console-btn" data-timer-toggle>START</button>
+            <button type="button" class="console-btn" data-timer-reset>RESET</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="console-main">
+        <section class="console-pane console-pane--current" aria-label="Current Stop">
+          <div class="console-meta-row">
+            <span class="console-kicker" data-cur-part>PART 1</span>
+            <span class="console-counter" data-cur-counter>01 / {totalStopsLabel}</span>
+          </div>
+          <h1 class="console-heading" data-cur-label>Cover · The Third Map</h1>
+          <div class="console-selector" data-cur-selector>#band-00</div>
+
+          <div class="console-cue-box">
+            <span class="console-cue-box__tag">INTERACTION / STAGE CUE</span>
+            <p class="console-cue-box__text" data-cur-cue>
+              Opening thesis framing · Space/→ advances to Hidden Maps
+            </p>
+            <p class="console-cue-box__preview" data-cur-preview hidden></p>
+          </div>
+
+          <div class="console-summary-box">
+            <span class="console-summary-box__tag">SPOKEN BEAT INTENT</span>
+            <p class="console-summary-box__text" data-cur-summary>
+              Thesis overview: architectural perspective on spatial intuition in AI and neural networks.
+            </p>
+          </div>
+        </section>
+
+        <aside class="console-pane console-pane--next" aria-label="Next Stop & Remote">
+          <div class="console-next-head">
+            <span class="console-kicker">NEXT STOP PREVIEW</span>
+            <span class="console-counter" data-next-counter>NEXT → 02 / {totalStopsLabel}</span>
+          </div>
+          <h2 class="console-next-title" data-next-label>Hidden Maps (Human &amp; Machine)</h2>
+          <p class="console-next-cue" data-next-cue>
+            3D brain connectome vs RNN · behavioral psychophysics probes
+          </p>
+
+          <div class="console-remote">
+            <button type="button" class="console-remote-btn" data-cmd-prev>← PREV</button>
+            <button type="button" class="console-remote-btn console-remote-btn--primary" data-cmd-next>
+              NEXT →
+            </button>
+          </div>
+
+          <div class="console-hotkey-note">
+            HOTKEYS: → / SPACE NEXT · ← PREV · T TIMER START/PAUSE
+          </div>
+        </aside>
+      </main>
+
+      <section class="console-index" aria-label="Direct Stop & Q&A Jump Grid">
+        <div class="console-index__row">
+          <span class="console-index__label">MAIN SEQUENCE (01–{totalStopsLabel})</span>
+          <div class="console-stop-grid">
+            {PRESENTATION_JUMPS.map((jump, idx) => (
+              <button
+                type="button"
+                class="console-stop-btn"
+                data-goto-step={String(idx)}
+                title={`${jump.index} · ${jump.label}`}
+              >
+                <span class="console-stop-btn__num">{jump.index}</span>
+                <span class="console-stop-btn__name">{jump.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <script type="application/json" id="presenter-console-data" set:html={initialPayload}></script>
+
+    <script>
+      import type { PresentationJump } from '../data/presentationJumps';
+      import type {
+        PresenterBroadcastCommand,
+        PresenterBroadcastState,
+      } from '../scripts/presenterController';
+
+      const CHANNEL_NAME = 'third-map-presenter-v1';
+      const STORAGE_KEY = 'third-map-presenter-state-v1';
+      const TOTAL_SECONDS = 12 * 60;
+
+      const dataEl = document.getElementById('presenter-console-data');
+      const parsed = dataEl
+        ? (JSON.parse(dataEl.textContent || '{}') as {
+            jumps: PresentationJump[];
+          })
+        : { jumps: [] };
+
+      const jumps = parsed.jumps;
+
+      const syncPill = document.querySelector<HTMLElement>('[data-sync-pill]');
+      const curPart = document.querySelector<HTMLElement>('[data-cur-part]');
+      const curCounter = document.querySelector<HTMLElement>('[data-cur-counter]');
+      const curLabel = document.querySelector<HTMLElement>('[data-cur-label]');
+      const curSelector = document.querySelector<HTMLElement>('[data-cur-selector]');
+      const curCue = document.querySelector<HTMLElement>('[data-cur-cue]');
+      const curPreview = document.querySelector<HTMLElement>('[data-cur-preview]');
+      const curSummary = document.querySelector<HTMLElement>('[data-cur-summary]');
+
+      const nextCounter = document.querySelector<HTMLElement>('[data-next-counter]');
+      const nextLabel = document.querySelector<HTMLElement>('[data-next-label]');
+      const nextCue = document.querySelector<HTMLElement>('[data-next-cue]');
+
+      const timerDisplay = document.querySelector<HTMLElement>('[data-timer-display]');
+      const timerToggle = document.querySelector<HTMLButtonElement>('[data-timer-toggle]');
+      const timerReset = document.querySelector<HTMLButtonElement>('[data-timer-reset]');
+
+      const stopButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-goto-step]'),
+      );
+      let state: PresenterBroadcastState = {
+        type: 'STATE',
+        active: false,
+        stepIndex: 0,
+        activeReserveId: null,
+        total: jumps.length,
+        hudHidden: false,
+        previewFrame: null,
+        timestamp: 0,
+      };
+
+      const channel: BroadcastChannel | null =
+        typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      let cmdSeq = 0;
+      const sendCommand = (cmd: PresenterBroadcastCommand): void => {
+        const payload: PresenterBroadcastCommand = {
+          ...cmd,
+          cmdId: `${Date.now()}-${++cmdSeq}`,
+        };
+        if (channel) {
+          channel.postMessage(payload);
+        } else {
+          try {
+            window.localStorage.setItem(`${STORAGE_KEY}-cmd`, JSON.stringify(payload));
+          } catch {
+            // ignore
+          }
+        }
+      };
+
+      const renderState = (synced: boolean): void => {
+        if (syncPill) {
+          syncPill.textContent = state.active ? 'LIVE · SYNCED' : synced ? 'STANDBY' : 'STANDBY';
+          syncPill.classList.toggle('is-synced', state.active);
+        }
+
+        const cur = jumps[state.stepIndex] ?? jumps[0];
+        const nextJump =
+          state.stepIndex + 1 < jumps.length ? jumps[state.stepIndex + 1] : null;
+
+        if (cur) {
+          if (curPart) curPart.textContent = cur.part;
+          if (curCounter) {
+            curCounter.textContent = `${cur.index} / ${String(jumps.length).padStart(2, '0')}`;
+          }
+          if (curLabel) curLabel.textContent = cur.label;
+          if (curSelector) curSelector.textContent = `${cur.route} ${cur.selector}`;
+          if (curCue) curCue.textContent = cur.cueNote;
+          if (curSummary) curSummary.textContent = cur.scriptSummary;
+
+          if (nextJump) {
+            if (nextCounter) {
+              nextCounter.textContent = `NEXT → ${nextJump.index} / ${String(jumps.length).padStart(2, '0')}`;
+            }
+            if (nextLabel) nextLabel.textContent = nextJump.label;
+            if (nextCue) nextCue.textContent = nextJump.cueNote;
+          } else {
+            if (nextCounter) nextCounter.textContent = 'FINAL HOLD';
+            if (nextLabel) nextLabel.textContent = 'Q&A Discussion Screen';
+            if (nextCue) nextCue.textContent = `Use the 01–${String(jumps.length).padStart(2, '0')} stop grid below for follow-ups.`;
+          }
+        }
+
+        if (curPreview) {
+          if (state.previewFrame) {
+            curPreview.hidden = false;
+            curPreview.textContent = `ACTIVE PREVIEW (${state.previewFrame.index + 1}/${state.previewFrame.total}): ${state.previewFrame.label}`;
+          } else {
+            curPreview.hidden = true;
+            curPreview.textContent = '';
+          }
+        }
+
+        stopButtons.forEach((btn) => {
+          const idx = Number(btn.dataset.gotoStep);
+          btn.classList.toggle('is-current', idx === state.stepIndex);
+        });
+      };
+
+      const applyIncomingState = (incoming: PresenterBroadcastState): void => {
+        if (!incoming || incoming.type !== 'STATE') return;
+        state = incoming;
+        renderState(true);
+      };
+
+      channel?.addEventListener('message', (ev: MessageEvent) => {
+        const msg = ev.data as PresenterBroadcastState;
+        if (msg?.type === 'STATE') applyIncomingState(msg);
+      });
+
+      window.addEventListener('storage', (ev: StorageEvent) => {
+        if (ev.key === STORAGE_KEY && ev.newValue) {
+          try {
+            applyIncomingState(JSON.parse(ev.newValue) as PresenterBroadcastState);
+          } catch {
+            // ignore
+          }
+        }
+      });
+
+      // Hydrate from last stored state if available
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) applyIncomingState(JSON.parse(saved) as PresenterBroadcastState);
+      } catch {
+        // ignore
+      }
+      channel?.postMessage({ type: 'REQUEST_STATE' });
+
+      document.querySelector('[data-cmd-prev]')?.addEventListener('click', () => {
+        sendCommand({ type: 'COMMAND', action: 'PREV' });
+      });
+      document.querySelector('[data-cmd-next]')?.addEventListener('click', () => {
+        sendCommand({ type: 'COMMAND', action: 'NEXT' });
+      });
+
+      stopButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sendCommand({
+            type: 'COMMAND',
+            action: 'GOTO',
+            index: Number(btn.dataset.gotoStep),
+          });
+        });
+      });
+
+      // 12:00 Live Timer
+      let remainingSec = TOTAL_SECONDS;
+      let timerRunning = false;
+      let timerInterval = 0;
+
+      const formatClock = (sec: number): string => {
+        const negative = sec < 0;
+        const abs = Math.abs(sec);
+        const m = Math.floor(abs / 60);
+        const s = abs % 60;
+        return `${negative ? '+' : ''}${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+
+      const renderTimer = (): void => {
+        if (timerDisplay) {
+          timerDisplay.textContent = formatClock(remainingSec);
+          timerDisplay.classList.toggle('is-alert', remainingSec <= 90);
+        }
+        if (timerToggle) {
+          timerToggle.textContent = timerRunning ? 'PAUSE' : 'START';
+          timerToggle.classList.toggle('is-active', timerRunning);
+        }
+      };
+
+      const toggleTimer = (): void => {
+        if (timerRunning) {
+          window.clearInterval(timerInterval);
+          timerRunning = false;
+        } else {
+          timerRunning = true;
+          timerInterval = window.setInterval(() => {
+            remainingSec -= 1;
+            renderTimer();
+          }, 1000);
+        }
+        renderTimer();
+      };
+
+      timerToggle?.addEventListener('click', toggleTimer);
+      timerReset?.addEventListener('click', () => {
+        window.clearInterval(timerInterval);
+        timerRunning = false;
+        remainingSec = TOTAL_SECONDS;
+        renderTimer();
+      });
+
+      window.addEventListener(
+        'keydown',
+        (ev: KeyboardEvent) => {
+          if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+          if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.code === 'Space') {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            sendCommand({ type: 'COMMAND', action: 'NEXT' });
+          } else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            sendCommand({ type: 'COMMAND', action: 'PREV' });
+          } else if (ev.key === 't' || ev.key === 'T') {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            toggleTimer();
+          }
+        },
+        { capture: true },
+      );
+
+      renderState(false);
+      renderTimer();
+    </script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        border-radius: 0;
+      }
+
+      .console-body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        min-height: 100vh;
+      }
+
+      .console-shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .console-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+
+      .console-bar__left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .console-title {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .console-sync {
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border: 1px solid var(--rule);
+        color: var(--ink-muted);
+      }
+
+      .console-sync.is-synced {
+        border-color: var(--accent-observed);
+        color: var(--accent-observed);
+      }
+
+      .console-timer {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .console-timer__label {
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+      }
+
+      .console-timer__clock {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        min-width: 5.5ch;
+        text-align: right;
+      }
+
+      .console-timer__clock.is-alert {
+        color: var(--accent-prearrival);
+      }
+
+      .console-timer__btns {
+        display: flex;
+        gap: 6px;
+      }
+
+      .console-btn {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--rule-strong);
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+
+      .console-btn:hover,
+      .console-btn.is-active {
+        border-color: var(--accent-observed);
+        color: var(--accent-observed);
+      }
+
+      .console-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .console-pane {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .console-pane--current {
+        border-right: 1px solid var(--rule);
+      }
+
+      .console-meta-row,
+      .console-next-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .console-kicker {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-observed);
+      }
+
+      .console-counter {
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+      }
+
+      .console-heading {
+        margin: 0;
+        font-size: clamp(1.35rem, 2.4vw, 2rem);
+        font-weight: 400;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      .console-selector {
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        letter-spacing: 0.04em;
+      }
+
+      .console-cue-box {
+        border: 1px solid var(--accent-observed);
+        background-color: var(--surface-subtle);
+        padding: 14px 16px;
+      }
+
+      .console-cue-box__tag,
+      .console-summary-box__tag {
+        display: block;
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+      }
+
+      .console-cue-box__tag {
+        color: var(--accent-observed);
+      }
+
+      .console-cue-box__text {
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      .console-cue-box__preview {
+        margin: 10px 0 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--rule);
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        color: var(--accent-observed);
+      }
+
+      .console-cue-box__preview[hidden] {
+        display: none;
+      }
+
+      .console-summary-box {
+        border-top: 1px solid var(--rule);
+        padding-top: 14px;
+      }
+
+      .console-summary-box__text {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: var(--ink-muted);
+      }
+
+      .console-next-title {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      .console-next-cue {
+        margin: 0;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
+      .console-remote {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .console-remote-btn {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--rule-strong);
+        padding: 14px 16px;
+        cursor: pointer;
+      }
+
+      .console-remote-btn--primary {
+        border-color: var(--accent-observed);
+        color: var(--accent-observed);
+      }
+
+      .console-remote-btn:hover {
+        background-color: var(--surface-subtle);
+      }
+
+      .console-hotkey-note {
+        font-size: 0.6875rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+      }
+
+      .console-index {
+        padding: 16px 24px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .console-index__label {
+        display: block;
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 8px;
+      }
+
+      .console-stop-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .console-stop-btn {
+        font-family: var(--font-mono);
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        text-align: left;
+        background: transparent;
+        border: 1px solid var(--rule);
+        color: var(--ink-muted);
+        padding: 7px 9px;
+        cursor: pointer;
+        min-width: 0;
+      }
+
+      .console-stop-btn:hover {
+        border-color: var(--rule-strong);
+        color: var(--ink);
+      }
+
+      .console-stop-btn.is-current {
+        border-color: var(--accent-observed);
+        background-color: var(--surface-subtle);
+        color: var(--ink);
+      }
+
+      .console-stop-btn__num {
+        font-size: 0.75rem;
+        color: var(--accent-observed);
+        flex-shrink: 0;
+      }
+
+      .console-stop-btn__name {
+        font-size: 0.6875rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 900px) {
+        .console-main {
+          grid-template-columns: 1fr;
+        }
+
+        .console-pane--current {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+
+        .console-stop-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </body>
+</html>

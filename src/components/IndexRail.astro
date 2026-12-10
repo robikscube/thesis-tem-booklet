@@ -16,6 +16,7 @@ const anchors = [
     </span>
     <span class="rail-band-readout" data-rail-band>00</span>
     <span class="rail-plate-readout" data-rail-plate>—</span>
+    <span class="rail-present-step" data-present-counter hidden aria-live="polite">01 / 14</span>
   </div>
 
   <ul class="rail-anchors">
@@ -29,7 +30,18 @@ const anchors = [
     ))}
   </ul>
 
-  <button type="button" class="rail-print-btn" onclick="window.print()">
-    Print / PDF
-  </button>
+  <div class="rail-actions">
+    <button
+      type="button"
+      class="rail-present-btn"
+      data-present-toggle
+      aria-pressed="false"
+      title="Toggle Presenter Mode (P)"
+    >
+      [PRESENT]
+    </button>
+    <button type="button" class="rail-print-btn" onclick="window.print()">
+      Print / PDF
+    </button>
+  </div>
 </nav>

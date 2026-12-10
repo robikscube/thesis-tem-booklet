@@ -16,6 +16,10 @@ interface Props {
 }
 
 const GRAPHS = (durandData as { train: GraphItem[] }).train;
+const VALIDATION = (durandData as { validation: GraphItem[] }).validation;
+const CYCLE_MS = 1000;
+
+type Held = { list: 'train' | 'validation'; index: number } | null;
 
 function nodeOrder(g: GraphItem, depthOrder: boolean): number[] {
   const ids = Array.from({ length: g.depths.length }, (_, i) => i);
@@ -92,9 +96,49 @@ function MatrixCanvas({
 export default function AdjacencyMatrixPlate({ plate }: Props) {
   const [depthOrder, setDepthOrder] = useState(true);
   const [highlightTh, setHighlightTh] = useState(true);
-  const [selectedIdx, setSelectedIdx] = useState(0);
+  // null = no tile held, so the plate cycles through the 96 training matrices.
+  const [held, setHeld] = useState<Held>(null);
+  const [cycleIdx, setCycleIdx] = useState(0);
+  const [inView, setInView] = useState(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
-  const selectedGraph = GRAPHS[selectedIdx]!;
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // One second per matrix, looping. Holding a tile stops the cycle; scrolling
+  // the plate out of view stops it too, so it costs nothing off-screen.
+  useEffect(() => {
+    if (held !== null || !inView) return;
+    const timer = window.setInterval(
+      () => setCycleIdx((i) => (i + 1) % GRAPHS.length),
+      CYCLE_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, [held, inView]);
+
+  const shownList = held?.list === 'validation' ? VALIDATION : GRAPHS;
+  const shownIdx = held?.index ?? cycleIdx;
+  const selectedGraph = shownList[shownIdx]!;
+
+  const holdTile = (list: 'train' | 'validation', index: number): void => {
+    if (list === 'train') setCycleIdx(index);
+    setHeld((current) =>
+      current && current.list === list && current.index === index ? null : { list, index },
+    );
+  };
+
+  const statusIndex = held?.index ?? cycleIdx;
 
   const svgCoords = useMemo(() => {
     const w = 440;
@@ -125,7 +169,7 @@ export default function AdjacencyMatrixPlate({ plate }: Props) {
       bare
       plate={plate}
       stage={
-        <div style={{ width: '100%' }}>
+        <div ref={stageRef} style={{ width: '100%' }}>
           <div className="stage-panel" style={{ marginBottom: '16px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'center' }}>
               <MatrixCanvas
@@ -173,15 +217,41 @@ export default function AdjacencyMatrixPlate({ plate }: Props) {
             </div>
           </div>
 
+          <p className="matrix-readout" aria-hidden="true">
+            {held === null ? 'AUTO' : 'PAUSED'} ·{' '}
+            {held?.list === 'validation' ? 'VAL ' : ''}
+            {String(statusIndex + 1).padStart(2, '0')} / {shownList.length}
+            {held === null ? ' · ONE PER SECOND' : ' · CLICK THE TILE TO RESUME'}
+          </p>
+
           <div className="matrix-grid-96">
             {GRAPHS.map((g, idx) => (
               <button
                 key={g.id}
                 type="button"
                 className="matrix-cell"
-                aria-pressed={idx === selectedIdx}
+                data-current={held === null && idx === cycleIdx ? 'true' : undefined}
+                aria-pressed={held?.list === 'train' && held.index === idx}
                 aria-label={`Matrix ${idx + 1}`}
-                onClick={() => setSelectedIdx(idx)}
+                onClick={() => holdTile('train', idx)}
+              >
+                <MatrixCanvas g={g} depthOrder={depthOrder} highlightTh={highlightTh} />
+              </button>
+            ))}
+          </div>
+
+          <p className="matrix-readout matrix-readout--group">36 UNSEEN VALIDATION ACCESS GRAPHS</p>
+
+          <div className="matrix-grid-36">
+            {VALIDATION.map((g, idx) => (
+              <button
+                key={g.id}
+                type="button"
+                className="matrix-cell"
+                data-current={held?.list === 'validation' && held.index === idx ? 'true' : undefined}
+                aria-pressed={held?.list === 'validation' && held.index === idx}
+                aria-label={`Validation matrix ${idx + 1}`}
+                onClick={() => holdTile('validation', idx)}
               >
                 <MatrixCanvas g={g} depthOrder={depthOrder} highlightTh={highlightTh} />
               </button>

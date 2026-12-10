@@ -81,7 +81,7 @@
 
 :root {
   --font-mono: 'IBM Plex Mono', monospace;
-  --font-serif: 'Newsreader', serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', serif;
   --rail-w: 64px;
   --rail-mobile-h: 48px;
 }

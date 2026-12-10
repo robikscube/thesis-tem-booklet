@@ -1,0 +1,87 @@
+---
+const contributions = [
+  {
+    id: '01',
+    title: 'Architectural Critique of AI World Models',
+    body: 'Reframing contemporary spatial AI around relational persistence rather than photorealism or geometric consistency.',
+  },
+  {
+    id: '02',
+    title: 'Relational Connectivity Transfer Without Coordinates',
+    body: 'Demonstrating near-perfect transfer across unseen building layouts purely from movement and unlabeled cues—without coordinates, vision, or room names.',
+  },
+  {
+    id: '03',
+    title: 'Folded Non-Euclidean Internal Space',
+    body: 'Auditing trained checkpoints to show that at pathway recall, the machine holds space as a folded non-metric graph rather than a hidden floor plan.',
+  },
+  {
+    id: '04',
+    title: 'Architectural Diagramming of Machine Memory',
+    body: 'Translating neural memory, systematic bias, and spatial recall into architectural diagrams rather than opaque technical charts.',
+  },
+];
+
+const cueAxes = [
+  { code: '01', label: 'TOPOLOGICAL', detail: 'Threshold depth, loop closure, passage graph' },
+  { code: '02', label: 'GEOMETRIC', detail: 'Proportion, axiality, enclosure scale' },
+  { code: '03', label: 'EXPERIENTIAL', detail: 'Occlusion, light contrast, surface cues' },
+];
+---
+
+<section
+  id="interim-contributions"
+  class="band-contributions"
+  data-band="04"
+  data-polarity="dark"
+  data-plate-id="04.00"
+  data-present-step="14"
+  aria-labelledby="contributions-heading"
+>
+  <header class="contributions-head">
+    <div class="contributions-head__left">
+      <span class="contributions-kicker">THE THIRD MAP · INTERIM REVIEW · PART 04</span>
+      <h2 id="contributions-heading" class="contributions-title">Interim Contributions</h2>
+    </div>
+    <div class="contributions-head__right">
+      <span>ARCH 676 · MCGILL ARCHITECTURE</span>
+      <span>Q&amp;A HOLD · PRESS G FOR INDEX</span>
+    </div>
+  </header>
+
+  <div class="contributions-grid">
+    {contributions.map((item) => (
+      <article class="contribution-cell">
+        <div class="contribution-cell__head">
+          <span class="contribution-cell__num">{item.id}</span>
+          <h3 class="contribution-cell__title">{item.title}</h3>
+        </div>
+        <p class="contribution-cell__body">{item.body}</p>
+      </article>
+    ))}
+  </div>
+
+  <footer class="contributions-next">
+    <div class="contributions-next__copy">
+      <span class="contributions-next__kicker">NEXT SEMESTER · SPATIAL CUE CODEX</span>
+      <h3 class="contributions-next__title">
+        Crossing the Gap from Relational Recall to Spatial Intuition
+      </h3>
+      <p class="contributions-next__body">
+        Replacing arbitrary numeric IDs with real spatial cues—topological, geometric, and
+        experiential stimuli—to test which architectural qualities survive in machine memory and
+        form a speculative taxonomy of patterns designed around relational legibility.
+      </p>
+    </div>
+
+    <div class="contributions-axes" aria-label="Spatial Cue Codex Axes">
+      {cueAxes.map((axis) => (
+        <div class="contributions-axis">
+          <span class="contributions-axis__code">{axis.code}</span>
+          <strong class="contributions-axis__label">{axis.label}</strong>
+          <span class="contributions-axis__detail">{axis.detail}</span>
+        </div>
+      ))}
+    </div>
+  </footer>
+</section>

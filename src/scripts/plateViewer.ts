@@ -41,7 +41,7 @@ function ensureViewer(): HTMLElement | null {
   return viewer;
 }
 
-function openPlateViewer(stage: HTMLElement): void {
+export function openPlateViewer(stage: HTMLElement): void {
   const viewer = ensureViewer();
   if (!viewer) return;
 
@@ -57,18 +57,35 @@ function openPlateViewer(stage: HTMLElement): void {
   const year = figure?.querySelectorAll<HTMLElement>('.archival-plate__meta span')[1]?.textContent?.trim();
   const title = figure?.querySelector<HTMLElement>('.archival-plate__caption')?.childNodes[0]?.textContent?.trim();
 
-  image.src = source.currentSrc || source.src;
+  const resolvedSrc = source.currentSrc || source.getAttribute('src') || source.src;
   image.alt = source.alt || title || 'Archival plate';
 
   const parts = [plateId, year, title].filter((part): part is string => Boolean(part));
-  const natural = source.naturalWidth && source.naturalHeight
-    ? `${source.naturalWidth} × ${source.naturalHeight}`
-    : '';
-  caption.textContent = [...parts, natural].filter(Boolean).join(' · ');
+  const updateCaption = () => {
+    const w = image.naturalWidth || source.naturalWidth;
+    const h = image.naturalHeight || source.naturalHeight;
+    const natural = w && h ? `${w} × ${h}` : '';
+    caption.textContent = [...parts, natural].filter(Boolean).join(' · ');
+  };
+
+  image.onload = updateCaption;
+  image.src = resolvedSrc;
+  updateCaption();
 
   viewer.hidden = false;
   activeTrigger = stage;
   viewer.dataset.open = 'true';
+}
+
+export function openPlateViewerBySelector(selector: string): boolean {
+  const target = document.querySelector<HTMLElement>(selector);
+  if (!target) return false;
+  const stage = target.matches('.archival-plate__stage, .plate-stage__media')
+    ? target
+    : target.querySelector<HTMLElement>('.archival-plate__stage, .plate-stage__media');
+  if (!stage || !stage.querySelector('img')) return false;
+  openPlateViewer(stage);
+  return true;
 }
 
 export function closePlateViewer(): void {
@@ -80,6 +97,7 @@ export function closePlateViewer(): void {
   image?.removeAttribute('src');
   activeTrigger?.classList.remove('is-zoomed');
   activeTrigger = null;
+  document.dispatchEvent(new CustomEvent('plateviewer:close'));
 }
 
 export function initPlateViewer(): void {
