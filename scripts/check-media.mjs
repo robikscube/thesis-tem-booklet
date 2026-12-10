@@ -42,8 +42,9 @@ const CODE_EXTS = new Set(['.astro', '.tsx', '.ts', '.mdx', '.css', '.html']);
 // https://example.com/media/report.pdf out of the scan.
 const MEDIA_REF =
   /(?<![\w.-])\/?media\/([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+\.(?:png|jpe?g|webp|gif|svg|avif|mp4|webm))/g;
-// The `id:` of the plate entry a reference belongs to (01.NN, 01.NNa or 03.NN).
-const PLATE_ID = /(?:^|\s)id: "(0[13]\.\d{2}[a-z]?)"/gm;
+// The `id:` of the plate entry a reference belongs to (01.NN, 02.NN, 03.NN, plus
+// lowercase sub-plate suffixes), whatever era prefix the period uses.
+const PLATE_ID = /(?:^|\s)id: "(\d{2}\.\d{2}[a-z]?)"/gm;
 
 // A sub-plate shares the folder of the plate it refines: 01.06a -> 01-06.
 const plateFolder = (id) => id.replace('.', '-').replace(/[a-z]$/, '');

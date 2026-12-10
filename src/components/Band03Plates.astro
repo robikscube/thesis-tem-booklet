@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { livePeriods } from '../lib/periodAnchors';
 import { withBase } from '../lib/paths';
 import { type PlateMeta } from './plates/PlateSpreadFrame';
 import VideoStage from './plates/VideoStage';
@@ -22,6 +23,9 @@ const plateEntries = (await getCollection('plates')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
+// A hidden genealogy period has no anchor in the page, so its chips are dropped.
+const { anchors: livePeriodAnchors } = await livePeriods();
+
 function toMeta(entry: (typeof plateEntries)[number]): PlateMeta {
   return {
     id: entry.data.id,
@@ -32,7 +36,9 @@ function toMeta(entry: (typeof plateEntries)[number]): PlateMeta {
     theme: entry.data.theme,
     caption: entry.data.caption,
     citations: entry.data.citations,
-    crossLinks: entry.data.crossLinks,
+    crossLinks: entry.data.crossLinks.filter(
+      (lnk) => !lnk.targetId.startsWith('period-') || livePeriodAnchors.has(lnk.targetId),
+    ),
     provenance: entry.data.provenance,
   };
 }

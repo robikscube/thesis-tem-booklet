@@ -23,7 +23,7 @@
     "url": "https://www.patternlanguage.com/archive/cityisnotatree.html",
     "urlLabel": "Archive",
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -32,7 +32,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -41,7 +41,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -50,7 +50,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A"
+      "02.0"
     ]
   },
   {
@@ -68,8 +68,8 @@
     "url": "https://www.mbenedikt.com/to-take-hold-of-space-pdf.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.C",
-      "01.D"
+      "05.0",
+      "06.0"
     ]
   },
   {
@@ -78,7 +78,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.F"
+      "08.0"
     ]
   },
   {
@@ -87,7 +87,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D",
+      "06.0",
       "03.02"
     ]
   },
@@ -97,7 +97,7 @@
     "url": "https://www.jamesbridle.com/works/autonomous-trap-001",
     "urlLabel": "Project",
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -106,7 +106,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C"
+      "05.0"
     ]
   },
   {
@@ -117,8 +117,8 @@
     "citedBy": [
       "01.0",
       "01.00",
-      "01.E",
-      "01.F"
+      "07.0",
+      "08.0"
     ]
   },
   {
@@ -127,7 +127,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.F"
+      "08.0"
     ]
   },
   {
@@ -136,7 +136,7 @@
     "url": "https://www.domoritz.de/papers/2018-VSUPs-CHI.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D",
+      "06.0",
       "03.02"
     ]
   },
@@ -155,7 +155,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -164,7 +164,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -173,7 +173,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -182,7 +182,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -191,7 +191,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -199,9 +199,7 @@
     "textHtml": "Dayan, P. (1993). ‘Improving Generalization for Temporal Difference Learning: The Successor Representation’. <em>Neural Computation</em> 5: 613–624.",
     "url": "https://www.gatsby.ucl.ac.uk/~dayan/papers/sr93.pdf",
     "urlLabel": "PDF",
-    "citedBy": [
-      "01.C"
-    ]
+    "citedBy": []
   },
   {
     "key": "descartes-1641",
@@ -209,7 +207,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A"
+      "02.0"
     ]
   },
   {
@@ -218,7 +216,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -227,8 +225,8 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D",
-      "01.F"
+      "06.0",
+      "08.0"
     ]
   },
   {
@@ -237,7 +235,7 @@
     "url": "https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated4/elfes_occup_grids.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.C"
+      "05.0"
     ]
   },
   {
@@ -246,8 +244,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C",
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -256,7 +253,7 @@
     "url": "https://doubleoperative.com/wp-content/uploads/2012/09/evans_figures-doors-and-passages.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.C"
+      "05.0"
     ]
   },
   {
@@ -275,7 +272,7 @@
     "urlLabel": "HKW Archive",
     "citedBy": [
       "01.0",
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -284,10 +281,10 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A",
-      "01.C",
-      "01.E",
-      "01.F"
+      "02.0",
+      "05.0",
+      "07.0",
+      "08.0"
     ]
   },
   {
@@ -297,8 +294,8 @@
     "urlLabel": "PMLR",
     "citedBy": [
       "01.0",
-      "01.A",
-      "01.E"
+      "02.0",
+      "07.0"
     ]
   },
   {
@@ -307,8 +304,8 @@
     "url": "https://www.allpsych.uni-giessen.de/rauisch/readings/Geirhos_et_al.2020.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D",
-      "01.E",
+      "06.0",
+      "07.0",
       "03.08"
     ]
   },
@@ -327,7 +324,7 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8062558/",
     "urlLabel": "PMC",
     "citedBy": [
-      "01.E"
+      "07.0"
     ]
   },
   {
@@ -336,7 +333,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C"
+      "05.0"
     ]
   },
   {
@@ -345,7 +342,7 @@
     "url": "https://arxiv.org/html/2308.10913v2",
     "urlLabel": "arXiv",
     "citedBy": [
-      "01.E"
+      "07.0"
     ]
   },
   {
@@ -355,7 +352,7 @@
     "urlLabel": "arXiv",
     "citedBy": [
       "01.0",
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -373,7 +370,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -382,7 +379,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -391,8 +388,8 @@
     "url": "https://www.bartlettdesignresearchfolios.com/media/folio_docs/Haralambidou_01_Deja_Vu_S06_WEB_ISSN.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D",
-      "01.F",
+      "06.0",
+      "08.0",
       "03.01"
     ]
   },
@@ -402,7 +399,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A"
+      "02.0"
     ]
   },
   {
@@ -411,7 +408,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A"
+      "02.0"
     ]
   },
   {
@@ -420,8 +417,8 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A",
-      "01.C",
+      "02.0",
+      "05.0",
       "03.03",
       "03.06"
     ]
@@ -432,9 +429,9 @@
     "url": "https://discovery.ucl.ac.uk/1399/1/hillier-hanson-graham-1987.pdf",
     "urlLabel": "UCL PDF",
     "citedBy": [
-      "01.A",
-      "01.C",
-      "01.F",
+      "02.0",
+      "05.0",
+      "08.0",
       "03.01",
       "03.03",
       "03.05"
@@ -446,7 +443,7 @@
     "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5c9ab393551b7a39b4c02d88fe5e7e69-Paper-Conference.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -455,7 +452,7 @@
     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0142444",
     "urlLabel": "PLOS",
     "citedBy": [
-      "01.D",
+      "06.0",
       "03.02"
     ]
   },
@@ -465,8 +462,8 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A",
-      "01.F"
+      "02.0",
+      "08.0"
     ]
   },
   {
@@ -475,7 +472,7 @@
     "url": "https://californiaconsultants.org/event/shakey-the-robot-honored-with-ieee-milestone/",
     "urlLabel": "IEEE Milestone",
     "citedBy": [
-      "01.B"
+      "03.0"
     ]
   },
   {
@@ -493,8 +490,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C",
-      "01.D",
+      "06.0",
       "03.02"
     ]
   },
@@ -504,7 +500,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -513,7 +509,7 @@
     "url": "https://web.eecs.umich.edu/~kuipers/papers/Kuipers+Beeson-aaai-02.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -532,7 +528,7 @@
     "url": "https://joanielemercier.com/edges/",
     "urlLabel": "Studio",
     "citedBy": [
-      "01.D",
+      "06.0",
       "03.01"
     ]
   },
@@ -553,7 +549,7 @@
     "urlLabel": "arXiv",
     "citedBy": [
       "01.0",
-      "01.E"
+      "07.0"
     ]
   },
   {
@@ -562,7 +558,7 @@
     "url": "https://faculty.ksu.edu.sa/sites/default/files/lynch_1960_the_image_of_the_city.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -571,7 +567,7 @@
     "url": "https://sunzhida.github.io/reading_note/3.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D",
+      "06.0",
       "03.02"
     ]
   },
@@ -581,7 +577,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A"
+      "02.0"
     ]
   },
   {
@@ -590,7 +586,7 @@
     "url": "https://www.jstor.org/stable/24654305",
     "urlLabel": "JSTOR",
     "citedBy": [
-      "01.A"
+      "02.0"
     ]
   },
   {
@@ -617,7 +613,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -626,8 +622,8 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B",
-      "01.F"
+      "03.0",
+      "08.0"
     ]
   },
   {
@@ -636,7 +632,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C"
+      "05.0"
     ]
   },
   {
@@ -645,7 +641,7 @@
     "url": "https://distill.pub/2020/growing-ca/",
     "urlLabel": "Distill",
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -663,8 +659,9 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B",
-      "01.F"
+      "04.0",
+      "05.0",
+      "08.0"
     ]
   },
   {
@@ -673,7 +670,7 @@
     "url": "https://www.sri.com/wp-content/uploads/2021/12/629.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.B"
+      "03.0"
     ]
   },
   {
@@ -682,7 +679,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C"
+      "06.0"
     ]
   },
   {
@@ -691,7 +688,7 @@
     "url": "https://friendly.github.io/6135/papers/Uncertainty_Visualization_Padilla_Kay_Hullman_2020.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -700,8 +697,8 @@
     "url": "https://arl.human.cornell.edu/879Readings/GordonPask_Architectural%20Relevance%20of%20Cybernetics.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.B",
-      "01.F"
+      "04.0",
+      "08.0"
     ]
   },
   {
@@ -710,8 +707,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C",
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -729,7 +725,7 @@
     "url": "https://www.cca.qc.ca/en/search/details/collection/object/378821",
     "urlLabel": "CCA",
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -747,7 +743,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -774,7 +770,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -783,7 +779,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B"
+      "03.0"
     ]
   },
   {
@@ -792,8 +788,8 @@
     "url": "https://www.cs.rpi.edu/~cutler/publications/sheng_tvcg2009.pdf",
     "urlLabel": "PDF",
     "citedBy": [
-      "01.D",
-      "01.F",
+      "06.0",
+      "08.0",
       "03.01"
     ]
   },
@@ -803,7 +799,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -812,7 +808,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -821,7 +817,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.A"
+      "02.0"
     ]
   },
   {
@@ -830,7 +826,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B"
+      "04.0"
     ]
   },
   {
@@ -839,7 +835,7 @@
     "url": "https://www.tschumi.com/projects/18/",
     "urlLabel": "Project",
     "citedBy": [
-      "01.C"
+      "05.0"
     ]
   },
   {
@@ -848,7 +844,7 @@
     "url": "https://discovery.ucl.ac.uk/160/1/turner-doxa-osullivan-penn-2001.pdf",
     "urlLabel": "UCL PDF",
     "citedBy": [
-      "01.D"
+      "06.0"
     ]
   },
   {
@@ -857,8 +853,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.C",
-      "01.F"
+      "08.0"
     ]
   },
   {
@@ -885,7 +880,7 @@
     "url": null,
     "urlLabel": null,
     "citedBy": [
-      "01.B"
+      "03.0"
     ]
   },
   {
@@ -894,7 +889,7 @@
     "url": "https://web.archive.org/web/20170919024729/http://www.jhuapl.edu/techdigest/TD/td2604/Watson.pdf",
     "urlLabel": "APL Technical Digest",
     "citedBy": [
-      "01.B"
+      "03.0"
     ]
   },
   {
@@ -905,8 +900,8 @@
     "citedBy": [
       "01.0",
       "01.00",
-      "01.E",
-      "01.F",
+      "07.0",
+      "08.0",
       "03.04",
       "03.05",
       "03.08",
@@ -922,8 +917,8 @@
     "citedBy": [
       "01.0",
       "01.00",
-      "01.E",
-      "01.F"
+      "07.0",
+      "08.0"
     ]
   },
   {
@@ -959,8 +954,8 @@
     "url": "https://artcollection.salford.ac.uk/liam-young-where-the-city-cant-see/",
     "urlLabel": "Salford Collection",
     "citedBy": [
-      "01.A",
-      "01.D"
+      "02.0",
+      "06.0"
     ]
   },
   {

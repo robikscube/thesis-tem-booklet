@@ -1,0 +1,78 @@
+---
+order: 6
+periodId: "07.0"
+letter: ""
+title: "VII Factorized Memory & Persistent World Models"
+hidden: true
+specimen:
+  admits: "Discrete sensory tokens, repeated rooms, spherical visibility depth, RGB-D frames"
+  retains: "Slow structural transitions (g) + fast Hebbian binding (M_t), cloned states, or 3D voxels"
+  operates: "Explore under a separate external policy; roll out action-conditioned latents or voxels"
+  refuses: "A shortcut correlation standing in for structure; generation without grounding"
+citations:
+  - "whittington-tem-2020"
+  - "geirhos-2020"
+  - "george-cscg-2021"
+  - "gaboury-2021"
+  - "gornet-thomson-2024"
+  - "bruce-genie2-2024"
+  - "world-labs-marble-2025"
+  - "garcin-persist-2026"
+  - "lin-isovist-2026"
+plates:
+  - id: "01.45"
+    src: "media/library/45_whittington_tem_2020.png"
+    alt: "Whittington et al. Tolman-Eichenbaum Machine architecture (2020 / 2022)"
+    captionTitle: "J. C. R. Whittington et al., The Tolman–Eichenbaum Machine (2020 / 2022)"
+    captionDetail: "Factorization of slow structural transitions g and fast episodic Hebbian binding M."
+    year: "2020 / 2022"
+  - id: "01.46"
+    src: "media/library/46_geirhos_shortcut_learning_2020.png"
+    alt: "Geirhos et al. 2020 Shortcut Learning in Deep Neural Networks Fig 1"
+    captionTitle: "Robert Geirhos et al., Shortcut Learning in Deep Neural Networks (Nature MI 2020), Fig. 1"
+    captionDetail: "Distinguishing superficial dataset correlations from structural generalization, which motivates our action-ablated and permuted-cue TEM checks."
+    year: "2020"
+  - id: "01.47"
+    src: "media/01-47/47_george_cscg_2021.jpg"
+    alt: "Dileep George et al. Clone-Structured Cognitive Graphs (2021)"
+    captionTitle: "Dileep George et al., CSCG (Nature Communications 2021)"
+    captionDetail: "Disambiguating identical sensory observations across distinct rooms via cloned latent states."
+    year: "2021"
+  - id: "01.48"
+    src: "media/01-48/48_gornet_predictive_coding_2024.png"
+    alt: "Gornet & Thomson Visual Predictive Coding repeated rooms (2024)"
+    captionTitle: "J. A. Gornet & M. Thomson, Visual Predictive Coding (2024)"
+    captionDetail: "Sequence prediction separating aliased red rooms and recovering metric distances."
+    year: "2024"
+  - id: "01.49"
+    src: "media/01-49/49_deepmind_genie2_2024.jpg"
+    alt: "Google DeepMind Genie 2 foundation world model (2024)"
+    captionTitle: "Google DeepMind, Genie 2 (2024)"
+    captionDetail: "Action-conditioned interactive world generation from single visual prompts."
+    year: "2024"
+  - id: "01.50"
+    src: "media/01-50/50_worldlabs_marble_2025.jpg"
+    alt: "World Labs Marble persistent 3D interior generation (2025)"
+    captionTitle: "World Labs, Marble (2025)"
+    captionDetail: "Multimodal 3D world generation posing the thesis’s central question: visual persistence vs. structural understanding."
+    year: "2025"
+  - id: "01.51"
+    src: "media/01-51/51_garcin_persist_2026.png"
+    alt: "Garcin et al. PERSIST persistent 3D voxel world state (2026)"
+    captionTitle: "S. Garcin et al., PERSIST (ICML 2026)"
+    captionDetail: "Separating an evolving 3D voxel world state from camera trajectory and learned rendering."
+    year: "2026"
+  - id: "01.52"
+    src: "media/01-52/52_lin_isovist_wm_2026.png"
+    alt: "Lin et al. A 3D Isovist World Model framework (2026)"
+    captionTitle: "X. Lin, S. Law, N. Chen, K. Li & T. Yang, A 3D Isovist World Model (2026)"
+    captionDetail: "Action-conditioned spherical visibility-depth prediction pairing architectural isovists with persistent world memory."
+    year: "2026"
+    wide: true
+---
+
+Recent papers bear directly on how a network holds space across time. James Whittington et al.’s *Tolman–Eichenbaum Machine* (2020 *Cell*, kept separate from the 2019 bioRxiv preprint) splits reusable transition structure ($g$) from fast Hebbian sensory memory ($M_t$) (`01.45`). Robert Geirhos et al. (2020) (`01.46`) demonstrate how networks exploit dataset shortcuts instead of intended structural rules, motivating our action-ablated, permuted-cue, and anti-leakage TEM controls.
+
+Dileep George et al.’s *Clone-Structured Cognitive Graphs* (2021) separate identical-looking rooms using cloned hidden states (`01.47`), while James Gornet and Matt Thomson (2024) recover metric distance across repeated red rooms through sequence prediction (`01.48`).
+
+Current world models push visual continuity even further: Google DeepMind’s *Genie 2* (2024) (`01.49`), World Labs’ *Marble* (2025) (`01.50`), Garcin et al.’s *PERSIST* (2026) separating 3D voxel state from rendering (`01.51`), and Lin et al.’s *3D Isovist World Model* (2026) predicting spherical visibility depth (`01.52`). As these generators become visually convincing, machine spatial guesses need to stay inspectable.

@@ -2,10 +2,11 @@
 import { getCollection, render } from 'astro:content';
 import { withBase } from '../lib/paths';
 import WorldModelsFourWayPlate from './plates/WorldModelsFourWayPlate';
+import SpatialIntuitionPlate from './plates/SpatialIntuitionPlate.astro';
 
-const entries = (await getCollection('genealogy')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const entries = (await getCollection('genealogy'))
+  .filter((entry) => !entry.data.hidden)
+  .sort((a, b) => a.data.order - b.data.order);
 
 const renderedEntries = await Promise.all(
   entries.map(async (entry) => ({
@@ -43,8 +44,6 @@ function renderInlineMarkup(raw: string): string {
     const { Content } = rendered;
     const {
       periodId,
-      letter,
-      dateSpan,
       title,
       specimen,
       citations,
@@ -57,7 +56,8 @@ function renderInlineMarkup(raw: string): string {
       bridgeNext,
       plates,
     } = entry.data;
-    const anchorId = `period-01-${letter}`;
+    // Derived from the period id, so "01.A" -> period-01-A and "02.0" -> period-02-0.
+    const anchorId = `period-${periodId.replace('.', '-')}`;
     const hasSplitPreface = Boolean(interactivePlate);
 
     return (
@@ -72,26 +72,25 @@ function renderInlineMarkup(raw: string): string {
             <div class="genealogy-sticky__inner">
               <div class="genealogy-period__meta">
                 <span>{periodId}</span>
-                <span>{dateSpan}</span>
               </div>
               <h3 class="genealogy-period__title">{title}</h3>
 
               <dl class="specimen-ledger">
                 <div class="specimen-row">
-                  <dt>SENSED</dt>
-                  <dd>{specimen.sensed}</dd>
+                  <dt>ADMITS</dt>
+                  <dd>{specimen.admits}</dd>
                 </div>
                 <div class="specimen-row">
-                  <dt>PERSISTS</dt>
-                  <dd>{specimen.persists}</dd>
+                  <dt>RETAINS</dt>
+                  <dd>{specimen.retains}</dd>
                 </div>
                 <div class="specimen-row">
-                  <dt>ACTION</dt>
-                  <dd>{specimen.action}</dd>
+                  <dt>OPERATES</dt>
+                  <dd>{specimen.operates}</dd>
                 </div>
                 <div class="specimen-row">
-                  <dt>EXCLUDED</dt>
-                  <dd>{specimen.excluded}</dd>
+                  <dt>REFUSES</dt>
+                  <dd>{specimen.refuses}</dd>
                 </div>
               </dl>
 
@@ -209,7 +208,6 @@ function renderInlineMarkup(raw: string): string {
               <div class="genealogy-sticky__inner">
                 <div class="genealogy-period__meta">
                   <span>{continuationMeta?.label || periodId}</span>
-                  <span>{dateSpan}</span>
                 </div>
                 <h3 class="genealogy-period__title">
                   {continuationMeta?.title || title}
@@ -282,6 +280,10 @@ function renderInlineMarkup(raw: string): string {
             </div>
           </article>
         )}
+
+        {/* The four "What is Spatial Intuition?" plates, immediately after the
+            Four Bets matrix that hands off to the phenomenology period. */}
+        {hasSplitPreface && <SpatialIntuitionPlate />}
       </>
     );
   })}

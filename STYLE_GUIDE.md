@@ -74,11 +74,11 @@ The booklet is **one continuous downward-scrolling HTML document** anchored by a
 1. **`00 · Cover & Abstract` (`dark`, `100vh`):** Full-bleed ambient backdrop (muted looping MP4 or SVG access-graph field), crisp `IBM Plex Mono` title/metadata and a concise abstract, with the index rail carrying the jump down to `01` (linear history).
 2. **`01 · Stepped Chronological Genealogy, 1943–2026` (`light`):**
    - Uses `scroll-snap-type: y proximity` on desktop (soft snap, never trapping scroll).
-   - **35% Sticky Left / 65% Scrolling Right:** Left column locks Period ID (`A`–`F`), date span, `Newsreader` title, and the standardized **4-field specimen ledger** in `IBM Plex Mono`:
-     - `SENSED`
-     - `PERSISTS`
-     - `ACTION`
-     - `EXCLUDED`
+   - **35% Sticky Left / 65% Scrolling Right:** Left column locks Period ID (`01.0`–`08.0`), date span, `Newsreader` title, and the standardized **4-field specimen ledger** in `IBM Plex Mono`:
+     - `ADMITS` — what the apparatus lets in
+     - `RETAINS` — what it carries forward
+     - `OPERATES` — what it does with that state
+     - `REFUSES` — what it cannot admit
    - Right column scrolls archival plates, clean HTML tables, and short `Newsreader` annotations.
 3. **`02 · Non-Linear Plate Index` (`dark`) — withdrawn.** The band is no longer mounted in
    `src/pages/index.astro`; `src/components/Band02Index.tsx` and the `.band-index` styles are
@@ -113,11 +113,12 @@ Every plate in Band `03` declares one of four polymorphic `mediaType` values in 
 
 ## 7. Content Schema & Naming Conventions
 All research content lives in typed Astro Content Collections—agents must **never** hardcode plates into layout components.
-- **Plate IDs:** `BB.NN` format (`01.01` for Genealogy Period A Plate 1; `03.04` for Core Plate 4).
-  A Genealogy plate added after publication takes a lowercase suffix (`01.06a`, `01.12a`) —
-  either a second view of the numbered item or a related find that belongs at that point in
-  the sequence — and files under the parent's folder (`media/01-06/`), so the numbered plates
-  that follow never have to be renumbered.
+- **Plate IDs:** `BB.NN` format (`01.01` for the first Genealogy plate; `03.04` for Core Plate 4).
+  Genealogy plates form one continuous `01.NN` series and never take the `03.NN` prefix, which
+  is reserved for Band 03. A Genealogy plate added after publication takes a lowercase suffix
+  (`01.06a`, `01.12a`) — either a second view of the numbered item or a related find that
+  belongs at that point in the sequence — and files under the parent's folder (`media/01-06/`),
+  so the numbered plates that follow never have to be renumbered.
 - **Film plates:** a Genealogy plate may carry `videoUrl`. Its still is the poster and the whole
   tile links out to the film in a new tab (`target="_blank" rel="noopener"`). Never embed a raw
   `<iframe>` and never mirror the video into `public/media/`; only the poster frame is stored.

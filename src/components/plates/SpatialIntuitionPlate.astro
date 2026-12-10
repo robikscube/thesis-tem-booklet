@@ -3,31 +3,12 @@
 // component-scoped, so the plate's own palette stays inside this block.
 ---
 
-<section class="plate-spatial-intuition" data-polarity="dark">
-  <!-- ========================================================================
-         STICKY MINIMAL TOP BAR
-         ======================================================================== -->
-    <header class="top-bar">
-      <div class="top-bar-inner">
-        <a href="#top" class="brand">THE THIRD MAP</a>
-
-        <nav class="nav-links" aria-label="Plate Navigation">
-          <a href="#hidden-maps" class="nav-link is-active" data-nav="hidden-maps">01 Hidden Maps</a>
-          <a href="#four-map-types" class="nav-link" data-nav="four-map-types">02 Four Map Types</a>
-          <a href="#two-mistakes" class="nav-link" data-nav="two-mistakes">03 Two Mistakes</a>
-          <a href="#closed-door" class="nav-link" data-nav="closed-door">04 Closed Door</a>
-        </nav>
-
-        <button id="pauseBtn" class="pause-btn" type="button" aria-pressed="false">[PAUSE]</button>
-      </div>
-    </header>
-
+<section class="plate-spatial-intuition" data-polarity="light">
     <main id="top" class="plate">
       <!-- ======================================================================
            COMPACT HERO BAND
            ====================================================================== -->
       <section class="band hero-band" aria-label="Plate Title">
-        <div class="kicker">PLATE // SPATIAL INTUITION</div>
         <h1 class="hero-title">What is Spatial Intuition?</h1>
         <p class="hero-def">
           Using partial experience and reusable spatial rules to make educated, revisable guesses about spaces not yet seen.
@@ -37,53 +18,15 @@
       <!-- ======================================================================
            SECTION 01 · HIDDEN MAPS
            ====================================================================== -->
-      <section id="hidden-maps" class="band" aria-labelledby="h-01">
+      <section id="hidden-maps" class="band" aria-label="Hidden Maps">
         <div class="sec-head">
-          <div class="kicker">01 // HIDDEN MAPS</div>
-          <h2 id="h-01" class="sec-title">Reading What Cannot Be Opened</h2>
           <p class="sec-sub">
-            Neither a human brain nor a neural network can be read like a floor plan. Researchers infer their hidden maps by watching how they move, point, and shortcut.
+            Neither a human brain nor a neural network can be read like a floor plan. Researchers infer their hidden maps by watching how they move, point, and take shortcuts.
           </p>
         </div>
 
         <div class="canvas-wrap canvas-wrap-s01">
-          <canvas id="canvas-s01" aria-label="3D Glass-Brain Connectome beside 3D Tolman-Eichenbaum Machine"></canvas>
-        </div>
-
-        <div class="probe-strip" id="probeStrip" aria-label="Behavioral Navigation Probes">
-          <div class="probe-cell is-active" data-probe="0">
-            <svg class="probe-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="4,18 10,6 19,11" />
-              <line x1="19" y1="11" x2="4" y2="18" stroke-dasharray="2 2" />
-              <circle cx="4" cy="18" r="2" />
-            </svg>
-            <span>01 BLINDFOLDED HOMING</span>
-          </div>
-          <div class="probe-cell" data-probe="1">
-            <svg class="probe-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="12" y1="3" x2="12" y2="21" stroke-width="2" />
-              <line x1="4" y1="16" x2="20" y2="8" stroke-dasharray="2 2" />
-              <circle cx="20" cy="8" r="2" />
-            </svg>
-            <span>02 POINTING THROUGH WALLS</span>
-          </div>
-          <div class="probe-cell" data-probe="2">
-            <svg class="probe-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="4" y="4" width="7" height="7" />
-              <rect x="13" y="13" width="7" height="7" />
-              <line x1="11" y1="7.5" x2="16.5" y2="7.5" />
-              <line x1="16.5" y1="7.5" x2="16.5" y2="13" />
-            </svg>
-            <span>03 MEMORY SKETCH</span>
-          </div>
-          <div class="probe-cell" data-probe="3">
-            <svg class="probe-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="4,19 4,5 19,5" />
-              <line x1="4" y1="19" x2="19" y2="5" stroke-dasharray="2 2" />
-              <circle cx="19" cy="5" r="2" />
-            </svg>
-            <span>04 NOVEL SHORTCUT</span>
-          </div>
+          <canvas id="canvas-s01" aria-label="3D glass-brain connectome beside a recurrent neural network"></canvas>
         </div>
       </section>
 
@@ -92,11 +35,7 @@
            ====================================================================== -->
       <section id="four-map-types" class="band" aria-labelledby="h-02">
         <div class="sec-head">
-          <div class="kicker">02 // FOUR MAP TYPES</div>
-          <h2 id="h-02" class="sec-title">Four Ways to Hold the Same Space</h2>
-          <p class="sec-sub">
-            The exact same seven places (A–G) and route loop, organized from strict geometry down to disconnected fragments. Click any panel to focus.
-          </p>
+          <h2 id="h-02" class="sec-title">Four Levels to Mental Maps</h2>
         </div>
 
         <div class="grid-2x2" id="structGrid">
@@ -104,10 +43,35 @@
           <article class="struct-card is-selected" data-struct="0">
             <div class="card-bar">
               <span class="card-name">01 / EUCLIDEAN MAP</span>
-              <span class="card-tag">TRUE DISTANCES &amp; ANGLES</span>
             </div>
-            <div class="canvas-wrap canvas-wrap-s02">
-              <canvas id="canvas-s02-0" aria-label="Euclidean Map diagram"></canvas>
+            <div class="figure-wrap">
+              <svg class="fm" viewBox="0 0 520 300" role="img" aria-label="Euclidean map: seven places on a measured grid with a right-angled route and dimensioned legs">
+                <g class="grid">
+                  <path d="M60 60V240M80 60V240M100 60V240M120 60V240M140 60V240M160 60V240M180 60V240M200 60V240M220 60V240M240 60V240M260 60V240M280 60V240M300 60V240M320 60V240M340 60V240M360 60V240M380 60V240M400 60V240M420 60V240M440 60V240" />
+                  <path d="M60 60H440M60 80H440M60 100H440M60 120H440M60 140H440M60 160H440M60 180H440M60 200H440M60 220H440M60 240H440" />
+                </g>
+                <rect class="frame" x="60" y="60" width="380" height="180" />
+                <path class="edge" d="M80 90H200H330L420 180H300H120Z" />
+                <path class="edge edge--chord" d="M80 90L230 150L420 180" />
+                <g class="dims">
+                  <path d="M80 78H200" />
+                  <path d="M80 72V84M200 72V84" />
+                  <text x="140" y="72">12m</text>
+                  <path d="M96 96L230 148" />
+                  <text x="150" y="136">6m</text>
+                  <path d="M238 156L414 180" />
+                  <text x="330" y="162">9m</text>
+                </g>
+                <g class="nodes">
+                  <rect x="73" y="83" width="14" height="14" /><text x="66" y="80">A</text>
+                  <rect x="193" y="83" width="14" height="14" /><text x="199" y="76">B</text>
+                  <rect x="323" y="83" width="14" height="14" /><text x="329" y="76">C</text>
+                  <rect x="413" y="173" width="14" height="14" /><text x="432" y="188">D</text>
+                  <rect x="293" y="173" width="14" height="14" /><text x="299" y="196">E</text>
+                  <rect x="113" y="173" width="14" height="14" /><text x="106" y="196">F</text>
+                  <rect x="223" y="143" width="14" height="14" /><text x="229" y="138">G</text>
+                </g>
+              </svg>
             </div>
             <div class="card-caption">Exact scale and right angles, like a calibrated blueprint.</div>
           </article>
@@ -116,22 +80,80 @@
           <article class="struct-card" data-struct="1">
             <div class="card-bar">
               <span class="card-name">02 / EMBEDDED GRAPH</span>
-              <span class="card-tag">MOSTLY RIGHT, LOCALLY WARPED</span>
             </div>
-            <div class="canvas-wrap canvas-wrap-s02">
-              <canvas id="canvas-s02-1" aria-label="Embedded Graph diagram"></canvas>
+            <div class="figure-wrap">
+              <svg class="fm" viewBox="0 0 520 300" role="img" aria-label="Embedded graph: the same seven places, with the frame stretched so positions warp while the links survive">
+                <g class="grid grid--warp">
+                  <path d="M60 66C170 52 330 58 440 70" />
+                  <path d="M60 84C170 70 330 76 440 88" />
+                  <path d="M60 102C170 88 330 94 440 106" />
+                  <path d="M60 120C170 108 330 112 440 124" />
+                  <path d="M60 138C170 128 330 130 440 142" />
+                  <path d="M60 156C170 148 330 148 440 160" />
+                  <path d="M60 174C170 168 330 166 440 178" />
+                  <path d="M60 192C170 188 330 184 440 196" />
+                  <path d="M60 210C170 208 330 202 440 214" />
+                  <path d="M60 228C170 228 330 220 440 232" />
+                  <path d="M66 60C58 120 64 180 76 240" />
+                  <path d="M118 60C110 120 116 180 128 240" />
+                  <path d="M170 60C162 120 168 180 180 240" />
+                  <path d="M222 60C214 120 220 180 232 240" />
+                  <path d="M274 60C266 120 272 180 284 240" />
+                  <path d="M326 60C318 120 324 180 336 240" />
+                  <path d="M378 60C370 120 376 180 388 240" />
+                  <path d="M430 60C422 120 428 180 440 240" />
+                </g>
+                <rect class="frame" x="60" y="60" width="380" height="180" />
+                <path class="edge" d="M74 96L206 88L338 104L424 184L298 190L126 198Z" />
+                <path class="edge edge--chord" d="M74 96L238 156L424 184" />
+                <path class="edge edge--red" d="M206 88L238 156" />
+                <g class="nodes">
+                  <rect x="67" y="89" width="14" height="14" /><text x="60" y="86">A</text>
+                  <rect x="199" y="81" width="14" height="14" /><text x="205" y="74">B</text>
+                  <rect x="331" y="97" width="14" height="14" /><text x="337" y="90">C</text>
+                  <rect x="417" y="177" width="14" height="14" /><text x="436" y="192">D</text>
+                  <rect x="291" y="183" width="14" height="14" /><text x="297" y="206">E</text>
+                  <rect x="119" y="191" width="14" height="14" /><text x="112" y="214">F</text>
+                  <rect x="231" y="149" width="14" height="14" /><text x="237" y="144">G</text>
+                </g>
+              </svg>
             </div>
-            <div class="card-caption">Roughly preserves layout, but stretches and bends under local strain.</div>
+            <div class="card-caption">A mental network map of locations and paths that mostly preserve real world distances.</div>
           </article>
 
           <!-- 03 NON-METRIC GRAPH -->
           <article class="struct-card" data-struct="2">
             <div class="card-bar">
-              <span class="card-name">03 / NON-METRIC GRAPH</span>
-              <span class="card-tag">CONNECTIONS ONLY, NO SCALE</span>
+              <span class="card-name">03 / RELATIONAL MAP</span>
             </div>
-            <div class="canvas-wrap canvas-wrap-s02">
-              <canvas id="canvas-s02-2" aria-label="Non-Metric Graph diagram"></canvas>
+            <div class="figure-wrap">
+              <svg class="fm" viewBox="0 0 520 300" role="img" aria-label="Relational map: the same seven places ordered by connection alone, with interchanges and no distances">
+                <path class="metro metro--trunk" d="M80 80H320L420 180" />
+                <path class="metro metro--branch" d="M420 180H300H80V80" />
+                <path class="metro metro--shortcut" d="M200 80L250 130L300 180" />
+                <g class="stations">
+                  <circle cx="80" cy="80" r="7" />
+                  <circle cx="200" cy="80" r="7" />
+                  <circle cx="320" cy="80" r="7" />
+                  <circle cx="80" cy="180" r="7" />
+                  <circle cx="300" cy="180" r="7" />
+                  <circle cx="250" cy="130" r="5" />
+                  <circle cx="420" cy="180" r="14" />
+                  <circle class="interchange" cx="420" cy="180" r="7" />
+                </g>
+                <g class="terminus">
+                  <path d="M72 72H88M72 188H88M412 172H428M412 188H428" />
+                </g>
+                <g class="nodes nodes--metro">
+                  <text x="76" y="66">A</text>
+                  <text x="196" y="66">B</text>
+                  <text x="316" y="66">C</text>
+                  <text x="438" y="198">D</text>
+                  <text x="296" y="204">E</text>
+                  <text x="62" y="204">F</text>
+                  <text x="258" y="126">G</text>
+                </g>
+              </svg>
             </div>
             <div class="card-caption">Remembers which places link together without tracking distance or direction.</div>
           </article>
@@ -140,49 +162,48 @@
           <article class="struct-card" data-struct="3">
             <div class="card-bar">
               <span class="card-name">04 / HEURISTIC COLLAGE</span>
-              <span class="card-tag">DISCONNECTED MEMORY PATCHES</span>
             </div>
-            <div class="canvas-wrap canvas-wrap-s02">
-              <canvas id="canvas-s02-3" aria-label="Heuristic Collage diagram"></canvas>
+            <div class="figure-wrap">
+              <svg class="fm" viewBox="0 0 520 300" role="img" aria-label="Heuristic collage: four disconnected patches of remembered places, each with its own local frame and no shared coordinates">
+                <g class="patches">
+                  <rect x="52" y="48" width="180" height="104" />
+                  <rect x="286" y="66" width="182" height="98" />
+                  <rect x="78" y="178" width="156" height="88" />
+                  <rect x="288" y="190" width="170" height="76" />
+                </g>
+                <g class="edge">
+                  <path d="M82 78H168L200 108" />
+                  <path d="M82 78L112 128" />
+                </g>
+                <g class="edge">
+                  <path d="M316 92H396H430L446 116" />
+                  <path d="M396 92L410 140" />
+                </g>
+                <g class="edge">
+                  <path d="M106 202H188L214 232" />
+                </g>
+                <g class="edge">
+                  <path d="M318 216H398L428 244" />
+                  <path d="M398 216V244" />
+                </g>
+                <g class="nodes">
+                  <rect x="75" y="71" width="12" height="12" /><text x="66" y="68">A</text>
+                  <rect x="162" y="71" width="12" height="12" /><text x="168" y="66">B</text>
+                  <rect x="194" y="102" width="12" height="12" /><text x="200" y="98">G</text>
+                  <rect x="106" y="122" width="12" height="12" /><text x="98" y="118">C</text>
+                  <rect x="310" y="86" width="12" height="12" /><text x="302" y="82">D</text>
+                  <rect x="390" y="86" width="12" height="12" /><text x="396" y="82">E</text>
+                  <rect x="404" y="134" width="12" height="12" /><text x="410" y="130">F</text>
+                  <rect x="100" y="196" width="12" height="12" /><text x="92" y="192">A</text>
+                  <rect x="182" y="196" width="12" height="12" /><text x="188" y="192">B</text>
+                  <rect x="208" y="226" width="12" height="12" /><text x="214" y="222">E</text>
+                  <rect x="312" y="210" width="12" height="12" /><text x="304" y="206">D</text>
+                  <rect x="392" y="210" width="12" height="12" /><text x="398" y="206">C</text>
+                  <rect x="422" y="238" width="12" height="12" /><text x="428" y="234">F</text>
+                </g>
+              </svg>
             </div>
             <div class="card-caption">Separate local memories with no shared coordinate frame between them.</div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ======================================================================
-           SECTION 03 · TWO KINDS OF MISTAKES (2x1 SIDE-BY-SIDE)
-           ====================================================================== -->
-      <section id="two-mistakes" class="band" aria-labelledby="h-03">
-        <div class="sec-head">
-          <div class="kicker">03 // TWO MISTAKES</div>
-          <h2 id="h-03" class="sec-title">Two Kinds of Mistakes</h2>
-          <p class="sec-sub">
-            Repeating the same navigation test separates predictable leaning from random guesswork.
-          </p>
-        </div>
-
-        <div class="grid-2x1">
-          <article class="error-card">
-            <div class="card-bar">
-              <span class="card-name">SYSTEMATIC BIAS</span>
-              <span class="card-tag">LEANING ONE WAY</span>
-            </div>
-            <div class="canvas-wrap canvas-wrap-s03">
-              <canvas id="canvas-s03-bias" aria-label="Circular surveying reticle showing systematic bias"></canvas>
-            </div>
-            <div class="card-caption">Errors cluster tightly in a predictable direction, revealing a built-in rule or habit.</div>
-          </article>
-
-          <article class="error-card">
-            <div class="card-bar">
-              <span class="card-name">VARIANCE</span>
-              <span class="card-tag">ALL OVER THE PLACE</span>
-            </div>
-            <div class="canvas-wrap canvas-wrap-s03">
-              <canvas id="canvas-s03-var" aria-label="Circular surveying reticle showing high variance"></canvas>
-            </div>
-            <div class="card-caption">Repeated trials scatter erratically, revealing unstable or weak spatial memory.</div>
           </article>
         </div>
       </section>
@@ -192,7 +213,6 @@
            ====================================================================== -->
       <section id="closed-door" class="band" aria-labelledby="h-04">
         <div class="sec-head">
-          <div class="kicker">04 // CLOSED DOOR</div>
           <h2 id="h-04" class="sec-title">The Closed Door &amp; The Third Map</h2>
           <p class="sec-sub">
             Standing before a closed door, an agent projects what it expects to find. Opening the door onto an unexpected courtyard tests whether it clings to habit or updates its map.
@@ -226,12 +246,15 @@
    COLD DARK OPTICAL LAB — STRICT DESIGN SYSTEM
    Zero border-radius, zero box-shadows, zero gradients, locked palette.
    ========================================================================== */
-.plate-spatial-intuition {
-  /* The wrapper carries data-polarity="dark", so --bg, --ink, --rule and
-     --rule-strong arrive from tokens.css; the rest alias the same tokens. */
-  --stage: var(--cutout-bg);
+.plate-spatial-intuition[data-polarity] {
+  /* The wrapper carries data-polarity="light", so --bg, --ink, --rule and
+     --rule-strong arrive from tokens.css. Printed on paper: the stage is the
+     page ground and the cyan accent becomes ink. */
+  --cutout-bg: var(--bg);
+  --accent-observed: var(--ink);
+  --stage: var(--bg);
   --muted: var(--ink-muted);
-  --cyan: var(--accent-observed);
+  --cyan: var(--ink);
   --scarlet: var(--accent-prearrival);
   --font: var(--font-mono);
   --nav-h: 52px;
@@ -354,7 +377,7 @@
 .band {
   padding: 64px 24px;
   border-bottom: 1px solid var(--rule);
-  scroll-margin-top: var(--nav-h);
+  scroll-margin-top: 0;
 }
 
 .band:last-child {
@@ -363,6 +386,7 @@
 
 .hero-band {
   padding: 56px 24px 52px 24px;
+  border-bottom: 0;
 }
 
 .kicker {
@@ -386,15 +410,14 @@
 
 .hero-def {
   margin: 0;
-  padding: 14px 18px;
-  border: 1px solid var(--rule);
-  border-left: 2px solid var(--cyan);
-  background-color: var(--stage);
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.65;
-  color: var(--ink);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   max-width: 70ch;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 .sec-head {
@@ -447,6 +470,130 @@
   height: 300px;
 }
 .canvas-wrap-s02 canvas { height: 300px; }
+
+/* Flat schematic figures for the four levels of mental maps. */
+.figure-wrap {
+  padding: 20px 14px 6px;
+}
+
+.fm {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fm .frame {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.fm .grid path {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 0.6;
+}
+
+.fm .edge,
+.fm .edge path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fm .edge--chord {
+  stroke: var(--rule-strong);
+  stroke-dasharray: 3 3;
+}
+
+.fm .edge--red {
+  stroke: var(--accent-prearrival);
+}
+
+.fm .dims path {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 0.6;
+}
+
+.fm .dims text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  fill: var(--ink-muted);
+  text-anchor: middle;
+}
+
+.fm .nodes rect {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.1;
+}
+
+.fm .nodes text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  fill: var(--ink);
+}
+
+.fm .metro {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fm .metro--trunk {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.fm .metro--branch {
+  stroke: var(--ink-muted);
+  stroke-width: 2.4;
+}
+
+.fm .metro--shortcut {
+  stroke: var(--rule-strong);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+}
+
+.fm .stations circle {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.fm .stations .interchange {
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+
+.fm .stations .tick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.fm .terminus path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.fm .nodes--metro text {
+  fill: var(--ink-muted);
+}
+
+.fm .patches rect {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
 
 .canvas-wrap-s03 {
   height: 340px;
@@ -767,7 +914,7 @@
       }
 
       // Shared CAD helpers
-      function drawCornerBrackets(ctx, x, y, w, h, len = 10, color = 'rgba(232,236,240,0.28)') {
+      function drawCornerBrackets(ctx, x, y, w, h, len = 10, color = 'rgba(17,19,23,0.28)') {
         ctx.strokeStyle = color;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -778,7 +925,7 @@
         ctx.stroke();
       }
 
-      function drawCrosshair(ctx, x, y, r = 5, color = 'rgba(232,236,240,0.38)') {
+      function drawCrosshair(ctx, x, y, r = 5, color = 'rgba(17,19,23,0.38)') {
         ctx.strokeStyle = color;
         ctx.lineWidth = 0.75;
         ctx.beginPath();
@@ -905,7 +1052,7 @@
         }
         ctx.stroke();
 
-        /* ---------- LEFT: HUMAN BRAIN · OPAQUE ---------- */
+        /* ---------- LEFT: BRAIN ---------- */
         drawCornerBrackets(ctx, leftBox.x, leftBox.y, leftBox.w, leftBox.h, 10);
 
         const bcx = leftBox.x + leftBox.w * 0.5;
@@ -923,13 +1070,13 @@
             const pr = project3D(rot3D(p3, bRotY, bRotX), bcx, bcy, bScale);
             if (s === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
           }
-          ctx.strokeStyle = tr.isCyan ? 'rgba(0, 245, 255, 0.16)' : 'rgba(122, 130, 140, 0.20)';
+          ctx.strokeStyle = tr.isCyan ? 'rgba(17, 19, 23, 0.16)' : 'rgba(122, 130, 140, 0.20)';
           ctx.lineWidth = 0.75;
           ctx.stroke();
 
           const pt = (t * tr.speed + tr.offset) % 1;
           const pp = project3D(rot3D(evalCubic3D(tr.a, tr.c1, tr.c2, tr.b, pt), bRotY, bRotX), bcx, bcy, bScale);
-          ctx.fillStyle = tr.isCyan ? C.cyan : 'rgba(232, 236, 240, 0.55)';
+          ctx.fillStyle = tr.isCyan ? C.cyan : 'rgba(17, 19, 23, 0.55)';
           ctx.beginPath();
           ctx.arc(pp.x, pp.y, tr.isCyan ? 1.9 : 1.2, 0, Math.PI * 2);
           ctx.fill();
@@ -945,7 +1092,7 @@
         for (let i = 0; i < projectedBrain.length; i++) {
           const item = projectedBrain[i];
           const alpha = Math.max(0.15, Math.min(0.88, (1.2 - item.p.z) * 0.48));
-          ctx.fillStyle = `rgba(232, 236, 240, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(17, 19, 23, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(item.p.x, item.p.y, Math.max(0.85, 1.35 * item.p.k), 0, Math.PI * 2);
           ctx.fill();
@@ -953,12 +1100,12 @@
 
         ctx.font = `500 10px ${FONT_MONO}`;
         ctx.fillStyle = C.ink;
-        ctx.fillText('HUMAN BRAIN · OPAQUE', leftBox.x + 14, leftBox.y + 22);
+        ctx.fillText('BRAIN', leftBox.x + 14, leftBox.y + 22);
         ctx.font = `300 9.5px ${FONT_MONO}`;
         ctx.fillStyle = C.muted;
         ctx.fillText('CANNOT READ MENTAL MAP DIRECTLY', leftBox.x + 14, leftBox.y + leftBox.h - 14);
 
-        /* ---------- RIGHT: TOLMAN-EICHENBAUM MACHINE · OPAQUE ---------- */
+        /* ---------- RIGHT: RECURRENT NEURAL NETWORK ---------- */
         drawCornerBrackets(ctx, rightBox.x, rightBox.y, rightBox.w, rightBox.h, 10);
 
         const tcx = rightBox.x + rightBox.w * 0.43;
@@ -999,12 +1146,12 @@
         }
         gProj.forEach(gp => {
           const isPeak = gp.idx === activeGIdx;
-          ctx.fillStyle = isPeak ? C.cyan : 'rgba(232, 236, 240, 0.55)';
+          ctx.fillStyle = isPeak ? C.cyan : 'rgba(17, 19, 23, 0.55)';
           ctx.beginPath();
           ctx.arc(gp.p.x, gp.p.y, isPeak ? 3.2 : 1.4, 0, Math.PI * 2);
           ctx.fill();
           if (isPeak) {
-            ctx.strokeStyle = 'rgba(0, 245, 255, 0.5)';
+            ctx.strokeStyle = 'rgba(17, 19, 23, 0.5)';
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.arc(gp.p.x, gp.p.y, 7, 0, Math.PI * 2);
@@ -1014,7 +1161,7 @@
 
         // 2. MIDDLE TIER: Dynamic Hebbian p·M memory sphere
         const sphereR = tScale * 0.80;
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.16)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.16)';
         ctx.lineWidth = 0.75;
         ctx.beginPath(); ctx.arc(tcx, midY, sphereR, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); ctx.ellipse(tcx, midY, sphereR, sphereR * 0.32, 0, 0, Math.PI * 2); ctx.stroke();
@@ -1037,7 +1184,7 @@
             if (d < maxDist) {
               const isHebbian = flare > 0.05 && ((i + j + stepIdx) % 7 === 0);
               ctx.strokeStyle = isHebbian
-                ? `rgba(0, 245, 255, ${(0.28 + flare * 0.68).toFixed(3)})`
+                ? `rgba(17, 19, 23, ${(0.28 + flare * 0.68).toFixed(3)})`
                 : `rgba(122, 130, 140, ${((1 - d / maxDist) * 0.42).toFixed(3)})`;
               ctx.lineWidth = isHebbian ? 1.05 : 0.6;
               ctx.beginPath();
@@ -1049,7 +1196,7 @@
         }
         pPos.forEach((item, i) => {
           const isHot = flare > 0.05 && ((i + stepIdx) % 6 === 0);
-          ctx.fillStyle = isHot ? C.cyan : 'rgba(232, 236, 240, 0.75)';
+          ctx.fillStyle = isHot ? C.cyan : 'rgba(17, 19, 23, 0.75)';
           ctx.beginPath();
           ctx.arc(item.p.x, item.p.y, isHot ? 2.1 : 1.2, 0, Math.PI * 2);
           ctx.fill();
@@ -1062,7 +1209,7 @@
         const candB = (trueCue + 9) % cueCount;
         const ringR = tScale * 0.94;
 
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.18)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.18)';
         ctx.lineWidth = 0.75;
         ctx.beginPath();
         ctx.ellipse(tcx, topY, ringR, ringR * 0.28, 0, 0, Math.PI * 2);
@@ -1076,7 +1223,7 @@
 
         // Link bottom g-peak up into middle p·M sphere
         const peakPt = gProj[activeGIdx].p;
-        ctx.strokeStyle = 'rgba(0, 245, 255, 0.35)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.35)';
         ctx.lineWidth = 0.8;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
@@ -1099,7 +1246,7 @@
           ctx.setLineDash([]);
         } else {
           const targetCue = cuePts[trueCue];
-          ctx.strokeStyle = `rgba(0, 245, 255, ${(0.4 + flare * 0.6).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(17, 19, 23, ${(0.4 + flare * 0.6).toFixed(3)})`;
           ctx.lineWidth = 1.3;
           ctx.beginPath();
           ctx.moveTo(tcx, midY - sphereR * 0.35);
@@ -1110,7 +1257,7 @@
         cuePts.forEach((cp, i) => {
           const isTrue = i === trueCue;
           const isCand = !isConfirm && (i === candA || i === candB || isTrue);
-          ctx.strokeStyle = isTrue && isConfirm ? C.cyan : (isCand ? C.scarlet : 'rgba(232, 236, 240, 0.48)');
+          ctx.strokeStyle = isTrue && isConfirm ? C.cyan : (isCand ? C.scarlet : 'rgba(17, 19, 23, 0.48)');
           ctx.fillStyle = isTrue && isConfirm ? C.cyan : C.stage;
           ctx.lineWidth = isTrue && isConfirm ? 1.5 : 1;
           ctx.beginPath();
@@ -1127,7 +1274,7 @@
           { y: botY, label: 'g / STRUCTURE', sub: 'GRID LATTICE' }
         ];
         tiers.forEach((tr, idx) => {
-          ctx.strokeStyle = 'rgba(232, 236, 240, 0.22)';
+          ctx.strokeStyle = 'rgba(17, 19, 23, 0.22)';
           ctx.lineWidth = 0.75;
           ctx.beginPath();
           ctx.moveTo(calloutX - 16, tr.y);
@@ -1144,7 +1291,7 @@
 
         ctx.font = `500 10px ${FONT_MONO}`;
         ctx.fillStyle = C.ink;
-        ctx.fillText('TOLMAN-EICHENBAUM MACHINE · OPAQUE', rightBox.x + 14, rightBox.y + 22);
+        ctx.fillText('RECURRENT NEURAL NETWORK', rightBox.x + 14, rightBox.y + 22);
         ctx.font = `300 9.5px ${FONT_MONO}`;
         ctx.fillStyle = isConfirm ? C.cyan : C.scarlet;
         ctx.fillText(isConfirm ? 'STATE: MEMORY LOCKED' : 'STATE: PREDICTING NEXT CUE', rightBox.x + 14, rightBox.y + rightBox.h - 14);
@@ -1192,7 +1339,7 @@
         ctx.beginPath();
         ctx.arc(x, y, 4.2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(0, 245, 255, 0.42)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.42)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(x, y, 9.5, 0, Math.PI * 2);
@@ -1211,19 +1358,19 @@
         const cols = 12, rows = 8;
         for (let i = 0; i <= cols; i++) {
           const x = padX + (i / cols) * gw;
-          ctx.strokeStyle = i % 3 === 0 ? 'rgba(232,236,240,0.11)' : 'rgba(232,236,240,0.045)';
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(17,19,23,0.11)' : 'rgba(17,19,23,0.045)';
           ctx.lineWidth = 0.75;
           ctx.beginPath(); ctx.moveTo(x, padY); ctx.lineTo(x, padY + gh); ctx.stroke();
         }
         for (let j = 0; j <= rows; j++) {
           const y = padY + (j / rows) * gh;
-          ctx.strokeStyle = j % 2 === 0 ? 'rgba(232,236,240,0.11)' : 'rgba(232,236,240,0.045)';
+          ctx.strokeStyle = j % 2 === 0 ? 'rgba(17,19,23,0.11)' : 'rgba(17,19,23,0.045)';
           ctx.lineWidth = 0.75;
           ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(padX + gw, y); ctx.stroke();
         }
 
         // Perimeter axis ticks
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.25)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.25)';
         ctx.lineWidth = 0.75;
         for (let i = 0; i <= 24; i++) {
           const x = padX + (i / 24) * gw;
@@ -1237,7 +1384,7 @@
         }));
 
         // Solid architectural link lines
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.45)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.45)';
         ctx.lineWidth = 1.15;
         links7.forEach(([i, j]) => {
           ctx.beginPath();
@@ -1247,7 +1394,7 @@
         });
 
         // Right-angle corner marker at A & C
-        ctx.strokeStyle = 'rgba(0, 245, 255, 0.55)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.55)';
         ctx.lineWidth = 0.8;
         ctx.strokeRect(pts[0].x, pts[0].y, 9, 9);
         ctx.strokeRect(pts[2].x - 9, pts[2].y, 9, 9);
@@ -1300,7 +1447,7 @@
         }
 
         // Elastic curved 2D mesh
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.09)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.09)';
         ctx.lineWidth = 0.75;
         for (let i = 0; i <= 10; i++) {
           ctx.beginPath();
@@ -1332,7 +1479,7 @@
           const newLen = Math.hypot(pts[j].x - pts[i].x, pts[j].y - pts[i].y);
           const strained = Math.abs(newLen - origLen) / Math.max(1, origLen) > 0.07;
 
-          ctx.strokeStyle = strained ? 'rgba(255, 46, 46, 0.65)' : 'rgba(232, 236, 240, 0.48)';
+          ctx.strokeStyle = strained ? 'rgba(255, 46, 46, 0.65)' : 'rgba(17, 19, 23, 0.48)';
           ctx.lineWidth = strained ? 1.25 : 1.05;
           ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y);
@@ -1386,7 +1533,7 @@
         const r1 = r2 * 0.54;
 
         // Faint concentric depth rings (DEPTH 0 / 1 / 2)
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.10)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.10)';
         ctx.lineWidth = 0.75;
         ctx.beginPath(); ctx.arc(cx, cy, r1, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); ctx.arc(cx, cy, r2, 0, Math.PI * 2); ctx.stroke();
@@ -1408,7 +1555,7 @@
         });
 
         // Straightened subway-style links
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.45)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.45)';
         ctx.lineWidth = 1.1;
         links7.forEach(([i, j]) => {
           ctx.beginPath();
@@ -1424,7 +1571,7 @@
           ctx.lineWidth = 1.15;
           ctx.beginPath(); ctx.arc(p.x, p.y, 11.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-          ctx.strokeStyle = 'rgba(232, 236, 240, 0.28)';
+          ctx.strokeStyle = 'rgba(17, 19, 23, 0.28)';
           ctx.lineWidth = 0.7;
           ctx.beginPath(); ctx.arc(p.x, p.y, 15.5, 0, Math.PI * 2); ctx.stroke();
 
@@ -1487,7 +1634,7 @@
           ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
 
           // Conflicting local mini-grid
-          ctx.strokeStyle = 'rgba(232, 236, 240, 0.08)';
+          ctx.strokeStyle = 'rgba(17, 19, 23, 0.08)';
           ctx.lineWidth = 0.6;
           for (let x = -pw / 2 + 20; x < pw / 2; x += 20) {
             ctx.beginPath(); ctx.moveTo(x, -ph / 2); ctx.lineTo(x, ph / 2); ctx.stroke();
@@ -1496,7 +1643,7 @@
             ctx.beginPath(); ctx.moveTo(-pw / 2, y); ctx.lineTo(pw / 2, y); ctx.stroke();
           }
 
-          ctx.strokeStyle = 'rgba(232, 236, 240, 0.40)';
+          ctx.strokeStyle = 'rgba(17, 19, 23, 0.40)';
           ctx.lineWidth = 1;
           ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
           drawCrosshair(ctx, -pw / 2 + 8, -ph / 2 + 8, 4);
@@ -1527,7 +1674,7 @@
         // Draw intra-patch links only
         links7.forEach(([i, j]) => {
           if (patchOf[i] === patchOf[j]) {
-            ctx.strokeStyle = 'rgba(232, 236, 240, 0.48)';
+            ctx.strokeStyle = 'rgba(17, 19, 23, 0.48)';
             ctx.lineWidth = 1.1;
             ctx.beginPath();
             ctx.moveTo(pts[i].x, pts[i].y);
@@ -1588,7 +1735,7 @@
       const varAngles = Array.from({ length: 24 }, () => ((rng03() - 0.5) * 140) * Math.PI / 180);
 
       function drawPolarReticle(ctx, cx, cy, R) {
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.11)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.11)';
         ctx.lineWidth = 0.75;
         [0.33, 0.66, 1.0].forEach(f => {
           ctx.beginPath(); ctx.arc(cx, cy, R * f, 0, Math.PI * 2); ctx.stroke();
@@ -1598,14 +1745,14 @@
           const rad = (deg - 90) * Math.PI / 180;
           const isMajor = deg % 30 === 0;
           const r0 = R - (isMajor ? 8 : 4);
-          ctx.strokeStyle = isMajor ? 'rgba(232, 236, 240, 0.34)' : 'rgba(232, 236, 240, 0.12)';
+          ctx.strokeStyle = isMajor ? 'rgba(17, 19, 23, 0.34)' : 'rgba(17, 19, 23, 0.12)';
           ctx.lineWidth = isMajor ? 0.9 : 0.6;
           ctx.beginPath();
           ctx.moveTo(cx + Math.cos(rad) * r0, cy + Math.sin(rad) * r0);
           ctx.lineTo(cx + Math.cos(rad) * R, cy + Math.sin(rad) * R);
           ctx.stroke();
         }
-        drawCrosshair(ctx, cx, cy, 7, 'rgba(232,236,240,0.42)');
+        drawCrosshair(ctx, cx, cy, 7, 'rgba(17,19,23,0.42)');
       }
 
       function drawErrorBias(ctx, w, h, t) {
@@ -1660,14 +1807,14 @@
         ctx.font = `400 8.5px ${FONT_MONO}`;
         ctx.fillStyle = C.cyan;
         ctx.fillText('TRUE PATH', bx, by1 - 5);
-        ctx.fillStyle = 'rgba(232, 236, 240, 0.14)';
+        ctx.fillStyle = 'rgba(17, 19, 23, 0.14)';
         ctx.fillRect(bx, by1, bw, 4);
         ctx.fillStyle = C.cyan;
         ctx.fillRect(bx, by1, bw * 0.62, 4);
 
         ctx.fillStyle = C.scarlet;
         ctx.fillText('PERCEIVED LENGTH (+28% TURNS)', bx, by2 - 5);
-        ctx.fillStyle = 'rgba(232, 236, 240, 0.14)';
+        ctx.fillStyle = 'rgba(17, 19, 23, 0.14)';
         ctx.fillRect(bx, by2, bw, 4);
         ctx.fillStyle = C.scarlet;
         ctx.fillRect(bx, by2, bw * (0.80 + 0.06 * Math.sin(t * 1.4)), 4);
@@ -1749,7 +1896,7 @@
         ctx.clip();
         ctx.fillStyle = C.bg;
         ctx.fillRect(x, y, w, h);
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.24)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.24)';
         ctx.lineWidth = 0.7;
         for (let d = -h; d < w + h; d += 6) {
           ctx.beginPath();
@@ -1781,7 +1928,7 @@
         ];
         const segW = w / 3;
         for (let i = 0; i < 3; i++) {
-          ctx.fillStyle = 'rgba(232, 236, 240, 0.10)';
+          ctx.fillStyle = 'rgba(17, 19, 23, 0.10)';
           ctx.fillRect(i * segW, 0, segW - 1, 2);
           if (i < phase) {
             ctx.fillStyle = C.cyan;
@@ -1855,13 +2002,13 @@
           poly.push({ x: ax + dx * bestT, y: ay + dy * bestT });
         }
 
-        ctx.fillStyle = 'rgba(0, 245, 255, 0.05)';
+        ctx.fillStyle = 'rgba(17, 19, 23, 0.05)';
         ctx.beginPath();
         poly.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
         ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(0, 245, 255, 0.16)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.16)';
         ctx.lineWidth = 0.55;
         poly.forEach(p => {
           ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(p.x, p.y); ctx.stroke();
@@ -1903,7 +2050,7 @@
           ];
           const gEdges = [[0,1],[1,2],[1,6],[2,3],[3,4],[4,5],[5,6],[2,5],[3,6]];
 
-          ctx.strokeStyle = `rgba(0, 245, 255, ${(0.65 * rev).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(17, 19, 23, ${(0.65 * rev).toFixed(3)})`;
           ctx.lineWidth = 1.1;
           gEdges.forEach(([i, j]) => {
             ctx.beginPath(); ctx.moveTo(gPts[i].x, gPts[i].y); ctx.lineTo(gPts[j].x, gPts[j].y); ctx.stroke();
@@ -1935,7 +2082,7 @@
         }
 
         // Door swing arc & door leaf
-        ctx.strokeStyle = 'rgba(232, 236, 240, 0.24)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.24)';
         ctx.lineWidth = 0.75;
         ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.arc(hallX, doorTopY, doorH, Math.PI * 0.5, 0, true); ctx.stroke();
@@ -1948,7 +2095,7 @@
         // Agent beacon
         ctx.fillStyle = C.cyan;
         ctx.beginPath(); ctx.arc(ax, ay, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(0, 245, 255, 0.45)';
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.45)';
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(ax, ay, 11, 0, Math.PI * 2); ctx.stroke();
 
@@ -1966,11 +2113,10 @@
         let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let elapsed = 0;
         let lastTs = null;
-        let userLockedStruct = false;
+        
 
-        const pauseBtn = document.getElementById('pauseBtn');
         const probeCells = Array.from(document.querySelectorAll('.probe-cell'));
-        const structCards = Array.from(document.querySelectorAll('.struct-card'));
+        
         const navLinks = Array.from(document.querySelectorAll('.nav-link'));
         const sections = ['hidden-maps', 'four-map-types', 'two-mistakes', 'closed-door']
           .map(id => document.getElementById(id))
@@ -2000,26 +2146,6 @@
             }
           }
         }
-
-        // Pause/Play button
-        function syncPauseUI() {
-          pauseBtn.textContent = isPaused ? '[PLAY]' : '[PAUSE]';
-          pauseBtn.setAttribute('aria-pressed', String(isPaused));
-        }
-        pauseBtn.addEventListener('click', () => {
-          isPaused = !isPaused;
-          syncPauseUI();
-        });
-        syncPauseUI();
-
-        // Clickable Section 02 focus lock
-        structCards.forEach(card => {
-          card.addEventListener('click', () => {
-            userLockedStruct = true;
-            structCards.forEach(c => c.classList.remove('is-selected'));
-            card.classList.add('is-selected');
-          });
-        });
 
         // Resize handling (ResizeObserver + window resize)
         const onResize = () => renderAll(elapsed);
@@ -2059,12 +2185,6 @@
             // Auto-highlight Section 01 probe strip
             const activeProbe = Math.floor(elapsed / 3.5) % 4;
             probeCells.forEach((cell, i) => cell.classList.toggle('is-active', i === activeProbe));
-
-            // Gently auto-cycle Section 02 highlight unless user clicked a card
-            if (!userLockedStruct) {
-              const activeStruct = Math.floor(elapsed / 4.2) % 4;
-              structCards.forEach((card, i) => card.classList.toggle('is-selected', i === activeStruct));
-            }
 
             renderAll(elapsed);
           }

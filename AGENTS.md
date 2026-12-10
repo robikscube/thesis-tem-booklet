@@ -27,10 +27,25 @@ hardcoded hex outside `src/styles/tokens.css`. Keep every colour in that one fil
 ## Content rules
 
 - A Band 01 period is `src/content/genealogy/{order}-{slug}.mdx`, typed by
-  `src/content.config.ts`: period ID, specimen ledger, citations, archival plates.
+  `src/content.config.ts`: period ID, specimen ledger, citations, archival plates. The `order`
+  prefix is the zero-based position in the sequence, not the period number: period `04.0` lives
+  in `03-moving-observers-architecture-machine.mdx`.
+- Period IDs run sequentially, `01.0` … `08.0`. Genealogy plates are numbered in one
+  continuous Band 01 series — `01.01` … `01.57` today — and every new plate continues that
+  series. Never give a Genealogy plate a `03.NN` id (that prefix belongs to the Band 03 core
+  plates) and never reuse a number.
+- An archival filename's leading id is its plate number: plate `01.06` is
+  `media/01-06/06_walter_tortoise_1950.jpg`, and a sub-plate carries its letter
+  (`06a_walter_tortoise_film_1949.jpg`). A file in `media/library/` still takes the number of
+  the genealogy plate it belongs to when Band 03 shows it too
+  (`50_whittington_tem_2020.png`); only assets owned by no genealogy plate keep descriptive
+  names (`seq_v1_poster.png`).
+- Splitting a period inserts a new one: every later `order`, filename, period ID and plate
+  number shifts, and the `citedBy` tokens in `src/data/bibliography.json` plus every
+  `period-…` cross-link anchor must move in the same pass.
 - Archival images live in `public/media/{plate-id}/` (single owner) or `public/media/library/`
   (shared). A plate may reference only its own folder or `library/`.
-- A **sub-plate** (`01.06a`, `01.12a`, `01.24a`) is an addition that belongs at an existing
+- A **sub-plate** (`01.06a`, `01.08b`, `01.12a`) is an addition that belongs at an existing
   point in the sequence: a second view of that item, or a related find that must not renumber
   its neighbours. It keeps the parent's folder (`media/01-06/`) and inherits its place in the
   grid.

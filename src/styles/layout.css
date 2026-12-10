@@ -668,10 +668,6 @@ a {
   margin-top: 20px;
 }
 
-.world-models-stage-shell {
-  width: 100%;
-}
-
 /* This plate sits on the white booth, where cyan disappears. Its observation
    accent is ink instead, so the crossed edge, latent hit and reveal ring read
    as black strokes on paper. */
@@ -679,21 +675,305 @@ a {
   --accent-observed: var(--ink);
 }
 
-.world-models-stage {
+/* ==================== ANATOMY ISOMETRIC 4-GRID ==================== */
+.wm-anatomy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
-  height: 68vh;
-  min-height: 460px;
-  max-height: 760px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  background-color: var(--bg);
 }
 
-.world-models-canvas {
-  width: 100%;
-  height: 100%;
+.wm-anatomy-cell {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.wm-anatomy-cell .iso-svg {
+  overflow: hidden;
+}
+
+.iso-svg {
   display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.world-models-print-only {
-  display: none;
+.iso-svg path,
+.iso-svg circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-fill {
+  fill: var(--anatomy-paper);
+  stroke: none;
+}
+
+.iso-solid[data-lit] > .iso-fill {
+  fill: var(--anatomy-face);
+}
+
+.iso-shade,
+.iso-top {
+  stroke: none;
+}
+
+.iso-shade[data-shade="0"] {
+  fill: var(--anatomy-shade-0);
+}
+
+.iso-shade[data-shade="1"] {
+  fill: var(--anatomy-shade-1);
+}
+
+.iso-shade[data-shade="2"] {
+  fill: var(--anatomy-shade-2);
+}
+
+.iso-shade[data-shade="3"] {
+  fill: var(--anatomy-shade-3);
+}
+
+.iso-top {
+  fill: var(--anatomy-top);
+}
+
+.iso-solid[data-lit] > .iso-top {
+  fill: var(--anatomy-lit-top);
+}
+
+.iso-solid[data-lit] > .iso-shade {
+  fill: var(--anatomy-lit-shade);
+}
+
+.iso-solid[data-accent="observed"] > .iso-top,
+.iso-solid[data-accent="observed"] > .iso-shade {
+  fill: var(--anatomy-observed-fill);
+}
+
+.iso-solid[data-accent="prearrival"] > .iso-top,
+.iso-solid[data-accent="prearrival"] > .iso-shade {
+  fill: var(--anatomy-prearrival-fill);
+}
+
+.iso-solid[data-seamless] > .iso-shade,
+.iso-solid[data-seamless] > .iso-top {
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+}
+
+.iso-solid[data-lit] > .iso-edge {
+  stroke: var(--anatomy-lit);
+}
+
+.iso-solid[data-accent="observed"] > .iso-edge {
+  stroke: var(--anatomy-observed-stroke);
+}
+
+.iso-solid[data-accent="prearrival"] > .iso-edge {
+  stroke: var(--anatomy-prearrival-stroke);
+}
+
+.iso-line {
+  fill: none;
+  stroke: var(--anatomy-lo);
+  stroke-width: 0.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iso-line[data-tone="hi"] {
+  stroke: var(--anatomy-hi);
+}
+
+.iso-line[data-tone="mid"],
+.iso-line[data-tone="retained"] {
+  stroke: var(--anatomy-mid);
+}
+
+.iso-line[data-tone="lo"] {
+  stroke: var(--anatomy-lo);
+}
+
+.iso-line[data-tone="faint"] {
+  stroke: var(--anatomy-faint);
+}
+
+.iso-line[data-tone="lit"] {
+  stroke: var(--anatomy-lit);
+}
+
+.iso-line[data-tone="observed"] {
+  stroke: var(--anatomy-observed-stroke);
+  stroke-width: 1.05px;
+}
+
+.iso-line[data-tone="prearrival"] {
+  stroke: var(--anatomy-prearrival-stroke);
+  stroke-width: 1.05px;
+}
+
+.iso-line[data-dotted] {
+  stroke-dasharray: 0.01 3.5;
+  stroke-width: 1px;
+}
+
+.iso-line[data-dashed] {
+  stroke-dasharray: 3 3;
+}
+
+.iso-line[data-flow] {
+  stroke-dasharray: 2 5;
+}
+
+.iso-wire-end {
+  fill: var(--anatomy-paper);
+  stroke: var(--anatomy-lo);
+  stroke-width: 0.7px;
+}
+
+.iso-wire[data-tone="hi"] .iso-wire-end {
+  stroke: var(--anatomy-hi);
+}
+
+.iso-wire[data-tone="mid"] .iso-wire-end,
+.iso-wire[data-tone="retained"] .iso-wire-end {
+  stroke: var(--anatomy-mid);
+}
+
+.iso-wire[data-tone="faint"] .iso-wire-end {
+  stroke: var(--anatomy-faint);
+}
+
+.iso-wire[data-tone="lit"] .iso-wire-end {
+  stroke: var(--anatomy-lit);
+}
+
+.iso-wire[data-tone="observed"] .iso-wire-end {
+  stroke: var(--anatomy-observed-stroke);
+}
+
+.iso-wire[data-tone="prearrival"] .iso-wire-end {
+  stroke: var(--anatomy-prearrival-stroke);
+}
+
+.iso-dots circle {
+  fill: var(--anatomy-dot);
+  stroke: none;
+  opacity: 0.32;
+}
+
+.iso-dots[data-tone="hi"] circle {
+  opacity: 0.85;
+}
+
+.iso-dots[data-tone="mid"] circle,
+.iso-dots[data-tone="retained"] circle {
+  opacity: 0.45;
+}
+
+.iso-dots[data-tone="lo"] circle {
+  opacity: 0.22;
+}
+
+.iso-dots[data-tone="faint"] circle {
+  opacity: 0.12;
+}
+
+.iso-dots[data-tone="observed"] circle {
+  fill: var(--anatomy-observed-stroke);
+  opacity: 0.9;
+}
+
+.iso-dots[data-tone="prearrival"] circle {
+  fill: var(--anatomy-prearrival-stroke);
+  opacity: 0.9;
+}
+
+.iso-face-text {
+  fill: var(--anatomy-mid);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.wm-frame-plane {
+  fill: var(--anatomy-face);
+  fill-opacity: 0.9;
+  stroke: var(--anatomy-mid);
+  stroke-width: 0.8px;
+}
+
+.wm-frame-plane--faint {
+  fill: var(--anatomy-paper);
+  fill-opacity: 0.55;
+  stroke: var(--anatomy-lo);
+  stroke-width: 0.7px;
+  stroke-dasharray: 3 3;
+}
+
+.wm-frame-plane--alert {
+  fill: var(--anatomy-face);
+  fill-opacity: 0.94;
+  stroke: var(--anatomy-hi);
+  stroke-width: 0.9px;
+}
+
+.wm-drift-wash {
+  fill: var(--anatomy-prearrival-fill);
+  stroke: var(--anatomy-prearrival-stroke);
+  stroke-width: 1px;
+}
+
+.wm-manifold-face {
+  fill: var(--surface-subtle);
+  stroke: var(--anatomy-faint);
+  stroke-width: 0.55px;
+}
+
+.wm-encoder-prism {
+  fill: var(--surface-subtle);
+  stroke: var(--anatomy-mid);
+  stroke-width: 0.8px;
+}
+
+.wm-tem-plane {
+  fill: var(--anatomy-face);
+  fill-opacity: 0.62;
+  stroke: var(--rule-strong);
+  stroke-width: 0.8px;
+}
+
+.wm-gs-blob {
+  stroke: none;
+}
+
+.wm-gs-blob--1 {
+  fill: var(--gs-blob-1);
+}
+
+.wm-gs-blob--2 {
+  fill: var(--gs-blob-2);
+}
+
+.wm-gs-blob--3 {
+  fill: var(--gs-blob-3);
+}
+
+.wm-gs-blob--4 {
+  fill: var(--gs-blob-4);
+}
+
+.wm-gs-blob--5 {
+  fill: var(--gs-blob-5);
 }
 
 .genealogy-table-wrap {
@@ -1155,6 +1435,8 @@ a {
   font-size: 0.8125rem;
   line-height: 1.55;
   color: var(--ink);
+  /* Ledger captions may carry two paragraphs; keep the blank line between them. */
+  white-space: pre-line;
 }
 
 .plate-spread[data-polarity="light"] .plate-caption {
@@ -1500,6 +1782,57 @@ a {
   color: var(--ink-muted);
 }
 
+/* Bibliography bar doubles as the disclosure toggle: the whole section bar is
+   the hit area, so the heading carries no margin of its own. */
+.apparatus-block__title--toggle {
+  margin: 0;
+}
+
+.apparatus-toggle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apparatus-toggle:hover {
+  color: var(--ink);
+}
+
+.apparatus-toggle:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.apparatus-toggle::after {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+}
+
+.apparatus-toggle[aria-expanded="true"]::after {
+  content: "−";
+}
+
+.bibliography-grid.bib-panel {
+  margin-top: 16px;
+}
+
+/* `hidden` must beat the grid display, or the panel never collapses. */
+.bib-panel[hidden] {
+  display: none;
+}
+
 .glossary-list {
   margin: 0;
   display: grid;
@@ -1718,6 +2051,7 @@ a {
 
   .archival-plates-grid,
   .stage-dual-svg,
+  .wm-anatomy-grid,
   .apparatus-grid,
   .glossary-list,
   .bibliography-grid {
@@ -1777,6 +2111,16 @@ a {
     display: none !important;
   }
 
+  /* Print always shows the full bibliography, whatever the disclosure state
+     on screen, and drops the toggle's +/- so it does not read as a control. */
+  .bib-panel[hidden] {
+    display: grid;
+  }
+
+  .apparatus-toggle::after {
+    content: none;
+  }
+
   /* Band 00 prints Cue 0 as a static 14:8 frame, never a blank canvas. */
   .band-cover--fullscreen {
     height: auto;
@@ -1812,17 +2156,9 @@ a {
     display: block !important;
   }
 
-  .world-models-interactive {
-    display: none !important;
-  }
-
-  .world-models-print-only {
-    display: block !important;
-  }
-
-  .world-models-print-only .stage-svg {
-    width: 100%;
-    height: auto;
+  .wm-anatomy-grid {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .neural-print-only .stage-svg {

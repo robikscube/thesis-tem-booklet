@@ -3,7 +3,7 @@
  *
  * The screen is the Josef Svoboda / Emil Radok 14x8 (112-cube) rectangular
  * projection wall, rebuilt natively as a React island. This module holds the
- * *data* only: the fourteen real cover plates, their per-image slicing grid, the
+ * *data* only: the fifteen real cover plates, their per-image slicing grid, the
  * size constraints per scale class, and the seeded generator that composes one
  * cue at a time. Canvas rendering, lifecycle and viewport pause logic live in
  * `components/DiapolyekranScreen.tsx`.
@@ -61,7 +61,8 @@ export type CoverImageId =
   | 'vamors'
   | 'mobot'
   | 'hilare'
-  | 'tortoiseplan';
+  | 'tortoiseplan'
+  | 'daccar';
 
 export interface CoverImageDef {
   id: CoverImageId;
@@ -81,7 +82,7 @@ export interface CoverImageDef {
 }
 
 /**
- * Fourteen cover plates. Divisions are deliberately non-uniform per image:
+ * Fifteen cover plates. Divisions are deliberately non-uniform per image:
  * MACRO plates fracture large focal subjects across many small cubes,
  * MESO plates keep a single apparatus whole, COARSE plates keep dense
  * multi-object collages and fine plans legible, and MICRO plates are shown
@@ -257,6 +258,18 @@ export const COVER_IMAGES: readonly CoverImageDef[] = [
     rationale:
       'Lowest-resolution plate (Hughes manipulator in the test tank): 3x2 whole and the smallest footprint on the screen, so its grain is never magnified across a wide field.',
   },
+  {
+    id: 'daccar',
+    filename: 'gm-dac-car-1966.jpg',
+    width: 1488,
+    height: 1831,
+    aspect: 1488 / 1831,
+    scaleClass: 'MACRO',
+    divCols: 5,
+    divRows: 7,
+    rationale:
+      'GM Research Laboratories DAC-1, 1966: the operator in profile and the line-deletion screen share one tall frame, so 5x7 keeps the light pen, wrist and CRT together.',
+  },
 ];
 
 export const COVER_IMAGE_BY_ID: Record<CoverImageId, CoverImageDef> = Object.fromEntries(
@@ -290,7 +303,7 @@ export const COVER_SIZE_RANGES: Record<CoverScaleClass, CoverSizeRange> = {
 };
 
 /** Portrait plates are forced into a tall corridor at the top of their range. */
-export const PORTRAIT_LANE_IDS: readonly CoverImageId[] = ['tortoise', 'shakey', 'urbanplan'];
+export const PORTRAIT_LANE_IDS: readonly CoverImageId[] = ['tortoise', 'shakey', 'urbanplan', 'daccar'];
 
 /** Spread plates run as continuous strips across the lower horizon band. */
 export const HORIZON_LANE_IDS: readonly CoverImageId[] = ['fetter', 'labspread'];
@@ -335,6 +348,7 @@ export const COVER_REFERENCE_WINDOWS: Record<CoverImageId, CoverReferenceWindow>
   tortoiseplan: { imgId: 'tortoiseplan', clipW: 4, clipH: 3 },
   hilare: { imgId: 'hilare', clipW: 4, clipH: 3 },
   mobot: { imgId: 'mobot', clipW: 3, clipH: 2 },
+  daccar: { imgId: 'daccar', clipW: 4, clipH: 6 },
 };
 
 /** A rectangular window of the 14 x 8 screen filled by one image. */
@@ -431,7 +445,7 @@ export function planCoverCycle(seed: number): CoverImageId[][] {
 
   // Coverage must hold for whatever the manifest declares, so the loose 3-5 draw
   // is widened (never narrowed) until the cycle has a seat for every plate. With
-  // ten or fourteen plates the draw already provides enough seats and this is a
+  // ten or fifteen plates the draw already provides enough seats and this is a
   // no-op; it exists so adding plates can never quietly starve one of them.
   let seats = distinctTargets.reduce((total, n) => total + n, 0);
   while (seats < COVER_IMAGES.length) {

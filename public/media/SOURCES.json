@@ -1,6 +1,6 @@
 [
   {
-    "file": "01-31/01_haralambidou_deja_vu_2009.png",
+    "file": "01-36/36_haralambidou_deja_vu_2009.png",
     "author": "Penelope Haralambidou",
     "year": "2009",
     "title": "Déjà vu: Restaging Resnais's Last Year at Marienbad (Projected Paper Model)",
@@ -13,7 +13,7 @@
     "bytes": 548632
   },
   {
-    "file": "01-32/02_resnais_marienbad_garden_1961.png",
+    "file": "01-37/37_resnais_marienbad_garden_1961.png",
     "author": "Alain Resnais (screenplay: Alain Robbe-Grillet)",
     "year": "1961",
     "title": "L'Année dernière à Marienbad — Garden Shadows Film Still",
@@ -26,7 +26,7 @@
     "bytes": 477254
   },
   {
-    "file": "library/03_hillier_house3_fig6_1987.png",
+    "file": "library/32_hillier_house3_fig6_1987.png",
     "author": "Bill Hillier, Julienne Hanson & H. Graham",
     "year": "1987",
     "title": "Ideas Are in Things: Ferme du Manet, House 3 (Plan & Justified Graph, Fig. 6)",
@@ -39,7 +39,59 @@
     "bytes": 150630
   },
   {
-    "file": "01-04/04_walter_tortoise_1950.jpg",
+    "file": "01-02/02_bosse_perspecteurs_1648.png",
+    "author": "Abraham Bosse",
+    "year": "1648",
+    "title": "Les Perspecteurs - perspective demonstrated by rays from eye to object",
+    "credit": "Plate from Bosse, Maniere universelle de M. Desargues (1648), Public Domain; supplied by the author (cleaner reproduction)",
+    "source_url": "",
+    "source_page": "User-supplied reproduction, delivered as tumblr_nx141uNl1i1qzx36ho1_1280.jpg",
+    "era": "1600-1899",
+    "width": 780,
+    "height": 1213,
+    "bytes": 430199
+  },
+  {
+    "file": "01-03/03_mach_view_from_left_eye_1886.png",
+    "author": "Ernst Mach",
+    "year": "1886",
+    "title": "View from the Left Eye (self-portrait of the visual field)",
+    "credit": "From Beitrage zur Analyse der Empfindungen (1886), Public Domain; supplied by the author",
+    "source_url": "",
+    "source_page": "User-supplied archival scan (1886 woodcut)",
+    "era": "1600-1899",
+    "width": 563,
+    "height": 640,
+    "bytes": 301334
+  },
+  {
+    "file": "01-05/05_suh_translucent_corridor.png",
+    "author": "Do Ho Suh",
+    "year": "2011",
+    "title": "Translucent fabric corridor (installation view)",
+    "credit": "Installation by Do Ho Suh; reproduced for research and teaching, supplied by the author",
+    "source_url": "",
+    "source_page": "User-supplied photograph",
+    "era": "2000-2026",
+    "width": 1260,
+    "height": 840,
+    "bytes": 1190337
+  },
+  {
+    "file": "01-04/04_whiteread_ghost_1990.jpg",
+    "author": "Rachel Whiteread",
+    "year": "1990",
+    "title": "Ghost - plaster cast of a room, contact sheet",
+    "credit": "Rachel Whiteread, Ghost (1990); reproduced for research and teaching, supplied by the author",
+    "source_url": "",
+    "source_page": "User-supplied contact sheet",
+    "era": "1600-1899",
+    "width": 2147,
+    "height": 1953,
+    "bytes": 509984
+  },
+  {
+    "file": "01-06/06_walter_tortoise_1950.jpg",
     "author": "W. Grey Walter (photo: Ank Kumar)",
     "year": "1950",
     "title": "Machina speculatrix (Cybernetic Tortoise)",
@@ -52,7 +104,7 @@
     "bytes": 284642
   },
   {
-    "file": "01-06/05_rosenblatt_perceptron_1958.png",
+    "file": "01-08/08_rosenblatt_perceptron_1958.png",
     "author": "Frank Rosenblatt / Cornell Aeronautical Laboratory",
     "year": "1958–1960",
     "title": "Mark I Perceptron Operator's Manual, Figure 2",
@@ -65,7 +117,7 @@
     "bytes": 480994
   },
   {
-    "file": "01-06/05a_rosenblatt_brain_perceptron_1958.jpg",
+    "file": "01-08/08a_rosenblatt_brain_perceptron_1958.jpg",
     "author": "Frank Rosenblatt",
     "year": "1958",
     "title": "Organization of a Biological Brain and Organization of a Perceptron (Figs. 1-2)",
@@ -78,7 +130,7 @@
     "bytes": 179857
   },
   {
-    "file": "01-06/05b_rosenblatt_wiring_1959.jpg",
+    "file": "01-08/08b_rosenblatt_wiring_1959.jpg",
     "author": "Frank Rosenblatt / Cornell Aeronautical Laboratory",
     "year": "c. 1959",
     "title": "Rosenblatt Wiring the Mark I Perceptron Connection Field",
@@ -91,7 +143,7 @@
     "bytes": 137308
   },
   {
-    "file": "01-07/06_lynch_boston_image_1960.png",
+    "file": "01-20/20_lynch_boston_image_1960.png",
     "author": "Kevin Lynch",
     "year": "1960",
     "title": "The Image of the City — Boston Verbal & Sketch Cognitive Maps (Figs. 35–36)",
@@ -104,7 +156,7 @@
     "bytes": 510854
   },
   {
-    "file": "01-08/07_cullen_serial_vision_1961.png",
+    "file": "01-21/21_cullen_serial_vision_1961.png",
     "author": "Gordon Cullen",
     "year": "1961",
     "title": "Serial Vision sequence, Townscape",
@@ -117,7 +169,7 @@
     "bytes": 1566971
   },
   {
-    "file": "01-08/07a_beast_apl_1961.jpg",
+    "file": "01-09/09_beast_apl_1961.jpg",
     "author": "Johns Hopkins University Applied Physics Laboratory",
     "year": "1961-1965",
     "title": "The Beast Mobile Automaton, Mod I and Mod II",
@@ -130,7 +182,7 @@
     "bytes": 301793
   },
   {
-    "file": "01-09/08_sutherland_sketchpad_1963.jpg",
+    "file": "01-22/22_sutherland_sketchpad_1963.jpg",
     "author": "Ivan E. Sutherland",
     "year": "1963",
     "title": "Sketchpad: A Man-Machine Graphical Communication System (Fig. 1.2)",
@@ -143,7 +195,7 @@
     "bytes": 151849
   },
   {
-    "file": "01-10/09_riley_optical_1967.jpg",
+    "file": "01-23/23_riley_optical_1967.jpg",
     "author": "Bridget Riley (Tate Britain installation)",
     "year": "1963–1968",
     "title": "Optical wave-interference painting (Late Morning)",
@@ -156,7 +208,7 @@
     "bytes": 206172
   },
   {
-    "file": "01-11/11_halprin_motation_1965.png",
+    "file": "01-24/24_halprin_motation_1965.png",
     "author": "Lawrence Halprin (HALS CO-1)",
     "year": "1965 / HALS",
     "title": "Motation Study: Circulation, Spatial Edges and Visual Boundaries",
@@ -169,7 +221,7 @@
     "bytes": 253232
   },
   {
-    "file": "01-14/12_shakey_robot_1969.jpg",
+    "file": "01-12/12_shakey_robot_1969.jpg",
     "author": "SRI International (Nilsson, Hart, Raphael, Fikes)",
     "year": "1966–1972",
     "title": "Shakey the Robot (A* & STRIPS symbolic planner)",
@@ -182,7 +234,7 @@
     "bytes": 468412
   },
   {
-    "file": "01-18/13_okeefe_place_cells_1971.png",
+    "file": "01-34/34_okeefe_place_cells_1971.png",
     "author": "J. O'Keefe & J. Dostrovsky (spiking field illustration)",
     "year": "1971",
     "title": "Hippocampal Place Cell Spatial Firing Map",
@@ -195,7 +247,7 @@
     "bytes": 90715
   },
   {
-    "file": "01-21/14_tschumi_manhattan_transcripts_1978.jpg",
+    "file": "01-29/29_tschumi_manhattan_transcripts_1978.jpg",
     "author": "Bernard Tschumi",
     "year": "1976–1981",
     "title": "The Manhattan Transcripts: Event, Movement, Space",
@@ -208,7 +260,7 @@
     "bytes": 62239
   },
   {
-    "file": "01-20/15_evans_villa_madama_1978.png",
+    "file": "01-28/28_evans_villa_madama_1978.png",
     "author": "Robin Evans",
     "year": "1978",
     "title": "Figures, Doors and Passages — Matrix of Connected Rooms (Villa Madama)",
@@ -221,7 +273,7 @@
     "bytes": 267592
   },
   {
-    "file": "01-23/15b_benedikt_isovist_spacetime_1979.png",
+    "file": "01-30/30_benedikt_isovist_spacetime_1979.png",
     "author": "Michael L. Benedikt",
     "year": "1979",
     "title": "To Take Hold of Space — Point-Source Isovist Model & Minkowski Space-Time Stack (Figs. 9–10)",
@@ -234,20 +286,7 @@
     "bytes": 2168229
   },
   {
-    "file": "01-22/16_kluver_form_constants_1979.jpg",
-    "author": "Heinrich Klüver / Ermentrout & Cowan cortical form constants",
-    "year": "1928 / 1979",
-    "title": "Klüver Form Constants (tunnel, spiral, honeycomb, cobweb)",
-    "credit": "Wikimedia Commons",
-    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Kl%C3%BCver%27s_Form_Constants.jpg/1280px-Kl%C3%BCver%27s_Form_Constants.jpg",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Kl%C3%BCver%27s_Form_Constants.jpg",
-    "era": "1970–1999",
-    "width": 1280,
-    "height": 1280,
-    "bytes": 232526
-  },
-  {
-    "file": "01-24/17_moravec_stanford_cart_1979.jpg",
+    "file": "01-12/12b_moravec_stanford_cart_1979.jpg",
     "author": "Hans Moravec (Stanford AI Lab)",
     "year": "1979",
     "title": "The Stanford Cart (stereo-vision mobile rover)",
@@ -260,7 +299,7 @@
     "bytes": 310391
   },
   {
-    "file": "01-24/17a_hilare_1979.jpg",
+    "file": "01-12/12a_hilare_1979.jpg",
     "author": "LAAS-CNRS (photo: Rama)",
     "year": "1977-1979",
     "title": "HILARE-1 Mobile Robot, LAAS-CNRS",
@@ -273,20 +312,20 @@
     "bytes": 295006
   },
   {
-    "file": "library/18_space_syntax_integration_1984.png",
-    "author": "Space Syntax axial integration method (Hillier & Hanson)",
-    "year": "1984",
-    "title": "Space Syntax Global Axial Integration Map",
-    "credit": "Wikimedia Commons (Public Domain)",
-    "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Space_syntax_-_Global_Integration_-_Brasilia.png",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Space_syntax_-_Global_Integration_-_Brasilia.png",
-    "era": "1970–1999",
-    "width": 856,
-    "height": 932,
-    "bytes": 118203
+    "file": "library/31_hillier_configurations_1996.png",
+    "author": "Bill Hillier",
+    "year": "1996",
+    "title": "Space is the Machine - Three Configurations and Their Justified Graphs",
+    "credit": "Bill Hillier, Space is the Machine (1996); supplied by the author",
+    "source_url": "",
+    "source_page": "User-supplied scan",
+    "era": "1970-1999",
+    "width": 564,
+    "height": 716,
+    "bytes": 30469
   },
   {
-    "file": "01-27/19_elfes_occupancy_grid_1989.png",
+    "file": "01-33/33_elfes_occupancy_grid_1989.png",
     "author": "Alberto Elfes",
     "year": "1989",
     "title": "Using Occupancy Grids — 2D Sonar Occupancy Map & Probability Surface (Figs. 9–10)",
@@ -299,7 +338,7 @@
     "bytes": 41090
   },
   {
-    "file": "01-29/20_turner_vga_isovist_2001.png",
+    "file": "01-35/35_turner_vga_isovist_2001.png",
     "author": "M. L. Benedikt (1979) / A. Turner et al. (2001)",
     "year": "1979 / 2001",
     "title": "Isovist Visibility Polygon across Occluding Walls",
@@ -312,20 +351,7 @@
     "bytes": 37652
   },
   {
-    "file": "01-30/21_moser_grid_cells_2005.png",
-    "author": "Hafting, Fyhn, Molden, Moser & Moser",
-    "year": "2005",
-    "title": "Hippocampal Place Cells and Medial Entorhinal Grid Cell Lattice",
-    "credit": "Wikimedia Commons (CC BY 4.0)",
-    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Place_cell_in_the_hippocampus_and_grid_cell_in_the_medial_entorhinal_cortex_of_the_rodent_brain.png/1280px-Place_cell_in_the_hippocampus_and_grid_cell_in_the_medial_entorhinal_cortex_of_the_rodent_brain.png",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Place_cell_in_the_hippocampus_and_grid_cell_in_the_medial_entorhinal_cortex_of_the_rodent_brain.png",
-    "era": "2000–2019",
-    "width": 1280,
-    "height": 480,
-    "bytes": 364081
-  },
-  {
-    "file": "01-36/22_farocki_parallel_iv_2014.jpg",
+    "file": "01-41/41_farocki_parallel_iv_2014.jpg",
     "author": "Harun Farocki",
     "year": "2012–2014",
     "title": "Parallel I–IV (Game-World Boundary & Navigation Logic)",
@@ -338,7 +364,7 @@
     "bytes": 90226
   },
   {
-    "file": "01-35/23_lemercier_edges_2013.jpg",
+    "file": "01-40/40_lemercier_edges_2013.jpg",
     "author": "Joanie Lemercier",
     "year": "2013–ongoing",
     "title": "Edges (Minimalist Architectural Light Projection)",
@@ -351,7 +377,7 @@
     "bytes": 161259
   },
   {
-    "file": "01-38/24_young_city_cant_see_2016.jpg",
+    "file": "01-42/42_young_city_cant_see_2016.jpg",
     "author": "Liam Young & Tim Maughan",
     "year": "2016",
     "title": "Where the City Can't See (LiDAR Point-Cloud Film)",
@@ -364,7 +390,7 @@
     "bytes": 845465
   },
   {
-    "file": "01-39/25_bridle_autonomous_trap_2017.jpg",
+    "file": "01-43/43_bridle_autonomous_trap_2017.jpg",
     "author": "James Bridle",
     "year": "2017",
     "title": "Autonomous Trap 001 (Machine-Vision Boundary Experiment)",
@@ -377,20 +403,7 @@
     "bytes": 165343
   },
   {
-    "file": "01-40/25b_correll_vsups_2018.png",
-    "author": "Michael Correll, Dominik Moritz & Jeffrey Heer",
-    "year": "2018",
-    "title": "Value-Suppressing Uncertainty Palettes (VSUPs) Compressing Hue at High Entropy",
-    "credit": "ACM CHI 2018",
-    "source_url": "https://www.domoritz.de/papers/2018-VSUPs-CHI.pdf",
-    "source_page": "https://www.domoritz.de/papers/2018-VSUPs-CHI.pdf",
-    "era": "2000–2019",
-    "width": 1433,
-    "height": 505,
-    "bytes": 97393
-  },
-  {
-    "file": "01-41/26_ha_schmidhuber_world_models_2018.jpg",
+    "file": "01-44/44_ha_schmidhuber_world_models_2018.jpg",
     "author": "David Ha & Jürgen Schmidhuber",
     "year": "2018",
     "title": "World Models: Latent Dynamics (V–M–C Architecture)",
@@ -403,7 +416,7 @@
     "bytes": 83290
   },
   {
-    "file": "library/27_whittington_tem_2020.png",
+    "file": "library/45_whittington_tem_2020.png",
     "author": "J. C. R. Whittington et al.",
     "year": "2020 / 2022",
     "title": "Tolman–Eichenbaum Machine (Factorized g, x, and Hebbian Memory M)",
@@ -416,7 +429,7 @@
     "bytes": 825296
   },
   {
-    "file": "01-44/28_george_cscg_2021.jpg",
+    "file": "01-47/47_george_cscg_2021.jpg",
     "author": "Dileep George et al.",
     "year": "2021",
     "title": "Clone-Structured Cognitive Graphs (CSCG) Disambiguating Aliased Rooms",
@@ -429,7 +442,7 @@
     "bytes": 165691
   },
   {
-    "file": "01-45/29_gornet_predictive_coding_2024.png",
+    "file": "01-48/48_gornet_predictive_coding_2024.png",
     "author": "James A. Gornet & Matt Thomson",
     "year": "2024",
     "title": "Visual Predictive Coding in Repeated-Room Environments",
@@ -442,7 +455,7 @@
     "bytes": 1240771
   },
   {
-    "file": "01-47/30_worldlabs_marble_2025.jpg",
+    "file": "01-50/50_worldlabs_marble_2025.jpg",
     "author": "World Labs",
     "year": "2025",
     "title": "Marble: Multimodal Persistent 3D World Generation",
@@ -455,7 +468,7 @@
     "bytes": 142226
   },
   {
-    "file": "01-46/30b_deepmind_genie2_2024.jpg",
+    "file": "01-49/49_deepmind_genie2_2024.jpg",
     "author": "Google DeepMind",
     "year": "2024",
     "title": "Genie 2: Large-Scale Foundation World Model",
@@ -468,7 +481,7 @@
     "bytes": 1127455
   },
   {
-    "file": "01-48/31_garcin_persist_2026.png",
+    "file": "01-51/51_garcin_persist_2026.png",
     "author": "S. Garcin et al.",
     "year": "2026",
     "title": "PERSIST: Persistent 3D Voxel World State vs. Pixel Histories",
@@ -481,7 +494,7 @@
     "bytes": 765242
   },
   {
-    "file": "01-49/32_lin_isovist_wm_2026.png",
+    "file": "01-52/52_lin_isovist_wm_2026.png",
     "author": "X. Lin, S. Law, N. Chen, K. Li & T. Yang",
     "year": "2026",
     "title": "A 3D Isovist World Model: Spherical Visibility-Depth Prediction",
@@ -494,7 +507,7 @@
     "bytes": 1901063
   },
   {
-    "file": "01-15/36_minsky_papert_connectedness_1969.png",
+    "file": "01-13/13_minsky_papert_connectedness_1969.png",
     "author": "Marvin Minsky & Seymour A. Papert",
     "year": "1969 / 1988",
     "title": "Connectedness Predicate (Spirals & Figure-Ground Grid)",
@@ -507,7 +520,7 @@
     "bytes": 132078
   },
   {
-    "file": "01-19/37_utah_teapot_wireframe_1975.png",
+    "file": "01-27/27_utah_teapot_wireframe_1975.png",
     "author": "Martin Newell / Wikimedia Commons",
     "year": "1975 / 2006",
     "title": "The Utah Teapot (Constructed Absence & Canonical 3D Model Object)",
@@ -520,7 +533,7 @@
     "bytes": 474733
   },
   {
-    "file": "01-33/38_sheng_virtual_heliodon_2009.png",
+    "file": "01-38/38_sheng_virtual_heliodon_2009.png",
     "author": "Yu Sheng, Theodore C. Yapo, Christopher Young & Barbara Cutler",
     "year": "2009",
     "title": "Virtual Heliodon: Spatially Augmented Reality over Architectural Scale Models",
@@ -533,7 +546,7 @@
     "bytes": 617888
   },
   {
-    "file": "01-01/39_rubin_vase_figure_ground.png",
+    "file": "01-01/01_rubin_vase_figure_ground.png",
     "author": "Edgar Rubin (concept) / Wikimedia Commons",
     "year": "1915 / 2016",
     "title": "Rubin's Vase: Reversible Figure-Ground Organization",
@@ -546,7 +559,7 @@
     "bytes": 255860
   },
   {
-    "file": "01-34/42_maceachren_uncertainty_semiotics_2012.png",
+    "file": "01-39/39_maceachren_uncertainty_semiotics_2012.png",
     "author": "Alan M. MacEachren et al.",
     "year": "2012",
     "title": "Visual Semiotics & Uncertainty Visualization: Fuzziness/Blur Map Trials",
@@ -559,33 +572,20 @@
     "bytes": 122133
   },
   {
-    "file": "01-37/43_hullman_hops_2015.png",
-    "author": "Jessica Hullman, Paul Resnick & Eytan Adar",
-    "year": "2015",
-    "title": "Hypothetical Outcome Plots (HOPs) vs. Static Error Bars and Violin Plots",
-    "credit": "PLOS ONE 10(11) (CC BY 4.0)",
-    "source_url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0142444.g002",
-    "source_page": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0142444",
-    "era": "Phenomenology II",
-    "width": 3083,
-    "height": 1237,
-    "bytes": 135857
+    "file": "01-33/33a_elfes_view_network_1989.jpg",
+    "author": "Alberto Elfes",
+    "year": "1989",
+    "title": "Using Occupancy Grids for Mobile Robot Perception and Navigation - Robot View Network, Robot Path & Global Map",
+    "credit": "IEEE Computer 22(6) / CMU Archive PDF; supplied by the author",
+    "source_url": "https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated4/elfes_occup_grids.pdf",
+    "source_page": "https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated4/elfes_occup_grids.pdf",
+    "era": "1970-1999",
+    "width": 846,
+    "height": 1026,
+    "bytes": 98729
   },
   {
-    "file": "01-28/44_gray_scott_reaction_diffusion_1993.jpg",
-    "author": "Wikimedia Commons (after John E. Pearson, 1993)",
-    "year": "1993 / 2007",
-    "title": "Gray-Scott Reaction-Diffusion Pattern (Turing Instability Substrate)",
-    "credit": "Wikimedia Commons (CC BY 2.0)",
-    "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Gray-Scott_Lotus_%282125994225%29.jpg",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Gray-Scott_Lotus_(2125994225).jpg",
-    "era": "Phenomenology II",
-    "width": 400,
-    "height": 400,
-    "bytes": 73514
-  },
-  {
-    "file": "library/45_geirhos_shortcut_learning_2020.png",
+    "file": "library/46_geirhos_shortcut_learning_2020.png",
     "author": "Robert Geirhos et al.",
     "year": "2020",
     "title": "Shortcut Learning in Deep Neural Networks (Fig. 1: Surface Cues vs. Intended Solution)",
@@ -598,7 +598,7 @@
     "bytes": 308045
   },
   {
-    "file": "01-16/46_negroponte_urban5_interface_1969.gif",
+    "file": "01-25/25_negroponte_urban5_interface_1969.gif",
     "author": "Nicholas Negroponte / Architecture Machine Group (MIT)",
     "year": "1967–1969",
     "title": "URBAN5 Interactive Cube-Grid Elevation & Command Menu (ADD CUBE / SPEAK_)",
@@ -611,7 +611,7 @@
     "bytes": 222025
   },
   {
-    "file": "01-17/47_negroponte_urban5_walkthrough_1970.jpg",
+    "file": "01-26/26_negroponte_urban5_walkthrough_1970.jpg",
     "author": "Nicholas Negroponte & Ted Turano / Architecture Machine Group (MIT)",
     "year": "1970",
     "title": "URBAN5 16mm Movie Sequential Wireframe Perspective Frames",
@@ -624,7 +624,7 @@
     "bytes": 483148
   },
   {
-    "file": "01-04/04a_walter_tortoise_film_1949.jpg",
+    "file": "01-06/06a_walter_tortoise_film_1949.jpg",
     "author": "W. Grey Walter (film); skitterbot archive",
     "year": "1949",
     "title": "Grey Walter's Tortoises, YouTube Poster Frame",
@@ -637,7 +637,7 @@
     "bytes": 12910
   },
   {
-    "file": "01-05/48_walter_tortoise_chassis_1950.webp",
+    "file": "01-07/07_walter_tortoise_chassis_1950.webp",
     "author": "W. Grey Walter",
     "year": "1950",
     "title": "Machina speculatrix Tortoise Transparent Shell and Analog Chassis",
@@ -650,7 +650,7 @@
     "bytes": 36580
   },
   {
-    "file": "01-12/49_shakey_sri_lab_blocks_1969.jpg",
+    "file": "01-10/10_shakey_sri_lab_blocks_1969.jpg",
     "author": "Stanford Research Institute Artificial Intelligence Center",
     "year": "1966–1972",
     "title": "Shakey the Robot in SRI Laboratory Block Room",
@@ -663,7 +663,7 @@
     "bytes": 62867
   },
   {
-    "file": "01-12/49a_lunar_vehicle_film_1966.jpg",
+    "file": "01-10/10a_lunar_vehicle_film_1966.jpg",
     "author": "Stanford University Mechanical Engineering Design Division",
     "year": "1966",
     "title": "Lunar Vehicle Remote Control, YouTube Poster Frame",
@@ -676,7 +676,7 @@
     "bytes": 25524
   },
   {
-    "file": "01-13/50_shakey_vision_pipeline_1969.jpg",
+    "file": "01-11/11_shakey_vision_pipeline_1969.jpg",
     "author": "Stanford Research Institute Artificial Intelligence Center",
     "year": "1969",
     "title": "Shakey the Robot Four-Stage Vision-to-Polygon Pipeline",

@@ -54,7 +54,7 @@ src/
   scripts/             Scroll controller, archive plate viewer
   styles/              tokens.css (all colour) and layout.css (all layout)
 public/
-  media/01-01…01-49/   Archival plates used by exactly one Genealogy plate
+  media/01-01…01-57/   Archival plates used by exactly one Genealogy plate
   media/03-02/         House 3 projection frames used by plate 03.02 alone
   media/03-11…03-15/   One SVG per neural plate
   media/library/       Shared files referenced by several plates (4 archival + 2 posters)
@@ -71,20 +71,21 @@ anchor convention used elsewhere in the site. Three rules keep the tree honest:
 
 1. **Single-use material is owned by its plate.** An archival image that only one
    Genealogy plate shows is filed under that plate ID:
-   `media/01-04/04_walter_tortoise_1950.jpg`.
-   A **sub-plate** (`01.06a`, `01.06b`) is a later second view of an item that already
+   `media/01-06/06_walter_tortoise_1950.jpg` — the file's leading number is its plate
+   number (`01.06`).
+   A **sub-plate** (`01.06a`, `01.08b`) is a later second view of an item that already
    holds a number; it files in the parent's folder (`media/01-06/`) rather than a
    folder of its own, so adding it cannot renumber any plate that follows.
 2. **Shared material lives in the common library.** If more than one plate needs
    a file, its origin moves to `media/library/` and *every* plate points there —
    no copies, and no plate reaching into another plate's folder. Today that is
    four archival plates reused as Band 03 thumbnails
-   (`18_space_syntax_integration_1984.png`, `03_hillier_house3_fig6_1987.png`,
-   `27_whittington_tem_2020.png`, `45_geirhos_shortcut_learning_2020.png`) and
+   (`33_space_syntax_integration_1984.png`, `34_hillier_house3_fig6_1987.png`,
+   `50_whittington_tem_2020.png`, `51_geirhos_shortcut_learning_2020.png`) and
    the two projection frames `03.02` shares with `03.01` and `03.10`
    (`seq_v1_poster.png`, `seq_v3_poster.png`). A plate can gain or lose a
    consumer without any file moving.
-3. **One documented exception.** The fourteen Band 00 cover plates are unnumbered
+3. **One documented exception.** The fifteen Band 00 cover plates are unnumbered
    projection material (they have no `BB.NN` plate ID), so they stay in
    `public/media/cover/` and are addressed through `coverImageSrc()` in
    `src/data/coverScreen.ts`.
@@ -96,7 +97,7 @@ because a coarse scan or a labelled diagram loses its subject as soon as it is
 cut into thinner slices.
 
 `SOURCES.json` sits at the media root instead of inside a plate folder because it
-attributes all 49 archival files at once; its `file` fields are paths relative to
+attributes every archived plate at once; its `file` fields are paths relative to
 `public/media/`.
 
 `npm run check:media` enforces the layout and the rules above:
@@ -120,7 +121,7 @@ Pages workflow — fails on a broken reference just as `npm run build` does.
   in `src/content.config.ts` validates the specimen ledger and archival plates.
 - Add or edit a Band 03 plate in `src/content/plates/*.mdx`; captions are capped at 80 words.
 - Images live under `public/media/{plate-id}/` (or `public/media/library/` when several
-  plates share them) and are referenced from frontmatter as `media/01-04/<file>`;
+  plates share them) and are referenced from frontmatter as `media/01-06/<file>`;
   `withBase()` rewrites them for whichever `base` the site is
   deployed under.
 - Click any archival photograph to bring the whole, uncropped plate forward; press `Esc`

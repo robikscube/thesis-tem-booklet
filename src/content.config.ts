@@ -8,15 +8,22 @@ const genealogy = defineCollection({
   loader: glob({ pattern: '*.mdx', base: './src/content/genealogy' }),
   schema: z.object({
     order: z.number().int().min(0),
-    periodId: z.string().regex(/^01\.(?:0|[A-F])$/),
-    letter: z.enum(['0', 'A', 'B', 'C', 'D', 'E', 'F']),
-    dateSpan: z.string().min(1),
+    // Period ids are sequential ("01.0", "02.0") and the older lettered periods
+    // ("01.A" … "01.F") still validate while the genealogy is being renumbered.
+    periodId: z.string().regex(/^\d{2}\.(?:\d|[A-F])$/),
+    letter: z.string().max(1).default(''),
     title: z.string().min(1),
+    // A withdrawn period stays authored and catalogued but is not mounted in
+    // Band 01; its plate numbers keep their place so nothing renumbers.
+    hidden: z.boolean().default(false),
+    // The four-field specimen ledger, read as two opposed pairs:
+    // what the apparatus lets in / what it keeps, and what it does with that
+    // state / what it cannot admit. One agent per period, so periods compare.
     specimen: z.object({
-      sensed: z.string().min(1),
-      persists: z.string().min(1),
-      action: z.string().min(1),
-      excluded: z.string().min(1),
+      admits: z.string().min(1),
+      retains: z.string().min(1),
+      operates: z.string().min(1),
+      refuses: z.string().min(1),
     }),
     citations: z.array(z.string()).default([]),
     interactivePlate: z
@@ -27,9 +34,11 @@ const genealogy = defineCollection({
         category: z.string().min(1),
         epistemicState: z.enum(['Observed', 'Retained', 'Inferred', 'Unknown']),
         theme: z.enum(['dark', 'light']).default('dark'),
+        // The genealogy's interactive plate carries an essay-length ledger
+        // note, so it gets its own (larger) ceiling; Band 03 spreads stay at 80.
         caption: z.string().refine(
-          (val) => wordCount(val) <= 80,
-          'Plate caption must be <= 80 words per STYLE_GUIDE.md',
+          (val) => wordCount(val) <= 240,
+          'Interactive plate caption must be <= 240 words',
         ),
         citations: z.array(z.string()).default([]),
         crossLinks: z
@@ -78,7 +87,9 @@ const genealogy = defineCollection({
         z.object({
           // `01.06a` is a sub-plate: a second view of an archival item that already
           // holds a number, so adding it never renumbers the plates that follow.
-          id: z.string().regex(/^01\.\d{2}[a-z]?$/),
+          // The prefix follows the period's own numbering (`02.01` for period 02.0),
+          // matching how `periodId` above accepts any two-digit era.
+          id: z.string().regex(/^\d{2}\.\d{2}[a-z]?$/),
           src: z.string().min(1),
           alt: z.string().min(1),
           captionTitle: z.string().min(1),

@@ -2,13 +2,12 @@
 order: 0
 periodId: "01.0"
 letter: "0"
-dateSpan: "2018–2026"
-title: "World Models · How Machines Hold Space"
+title: "I: How Machines Develop Internal World Views"
 specimen:
-  sensed: "Egocentric video frames, RGB-D point clouds, encoded latent views, or discrete room tokens"
-  persists: "Short pixel history (Video), rigid metric splats (3DGS), opaque latents (JEPA), or factorized relational bindings (TEM)"
-  action: "Camera or walker motion conditioning next-frame rollout, 3D reprojection, latent jump, or g_t transition"
-  excluded: "Equating photorealism with spatial understanding; conflating metric, graph, and lived depth; autonomous planning"
+  admits: "Egocentric video frames, RGB-D point clouds, encoded latent views, or discrete room tokens"
+  retains: "Short pixel history (Video), rigid metric splats (3DGS), opaque latents (JEPA), or factorized relational bindings (TEM)"
+  operates: "Roll the next frame forward under camera or walker motion, reproject a 3D scene, jump between latents, advance g_t"
+  refuses: "Photorealism as evidence of spatial understanding; one depth for metric, graph and lived space; autonomous planning"
 citations:
   - "craik-1943"
   - "ha-schmidhuber-2018"
@@ -43,64 +42,25 @@ citations:
 interactivePlate:
   id: "01.00"
   component: "WorldModelsFourWayPlate"
-  title: "Three Ways to Hold a Room"
+  title: "Four Ways to Make Sense of a Space"
   category: "World Models"
   epistemicState: "Inferred"
   theme: "light"
-  caption: "Four paradigms traverse one 4-room loop, leave Room A behind walls, and return through an untraversed second doorway. Video Generative drifts; 3D Gaussian Splatting holds geometry without relational links; JEPA jumps through opaque latents. TEM separates slow structural transitions (g_t) from fast room bindings (M_t), projecting a blurred pre-arrival recall before snapping sharp on entry."
-  citations:
-    - "bruce-genie2-2024"
-    - "world-labs-marble-2025"
-    - "li-taxonomy-2026"
-    - "lecun-2022"
-    - "whittington-tem-2020"
-  crossLinks:
-    - targetId: "period-01-A"
-      label: "01.A Phenomenology"
-    - targetId: "period-01-E"
-      label: "01.E World Models"
-    - targetId: "plate-03-04"
-      label: "03.04 TEM Network"
-    - targetId: "plate-03-05"
-      label: "03.05 House 3 Replay"
-  provenance: "Procedural four-panel comparison · shared 14s loop clock · untraversed return-threshold test"
-continuationMeta:
-  label: "01.0 · Diagnostic Matrix"
-  title: "Four Bets on Spatial Persistence"
-  crossLinks:
-    - targetId: "plate-01-00"
-      label: "↑ 01.00 Three Ways"
-    - targetId: "period-01-A"
-      label: "↓ 01.A Phenomenology"
-    - targetId: "period-01-E"
-      label: "→ 01.E Factorized Memory"
-table:
-  caption: "Comparative diagnostic matrix across contemporary world-model paradigms and TEM."
-  headers:
-    - "Paradigm"
-    - "Representative Systems"
-    - "What Persists Beyond View?"
-    - "Failure Mode"
-    - "Depth Register"
-    - "Thesis Role"
-  rows:
-    - ["Video Generative", "Genie 1–3, GameNGen, WorldMem, Wu et al. (2025)", "Short frame-context window or retrieved keyframe buffer.", "Context drift: unseen walls shift and doorways relocate upon return.", "Optical illusion (2D pixel shading)", "Foil: visual continuity without structural memory."]
-    - ["3D Gaussian Splatting / Explicit 3D", "NeRF, 3DGS, OccWorld, Marble, PERSIST", "Static or voxelized Cartesian geometry locked to world coordinates.", "Static shell: millimeter fidelity with zero traversable edge or pre-arrival expectation.", "Metric / optical depth (Euclidean range)", "Foil: geometric consistency without relational persistence."]
-    - ["JEPA (Latent Prediction)", "LeCun (2022), V-JEPA 2, 4DGS-JEPA, BeliefGraph-JEPA", "Action-conditioned latent trajectory discarding surface pixels.", "Opaque state: dynamically accurate jumps that remain architecturally illegible.", "Latent manifold (non-metric, non-planimetric)", "Bridge: predicts across motion, lacks inspectable room bindings."]
-    - ["TEM (The Third Map)", "Whittington et al. (2020 Cell), House 3 & 96-plan pilot", "Slow transition grammar g_t separated from fast episodic bindings M_t.", "Bounded discrete scope: no autonomous planning, no unseen-room inference.", "Graph / relational depth (distinct from metric & lived depth)", "Core apparatus: tests relational persistence before arrival across untraversed edges."]
-tableNote: "Recent empirical counterchecks confirm this split: the *SPACE* benchmark [@ramakrishnan-space-2024|Ramakrishnan et al. 2024] and [@motamed-2025|Motamed et al. 2025] find that video generators reproduce surface optics without learning physical or spatial rules, while *PERSIST* [@garcin-persist-2026|Garcin et al. 2026] and the *3D Isovist World Model* [@lin-isovist-2026|Lin et al. 2026] explicitly separate persistent spatial state from rendered view."
-bridgeTitle: "From Relational Prediction to Phenomenology"
-bridgeParagraphs:
-  - "Once you set aside both pixel illusion (video rollout) and frozen coordinates (Gaussian splatting) in favor of relational prediction (JEPA and TEM), you run directly into a question that machine-learning benchmarks cannot settle on their own: *if a room is neither its surface image nor its Euclidean shell, what makes an enclosed space recognizable as itself, and how much can change before it becomes another?*"
-  - "That is why this archive turns immediately to philosophy and architectural theory before returning to neural models. To keep metric depth (LiDAR, 3DGS), graph depth (access hops), and lived depth (bodily orientation) strictly apart, the next section opens with Descartes’s melting wax [@descartes-1641|1641], Husserl’s partial profiles and *eidetic variation* [@husserl-1907|1907], Heidegger’s enclosed void [@heidegger-1950|1950–1969], and Merleau-Ponty’s lived depth [@merleau-ponty-1945|1945]."
-bridgeNext:
-  targetId: "period-01-A"
-  label: "Continue to 01.A · Phenomenology I"
+  caption: |
+    Video models predict frame by frame, using their previous outputs directly as inputs in a pixel RGB autoencoder, until anything left out of view and out of cache begins to drift. 3D geometry models usually generate Gaussian splats to lock the geometric volume and ambiance of a space in place, without knowing how different spaces connect and interact. JEPA compresses the contents of a view into semantic embeddings on an abstract latent surface to forecast the next state of view in continuous motion following an action input. This already captures well the philosophical idea of “feeling” a space, at least for a non-embodied machine. However, the latent space is a heuristic black box of higher-dimensional mathematical representations which confound human understanding. At present, we cannot reliably dictate which parts of the semantic input get emphasized, downgraded, removed or transformed.
+
+    In searching for a simpler framework that offered a higher degree of human interpretability, I came upon the Tolman–Eichenbaum Machine. It is a neural network which replicates the view factorization function of the biological entorhinal–hippocampal circuit, responsible for building cognitive spatial maps and navigation. The TEM separates spatial structure from sensory cues, “intuits” its position using an internal memory system and associates structure with learned cues.
 plates: []
 ---
 
-This thesis began with world models rather than CAD automation or image generation. Language models learned the statistical structure of text; world models try to learn the statistical structure of space and consequence—an ambition running from Kenneth Craik’s *internal small-scale models* (<a href="#bib-craik-1943" class="inline-cite" data-jump-target="bib-craik-1943">Craik 1943</a>) through Ha and Schmidhuber’s early recurrent world models (<a href="#bib-ha-schmidhuber-2018" class="inline-cite" data-jump-target="bib-ha-schmidhuber-2018">2018</a>) and latent imagination agents (<a href="#bib-hafner-dreamer-2025" class="inline-cite" data-jump-target="bib-hafner-dreamer-2025">Hafner et al. 2019–2025</a>) to World Labs’ *Marble* (<a href="#bib-world-labs-marble-2025" class="inline-cite" data-jump-target="bib-world-labs-marble-2025">2025</a>; <a href="#bib-li-taxonomy-2026" class="inline-cite" data-jump-target="bib-li-taxonomy-2026">Li 2026</a>), Google DeepMind’s *Genie* (<a href="#bib-bruce-genie2-2024" class="inline-cite" data-jump-target="bib-bruce-genie2-2024">Bruce et al. 2024–2025</a>), and Yann LeCun’s *JEPA* (<a href="#bib-lecun-2022" class="inline-cite" data-jump-target="bib-lecun-2022">2022</a>).
+This thesis begins with *World Models*. Where language models learn the statistical structure of text, world models try to learn space and consequence. The notion of world models is not new; even daing back in the 1940s, Cyberneticians like Kenneth Craik proposed that organisms carried internal “small scale models” of reality to simulate alternative states of reality. Norbert Weiner regards humans and machines as inherently similar information-feedback systems. Current machine world models, like World Labs’ Atlas, Google Deepmind’s Genie and AMI (Yann LeCun) Lab’s JEPA models have taken on different architectures, but the echoes of sensor-action feedback loops and internal predictive models from Postwar Cybernetics philosophy continue to persist.
 
-For architecture, that research touches an old disciplinary nerve. Architects spent centuries inventing plans, sections, and axonometrics to hold three-dimensional space together across partial views that no single glance can capture. Contemporary AI is now splitting that same problem across three incompatible bets—pixel rollout (<a href="#bib-valevski-gamengen-2025" class="inline-cite" data-jump-target="bib-valevski-gamengen-2025">Valevski et al. 2025</a>; <a href="#bib-xiao-worldmem-2025" class="inline-cite" data-jump-target="bib-xiao-worldmem-2025">Xiao et al. 2025</a>; <a href="#bib-wu-spatial-memory-2025" class="inline-cite" data-jump-target="bib-wu-spatial-memory-2025">Wu et al. 2025</a>; <a href="#bib-video-gen-wm-2026" class="inline-cite" data-jump-target="bib-video-gen-wm-2026">2026</a>; <a href="#bib-robotic-video-wm-survey-2026" class="inline-cite" data-jump-target="bib-robotic-video-wm-survey-2026">2026</a>), explicit 3D reconstruction (<a href="#bib-mildenhall-nerf-2020" class="inline-cite" data-jump-target="bib-mildenhall-nerf-2020">Mildenhall et al. 2020</a>; <a href="#bib-kerbl-3dgs-2023" class="inline-cite" data-jump-target="bib-kerbl-3dgs-2023">Kerbl et al. 2023</a>; <a href="#bib-zheng-occworld-2023" class="inline-cite" data-jump-target="bib-zheng-occworld-2023">Zheng et al. 2023</a>), and latent state prediction (<a href="#bib-meta-vjepa2-2025" class="inline-cite" data-jump-target="bib-meta-vjepa2-2025">Meta AI 2025</a>; <a href="#bib-generative-latent-wm-2026" class="inline-cite" data-jump-target="bib-generative-latent-wm-2026">2026</a>; <a href="#bib-4dgs-jepa-2026" class="inline-cite" data-jump-target="bib-4dgs-jepa-2026">4DGS-JEPA 2026</a>; <a href="#bib-beliefgraph-jepa-2026" class="inline-cite" data-jump-target="bib-beliefgraph-jepa-2026">BeliefGraph-JEPA 2026</a>)—and debating openly which substrate actually constitutes a world model (<a href="#bib-36kr-debate-2025" class="inline-cite" data-jump-target="bib-36kr-debate-2025">36Kr 2025</a>; <a href="#bib-xie-2d-3d-cognition-2025" class="inline-cite" data-jump-target="bib-xie-2d-3d-cognition-2025">Xie et al. 2025</a>; <a href="#bib-pebblous-2026" class="inline-cite" data-jump-target="bib-pebblous-2026">Pebblous 2026</a>; <a href="#bib-fadaeinejad-2026" class="inline-cite" data-jump-target="bib-fadaeinejad-2026">Fadaeinejad 2026</a>; <a href="#bib-robot-learning-wm-survey-2026" class="inline-cite" data-jump-target="bib-robot-learning-wm-survey-2026">2026</a>).
+ To architects, the question of how an environment holds together as an agent moves through it is awfully familiar. Plans, sections, and axonometric views were invented over centuries to hold a building together across partial views that no single vantage point can capture. Contemporary AI is now confronting the same problem, though the field has fractured into three distinct and competing approaches:
 
-The difficulty is not rendering quality. Harun Farocki’s *Parallel I–IV* (<a href="#bib-farocki-2012" class="inline-cite" data-jump-target="bib-farocki-2012">2012–2014</a>) already showed that believable computer-generated surfaces end wherever a boundary has no structural consequence. Equating photorealism or 3D splat density with architectural understanding confuses *geometric consistency* with *relational persistence*. Rather than asking whether a machine can paint a convincing hallway or freeze a point cloud, this thesis uses the Tolman–Eichenbaum Machine (<a href="#bib-whittington-tem-2020" class="inline-cite" data-jump-target="bib-whittington-tem-2020">Whittington et al. 2020</a>) to test a narrower architectural claim: whether a network can preserve how rooms connect behind walls and revise expectations before crossing an untraversed threshold.
+1. Next frame prediction in pixel space (Genie and other vision world models)
+
+2. Reconstructing explicit 3D geometry (World Lab Atlas)
+
+3. Forecasting abstract latent states (JEPA)
+
+Researchers themselves remain openly divided over which poisition actually counts as a world model, In treating photorealism or dense 3D splats as proof of spatial understanding, relational persistence is neglected in favour of geometric consistency. A room can stay optically intact from every camera angle without the system knowing how it connects to the rest of a building. 

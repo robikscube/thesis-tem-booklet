@@ -89,21 +89,86 @@ export function initBookletScrollController(): void {
     plateObserver.observe(el);
   }
 
-  // Smooth jump + cyan pulse on target plate ID
-  const jumpToTarget = (targetId: string) => {
-    const cleanId = targetId.replace(/^#/, '');
-    const el = document.getElementById(cleanId);
-    if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Band 04 bibliography: collapsed by default, opened by its section bar.
+  const bibliographyPanel = document.querySelector<HTMLElement>('#bibliography-panel');
+  const bibliographyToggle = document.querySelector<HTMLElement>('[data-bib-toggle]');
+
+  const setBibliographyOpen = (open: boolean): void => {
+    if (!bibliographyPanel || !bibliographyToggle) return;
+    bibliographyPanel.hidden = !open;
+    bibliographyToggle.setAttribute('aria-expanded', String(open));
+  };
+
+  /** Any jump into a `[bib-…]` entry has to reveal the panel first. */
+  const openBibliography = (): void => {
+    if (bibliographyPanel?.hidden) setBibliographyOpen(true);
+  };
+
+  const pulse = (el: HTMLElement): void => {
     el.classList.remove('is-jump-target');
     void el.offsetWidth;
     el.classList.add('is-jump-target');
     window.setTimeout(() => el.classList.remove('is-jump-target'), 1600);
   };
 
+  const aimAt = (el: HTMLElement, behavior: ScrollBehavior): void => {
+    window.scrollTo({
+      top: Math.max(0, el.getBoundingClientRect().top + window.scrollY),
+      behavior,
+    });
+  };
+
+  // Smooth jump + cyan pulse on target plate ID
+  const jumpToTarget = (targetId: string) => {
+    const cleanId = targetId.replace(/^#/, '');
+    const intoBibliography = cleanId.startsWith('bib-');
+    if (intoBibliography) openBibliography();
+    const el = document.getElementById(cleanId);
+    if (!el) return;
+
+    const jump = (): void => {
+      aimAt(el, 'smooth');
+      pulse(el);
+      if (!intoBibliography) return;
+
+      // A bibliography jump crosses the entire booklet: lazy media and the just
+      // widened panel keep changing page height while the smooth scroll runs, so
+      // one call can stop thousands of pixels short. Re-aim until it holds.
+      const settle = (attempt: number): void => {
+        window.setTimeout(() => {
+          if (Math.abs(Math.round(el.getBoundingClientRect().top)) <= 4) return;
+          aimAt(el, 'auto');
+          if (attempt < 3) settle(attempt + 1);
+        }, attempt === 0 ? 420 : 320);
+      };
+      settle(0);
+    };
+
+    // Opening the bibliography grows the page by ~2.6k px. Measure the target
+    // after that layout lands, or the scroll aims at its collapsed position.
+    if (intoBibliography) {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(jump));
+    } else {
+      jump();
+    }
+  };
+
   document.addEventListener('click', (ev) => {
+    // Astro's dev HMR can re-run this module and bind the listener twice; one
+    // click would then toggle twice and look like nothing happened.
+    const handled = ev as MouseEvent & { __bookletHandled?: boolean };
+    if (handled.__bookletHandled) return;
+    handled.__bookletHandled = true;
+
     const target = ev.target as HTMLElement | null;
     if (!target) return;
+
+    const bibToggle = target.closest<HTMLElement>('[data-bib-toggle]');
+    if (bibToggle) {
+      ev.preventDefault();
+      setBibliographyOpen(Boolean(bibliographyPanel?.hidden));
+      return;
+    }
 
     const jumpTrigger = target.closest<HTMLElement>('[data-jump-target]');
     if (jumpTrigger) {
@@ -119,6 +184,9 @@ export function initBookletScrollController(): void {
       zoomStage.classList.toggle('is-zoomed');
     }
   });
+
+  // A shared link straight to a source still lands with the panel open.
+  if (window.location.hash.startsWith('#bib-')) openBibliography();
 
   updateRail();
 }

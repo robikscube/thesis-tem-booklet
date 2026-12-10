@@ -1,7 +1,10 @@
 ---
 import apparatus from '../data/apparatus.json';
 import bibliography from '../data/bibliography.json';
-import SpatialIntuitionPlate from './plates/SpatialIntuitionPlate.astro';
+import { livePeriods } from '../lib/periodAnchors';
+
+// A hidden genealogy period has no anchor, so its back-link chips are dropped.
+const { ids: livePeriodIds } = await livePeriods();
 ---
 
 <section id="band-04" class="band-apparatus" data-band="04" data-polarity="dark">
@@ -9,8 +12,6 @@ import SpatialIntuitionPlate from './plates/SpatialIntuitionPlate.astro';
     <span class="band-header__id">04 · References &amp; Bibliography</span>
     <h2 class="band-header__title">References</h2>
   </header>
-
-  <SpatialIntuitionPlate />
 
   <div class="apparatus-grid">
     <section class="apparatus-block">
@@ -28,10 +29,18 @@ import SpatialIntuitionPlate from './plates/SpatialIntuitionPlate.astro';
     </section>
 
     <section class="apparatus-block apparatus-block--full">
-      <h3 class="apparatus-block__title">
-        04.B · Bibliography ({bibliography.length} Sources)
+      <h3 class="apparatus-block__title apparatus-block__title--toggle">
+        <button
+          type="button"
+          class="apparatus-toggle"
+          data-bib-toggle
+          aria-expanded="false"
+          aria-controls="bibliography-panel"
+        >
+          <span>04.B · Bibliography</span>
+        </button>
       </h3>
-      <div class="bibliography-grid">
+      <div id="bibliography-panel" class="bibliography-grid bib-panel" hidden>
         {bibliography.map((entry) => (
           <article id={`bib-${entry.key}`} class="bib-entry">
             <span class="bib-entry__key">[{entry.key}]</span>
@@ -43,12 +52,13 @@ import SpatialIntuitionPlate from './plates/SpatialIntuitionPlate.astro';
                     {entry.urlLabel || 'Source'}↗
                   </a>
                 )}
-                {entry.citedBy.map((refId) => {
-                  const targetId = /^01\.\d{2}$/.test(refId)
+                {entry.citedBy
+                  .filter((refId) => !/^\d{2}\.\d$/.test(refId) || livePeriodIds.has(refId))
+                  .map((refId) => {
+                  const suffix = refId.split('.')[1] ?? '';
+                  const targetId = suffix.length === 2
                     ? `plate-${refId.replace('.', '-')}`
-                    : refId.startsWith('01.')
-                      ? `period-01-${refId.slice(3)}`
-                      : `plate-${refId.replace('.', '-')}`;
+                    : `period-${refId.replace('.', '-')}`;
                   return (
                     <a
                       href={`#${targetId}`}

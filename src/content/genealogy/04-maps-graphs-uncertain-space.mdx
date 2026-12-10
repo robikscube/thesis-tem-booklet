@@ -1,0 +1,87 @@
+---
+order: 4
+periodId: "05.0"
+letter: ""
+title: "V Maps, Graphs, and Uncertain Space (1970–1999)"
+specimen:
+  admits: "Pre-built polygon geometry, sonar returns, published plans, doorway sequences"
+  retains: "Hidden-surface culling, probabilistic occupancy cells, justified access graphs, isovist stacks"
+  operates: "Conceal what the eye cannot reach, subsume reflexively, read configuration off a finished plan"
+  refuses: "A justified graph assembled from inside a walk rather than read off a finished plan"
+citations:
+  - "negroponte-1970"
+  - "gaboury-2021"
+  - "giralt-1979"
+  - "moravec-1980"
+  - "brooks-1986"
+  - "elfes-1989"
+  - "evans-1978"
+  - "tschumi-1976"
+  - "benedikt-1979"
+  - "hillier-hanson-1984"
+  - "hillier-hanson-graham-1987"
+plates:
+  - id: "01.27"
+    src: "media/01-27/27_utah_teapot_wireframe_1975.png"
+    alt: "The Utah Teapot canonical 3D computer graphics model (1975)"
+    captionTitle: "Martin Newell, The Utah Teapot (1975) · via Jacob Gaboury, Image Objects (2021)"
+    captionDetail: "Canonical 3D graphics test object rendered by culling hidden geometry supplied in advance."
+    year: "1975"
+  - id: "01.28"
+    src: "media/01-28/28_evans_villa_madama_1978.png"
+    alt: "Robin Evans Villa Madama plan from Figures, Doors and Passages (1978)"
+    captionTitle: "Robin Evans, Figures, Doors and Passages (1978)"
+    captionDetail: "Villa Madama: multi-door room matrix rewriting social encounter without changing room names."
+    year: "1978"
+  - id: "01.29"
+    src: "media/01-29/29_tschumi_manhattan_transcripts_1978.jpg"
+    alt: "Bernard Tschumi The Manhattan Transcripts (1976-1981)"
+    captionTitle: "Bernard Tschumi, The Manhattan Transcripts (1976–1981)"
+    captionDetail: "Tripartite graphic separation of spatial frame, movement notation, and event."
+    year: "1976–1981"
+  - id: "01.30"
+    src: "media/01-30/30_benedikt_isovist_spacetime_1979.png"
+    alt: "Michael Benedikt To Take Hold of Space point-source isovist model and stacked Minkowski model (1979)"
+    captionTitle: "Michael L. Benedikt, To Take Hold of Space (1979), Figs. 9–10, p. 55"
+    captionDetail: "Analog point-source model illumination and stacked Minkowski space-time isovists."
+    year: "1979"
+  - id: "01.31"
+    src: "media/library/31_hillier_configurations_1996.png"
+    alt: "Hillier, three space syntax floor-plan configurations with their inverted plans and justified graphs (a, b, c)"
+    captionTitle: "Bill Hillier, Space is the Machine (1996)"
+    captionDetail: "Three ways to arrange the same cells: a deep tree (depth 8), a shallow tree (depth 4), and a ring with alternative routes. Each row pairs the plan, its inverted solid/void, and its justified graph."
+    year: "1996"
+  - id: "01.32"
+    src: "media/library/32_hillier_house3_fig6_1987.png"
+    alt: "Hillier, Hanson & Graham (1987) Ferme du Manet House 3 plan and justified graph"
+    captionTitle: "Bill Hillier, Julienne Hanson & H. Graham, Ideas Are in Things (1987), Fig. 6, p. 368"
+    captionDetail: "Ferme du Manet, House 3: architectural plan (left) paired with its exterior-justified access graph (right)"
+    year: "1987"
+    wide: true
+  - id: "01.33"
+    src: "media/01-33/33_elfes_occupancy_grid_1989.png"
+    alt: "Alberto Elfes 2D sonar occupancy grid map (1989)"
+    captionTitle: "Alberto Elfes, Using Occupancy Grids (1989), Fig. 9"
+    captionDetail: "Probabilistic cell representation retaining spatial uncertainty rather than binary floor lines."
+    year: "1989"
+  - id: "01.33a"
+    src: "media/01-33/33a_elfes_view_network_1989.jpg"
+    alt: "Alberto Elfes figure: a robot view network above, the robot path, and the global occupancy map assembled from those views"
+    captionTitle: "Alberto Elfes, Using Occupancy Grids for Mobile Robot Perception and Navigation (1989)"
+    captionDetail: "Three registers of the same run: a network of robot viewpoints, the single path driven through the rooms, and the global map those sonar readings assemble. Every cell carries a probability, so a view that disagrees with the last one lowers its confidence rather than erasing the wall."
+    year: "1989"
+---
+
+Negroponte’s remark drew a line that only widened over the next three decades. Between 1970 and 1999, computer graphics, robotics, architectural theory, and neuroscience split over a single underlying question: what does a spatial system actually need to store to hold an environment together?
+
+Computer graphics solved convincing form by starting from complete, pre-built geometry. As Jacob Gaboury observes in *Image Objects*, early 3D icons like Martin Newell’s *Utah Teapot* achieved visual solidity through hidden-surface culling, constructing presence by calculating what to conceal. A wandering robot has no such blueprint. Even with upgraded sensor arrays, late-1970s machines like LAAS-CNRS’s *HILARE* and Hans Moravec’s stereo-vision *Stanford Cart* had to creep through cluttered rooms piecing local obstacles together frame by frame.
+
+By the late 1980s, Rodney Brooks’s *Subsumption* architecture discarded central world models altogether in favor of layered reactive reflexes. "The world is its own best model", robots react directly to physical stimuli rather than maintaining heavy symbolic representations of their surroundings. Alberto Elfes’s *Occupancy Grids* kept an internal map alive by trading crisp polygons for probabilistic cells that recorded sonar uncertainty directly.
+
+While graphics hid surfaces and robots wrestled with noisy sensors, architects built sharper analytical tools for movement, visibility, and room connectivity. In *Figures, Doors and Passages*, Robin Evans contrasted interconnected doors with corridor networks to show how plan topology influences social encounter, while Bernard Tschumi’s *The Manhattan Transcripts* separated space, movement, and event into three running parallels. Michael Benedikt turned sightlines into a measurable field, stacking point isovists into Minkowski space-time models to capture how views unfold along a walk.
+
+Bill Hillier and Julienne Hanson formalised the relation between visibility and access in *The Social Logic of Space*, introducing space syntax to measure how a building’s configuration structures movement and encounter. Their core premise separates local adjacency from global system configurations. Take two rooms, A and B, joined by a doorway. If both also open to the outside, they form a loop and either can be entered independently. If only Room A opens outside, anyone entering must cross A to reach B.
+
+To illustrate system-wide dependencies, Hillier and Hanson redrew plans as justified access graphs: rooms become nodes, passable doorways become edges, and anchoring a chosen root, typically the exterior or entrance, arranges every space into hierarchical tiers according to the minimum number of thresholds needed to reach it. Height on the diagram measures topological depth rather than storeys or metric distance, while choosing a different root reshuffles the arrangement of those tiers without altering the rooms’ underlying connectivity. Justified graphs also keep physical passage distinct from visibility and separate two basic spatial orders: tree graphs, which permit only one direct route between any two rooms, and rings, which open alternative loops and route choice.
+
+In Ideas Are in Things (1987), Hillier, Hanson, and Graham applied this method "blind" to seventeen vernacular farmhouses in Normandy. Working strictly from plan layouts to test whether cultural organisation survives in built form alone. Across visually heterogeneous footprints (phenotypes), they uncovered recurring hierarchies of integration and spatial role (genotypes): different geometries accepting the same relational order. At the same time, space syntax draws a sharp methodological boundary. An architect extracts a justified graph from above by reading a finished plan, whereas a moving body, or a learning machine, has to assemble the map from the inside, one threshold at a time.

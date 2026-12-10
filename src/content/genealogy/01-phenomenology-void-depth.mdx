@@ -1,14 +1,13 @@
 ---
 order: 1
-periodId: "01.A"
-letter: "A"
-dateSpan: "1907–1969"
-title: "Phenomenology I · Essence, Void & Lived Depth"
+periodId: "02.0"
+letter: ""
+title: "II Phenomenology: Essence, Void & Depth"
 specimen:
-  sensed: "Partial profiles (Abschattungen), figure-ground contour, embodied horizon"
-  persists: "Horizon structure and relational clearing-away (Einräumen), never static solid coordinates"
-  action: "Bodily motility and perceptual orientation across thresholds"
-  excluded: "Descartes 1641 melting-wax substance; reducing lived depth to Euclidean range or graph hops"
+  admits: "Silhouettes and partial profiles (Abschattungen), figure–ground contour, an embodied horizon"
+  retains: "An oriented horizon and a clearing of places (Einräumen), never fixed solid coordinates"
+  operates: "Orient by moving, turn about a threshold, let depth arrive only in profile"
+  refuses: "Substance behind appearance (the melting wax); depth as Euclidean range or graph hops"
 citations:
   - "descartes-1641"
   - "husserl-1907"
@@ -23,39 +22,53 @@ citations:
   - "young-maughan-2016"
   - "gaboury-2021"
   - "garcin-persist-2026"
-table:
-  caption: "Epistemic separation of three meanings of 'depth' across the thesis."
-  headers:
-    - "Meaning of Depth"
-    - "Epistemic Substrate"
-    - "Primary Anchor & Architectural Boundary"
-  rows:
-    - ["Phenomenological / Lived Depth", "Embodied orientation, motility, figure-ground field, and open perceptual horizon.", "Straus (1930) path versus geographical space; Merleau-Ponty (1945/1962; 1980 trans. Williams); Bachelard’s remembered depth (1958). Cannot be reduced to coordinates or discrete tokens."]
-    - ["Metric / Optical Depth", "Numerical Euclidean range, LiDAR point clouds, RGB-D renders, and 1:20 millimeter coordinates.", "Gaboury (2021); Young & Maughan (2016); Garcin et al. (2026). Preserves geometry while omitting inhabited access or intent."]
-    - ["Graph Depth", "Minimum edge count (justifying hops) from an exterior root in an analyst-defined access graph.", "Hillier & Hanson (1984); House 3 (1987). Strips room size and sightlines; forbids treating hop count as felt enclosure."]
 plates:
   - id: "01.01"
-    src: "media/01-01/39_rubin_vase_figure_ground.png"
+    src: "media/01-01/01_rubin_vase_figure_ground.png"
     alt: "Rubin Vase reversible figure-ground optical organization"
-    captionTitle: "Edgar Rubin (after 1915), Figure–Ground Organization"
-    captionDetail: "Gestalt field differentiation cited by Merleau-Ponty (1980 trans.): relation and contour precede isolated local sensations (Wikimedia Commons, CC BY-SA 4.0)."
+    captionTitle: "Edgar Rubin, Figure–Ground Organization"
+    captionDetail: "Gestalt field differentiation: relation and contour precede isolated local sensations."
     year: "1915 / 2016"
+  - id: "01.02"
+    src: "media/01-02/02_bosse_perspecteurs_1648.png"
+    alt: "Abraham Bosse, Les Perspecteurs (1648): rays running from an eye to a drawn cube"
+    captionTitle: "Abraham Bosse, Les Perspecteurs (1648)"
+    captionDetail: "Bosse's plate for Desargues shows three figures holding a measuring frame while rays run from the eye, through a transparent picture plane, onto a foreshortened cube. Space is delivered as a projective construction: the body is only a station point, and depth is whatever the rays cut."
+    year: "1648"
+  - id: "01.03"
+    src: "media/01-03/03_mach_view_from_left_eye_1886.png"
+    alt: "Ernst Mach, View from the Left Eye (1886): a room drawn as it appears to a body lying on a couch"
+    captionTitle: "Ernst Mach, View from the Left Eye (1886)"
+    captionDetail: "Mach drew his own left-eye view while lying on a couch: the room spreads into a wide curved field, the nose and moustache blur at the lower rim, and the body sits inside the picture rather than behind it. What perspective reduces to a station point is here a field with a body in it."
+    year: "1886"
+  - id: "01.04"
+    src: "media/01-04/04_whiteread_ghost_1990.jpg"
+    alt: "Rachel Whiteread, Ghost (1990): plaster cast of a room shown as a contact sheet of installation views"
+    captionTitle: "Rachel Whiteread, Ghost (1990)"
+    captionDetail: "A whole woom with walls, fireplace, door, and casted from the inside, becoming an interior space turned solid block you can walk around but not enter."
+    year: "1990"
+  - id: "01.05"
+    src: "media/01-05/05_suh_translucent_corridor.png"
+    alt: "Do Ho Suh, translucent fabric corridor: a full-scale apartment rebuilt in gauze"
+    captionTitle: "Do Ho Suh, Translucent Fabric Corridor"
+    captionDetail: "The corridors and doorways of apartments the artist has lived in, at full scale, in translucent fabric stitched over a wire frame. Memory given volume without becoming solid."
+    year: "2011"
 ---
 
-Before picking neural benchmarks, we need to ask why machine predictions cannot simply take on architectural terms. In *Thing and Space: Lectures of 1907*, Edmund Husserl argues that a room is never given completely at once. It appears through partial profiles (*Abschattungen*) tied to open perceptual horizons. Two ideas from Husserl directly shape my projection behavior: *eidetic variation* (holding 1:20 domestic furniture still while swapping projected cues around it during the live review) and *Schwebung*, the hovering uncertainty before recognition settles, staged during the 2.0-second doorway pause.
+By establishing a framework that measures internalised world view by seperating underlying organisational structure from shifting sensory cues and re-associating them at a later encounter, a deeper question follows: what holds a room's identity together when its surfaces, lighting, or point-of-view change?
 
-Martin Heidegger’s *The Thing* (1950), *Building Dwelling Thinking* (1951) and *Art and Space* (1969) instead describe built space as an enclosed void (*Einräumen*) gathered by relations rather than inert solid walls: the bridge does not stand in space, it gathers banks, water and sky into a place, and only then can distances be measured between places.
+Long before computational models, philosophers wrestled with how a mind recognises an object across changing appearances. Phenomenology took that problem as its starting point, pushing back against a much older rationalist view of space laid by René Descartes. In the example of the Beeswax, fresh from the hive, has colour, shape, hardness, scent, and sound. Hold it near a flame and every one of those sensory qualities disappears, yet we still know it as the same wax. Because neither the senses nor the imagination survive that change, Descartes concludes that we know bodies through the detached intellect alone:
 
-Descartes’s wax (1641) is the foil for all of the above. A piece of beeswax fresh from the hive has colour, figure, hardness, smell and sound; set it by the fire and every one of those qualities goes, yet we still say it is the same wax. Since neither the senses nor the imagination survive the change, what knows the wax must be the intellect alone:
+> "For since I now know that even bodies are not, properly speaking, perceived by the senses or by the faculty of imagination, but by the intellect alone, and that they are not perceived through their being touched or seen, but only through their being understood, I manifestly know that nothing can be perceived more easily and more evidently than my own mind." - *Meditation II*
 
-> For since I now know that even bodies are not, properly speaking, perceived by the senses or by the faculty of imagination, but by the intellect alone, and that they are not perceived through their being touched or seen, but only through their being understood, I manifestly know that nothing can be perceived more easily and more evidently than my own mind. — *Meditation II*
+Under this Cartesian view, space is known by disembodied inspection and rather than inhabitation. Phenomenology breaks with Descartes by returning directly to how space appears to a perceiving observer. In *Thing and Space*, Edmund Husserl argues that we never encounter a room all at once. It unfolds through **Abschattungen**, partial views, each carrying an open horizon of expectations about what lies out of sight.
 
-Space, on that account, is known by inspection rather than by inhabiting it: extension is grasped in the mind while the body stands aside. The projection is built to refuse exactly that substitution — a room is not understood before it is walked.
+Martin Heidegger carries this critique of the cartesian grid directly into architectural space. In Being and Time, he introduces the concept of **Einräumen**, or making room. Humans never experience space as an empty, neutral box; occupants actively make room for things, organizing a room through actions, purpose, and attention.
 
-Maurice Merleau-Ponty sharpens this critique across two separate texts that should not be conflated. In the short study report *The Nature of Perception* (1980 English translation by Forrest W. Williams, distinct from the 1945 book), he draws on Husserl and Gestalt psychologists Max Wertheimer, Kurt Koffka, Wolfgang Köhler, Adhémar Gelb, Kurt Goldstein, and Maurice Pradines to reject the atomistic "constancy assumption." Figure-ground differentiation (`01.01`), contextual transparency, and field anchors (*spatial levels*) organize perception from the start, yet Gestalt physiology still leaves the broader theory of knowledge open.
+Later, in the essay *The Thing*, Heidegger sharpens this by contrasting things with objects. Objects exist as detached mental concepts that we examine from the outside and use as instruments. A thing, by contrast, stands on its own rather than through physical utility: a bridge does not simply sit inside pre-existing space; it gathers banks, water, and sky into a place, and only then can distances be measured between places.
 
-In *Phenomenology of Perception* (1945; 1962 Colin Smith translation), Merleau-Ponty roots lived depth in bodily movement: depth is not a distance read off by a stationary spectator but the thickness of a world one can move through, and the body is the zero point from which near and far organize themselves. That keeps three meanings of depth in this project strictly apart: lived experience, metric range, and graph hops.
+Maurice Merleau-Ponty brings the account of perception back to that of the moving body. In *the Nature of Perception*, he draws on Husserl and gestalt theory to reject the old "constancy assumption" that perception was simply the grand sum of all isolated local stimuli, and adhered to a strictly one-to-one correspondance between the physical stimuli on a receptor and a resulting sensation. Ideas of figure-ground separation contextual transparency, and spatial anchors organise what we see from the start.
 
-Erwin Straus (1930) had already separated the first two of those meanings. Lived space is *path* space — directional, organized around a sensing, moving body whose left and right travel with it; geographical space is homogeneous and measurable, and one enters it only by abandoning the body’s standpoint. The difference matters for projection: a 1:20 plan is geographical space, the walk through projected rooms is path space, and no coordinate transform turns one into the other.
+In *Phenomenology of Perception*, Merleau-Ponty anchors lived depth in bodily movement. Depth is not a measurement taken from a stationary spectator, but the thickness of a world that one can move through, with the body serving as the point of origin from which near and far take shape. Three different measurements of depth are distinctly relevant to my explorations: lived depth, the embodied sense of distance and occlusion experienced by a moving person; geographical depth, the measurable physical distance on a plan or in a 3D scan; and topological depth, the number of thresholds one must cross to move from one room to another, regardless of physical scale or geometry.
 
-Gaston Bachelard’s *Poetics of Space* (1958) adds memory to that depth. A house is not a container but a concentration of intimacy — cellar and attic as the vertical poles of daydream, corners, drawers and wardrobes as places where the past is kept. This is the register the projection is trying to reach, and exactly the register a coordinate prediction cannot occupy: a room’s intimacy is not a value in any weight matrix.
+Erwin Straus had already drawn a line between the first two distinctions. Lived depth is directional path and centered on a moving, sensing body. Geographical space is uniform, metric and measurable, entered only by stepping outside the body's standpoint. Gaston Bachelard's *The Poetics of Space* layers memory onto that depth. A house is more than a geometric enclosure: "the house shelters day-dreaming, the house protects the dreamer", its "verticality is ensured by the polarity of cellar and attic", while its intimate recesses act as shelters where "the past, the present and a future are condensed".

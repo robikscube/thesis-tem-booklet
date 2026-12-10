@@ -13,6 +13,30 @@
   --accent-prearrival: #FF2E2E;
   --accent-retained: #7A828C;
   --accent-inferred: rgba(232, 236, 240, 0.45);
+  --anatomy-paper: #0A0C0F;
+  --anatomy-face: #14181E;
+  --anatomy-top: #1A2028;
+  --anatomy-shade-0: #0D1015;
+  --anatomy-shade-1: #11151C;
+  --anatomy-shade-2: #161B23;
+  --anatomy-shade-3: #1C232D;
+  --anatomy-lit-top: #232C38;
+  --anatomy-lit-shade: #18202A;
+  --anatomy-hi: #E8ECF0;
+  --anatomy-mid: #7A828C;
+  --anatomy-lo: #4A525D;
+  --anatomy-faint: #252B34;
+  --anatomy-lit: #FFFFFF;
+  --anatomy-dot: #E8ECF0;
+  --anatomy-observed-stroke: #00F5FF;
+  --anatomy-observed-fill: rgba(0, 245, 255, 0.16);
+  --anatomy-prearrival-stroke: #FF2E2E;
+  --anatomy-prearrival-fill: rgba(255, 46, 46, 0.16);
+  --gs-blob-1: rgba(236, 118, 88, 0.56);
+  --gs-blob-2: rgba(84, 162, 224, 0.52);
+  --gs-blob-3: rgba(86, 186, 158, 0.52);
+  --gs-blob-4: rgba(238, 184, 82, 0.52);
+  --gs-blob-5: rgba(154, 138, 204, 0.48);
 }
 
 :root[data-theme="light"],
@@ -29,6 +53,30 @@
   --accent-prearrival: #FF2E2E;
   --accent-retained: #7A828C;
   --accent-inferred: rgba(17, 19, 23, 0.45);
+  --anatomy-paper: #F3F5F7;
+  --anatomy-face: #FFFFFF;
+  --anatomy-top: #FFFFFF;
+  --anatomy-shade-0: #CFD5DD;
+  --anatomy-shade-1: #DBE0E6;
+  --anatomy-shade-2: #E6EAEF;
+  --anatomy-shade-3: #EEF1F4;
+  --anatomy-lit-top: #FFFFFF;
+  --anatomy-lit-shade: #E3E7ED;
+  --anatomy-hi: #111317;
+  --anatomy-mid: #5A626E;
+  --anatomy-lo: #8E97A4;
+  --anatomy-faint: #C6CDD6;
+  --anatomy-lit: #111317;
+  --anatomy-dot: #232830;
+  --anatomy-observed-stroke: #008B99;
+  --anatomy-observed-fill: rgba(0, 245, 255, 0.22);
+  --anatomy-prearrival-stroke: #FF2E2E;
+  --anatomy-prearrival-fill: rgba(255, 46, 46, 0.15);
+  --gs-blob-1: rgba(212, 96, 68, 0.52);
+  --gs-blob-2: rgba(58, 126, 178, 0.48);
+  --gs-blob-3: rgba(74, 154, 132, 0.48);
+  --gs-blob-4: rgba(216, 162, 62, 0.48);
+  --gs-blob-5: rgba(126, 114, 168, 0.44);
 }
 
 :root {
